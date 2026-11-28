@@ -12,14 +12,16 @@ regler filtrerer bort ugyldige kandidater, en enkel modell rangerer de gyldige, 
 forklarer avveiningene. Gruppeprosjekt i IBE160 ved Høgskolen i Molde, fire medlemmer.
 Stacken er React/TypeScript med Vite, Python/FastAPI og SQLite via SQLAlchemy.
 KI-leverandøren er OpenRouter med `openai/gpt-6-luna` (valgt 2026-10-16, før det
-Haiku 5.5). Story 1.1–1.6, 2.1–2.6, 3.1, 3.2, 4.1–4.7 og 5.1–5.7 er ferdige; 5.8 og 5.9
-står i backlog. Det ferdige omfatter skjelett, lagring med fiktive
+Haiku 5.5). Story 1.1–1.6, 2.1–2.6, 3.1, 3.2, 4.1–4.7 og 5.1–5.9 er ferdige. Det ferdige
+omfatter skjelett, lagring med fiktive
 testdata, innlogging med designtokens og appskall, beskyttede flater, vaktoversikt og
 valg av vakt, godkjenning og bemanning av vakten, Ekskludert-boksen, rangeringen med
 rangeringstabell (også i smale vinduer), avviksnotatet på godkjenningsflaten, tolkning av preferansetekster,
 faktakontrollert avveining per kandidat, reservetekst når KI-forklaringen feiler, testen av
-at utelukkede aldri når KI-laget, rader som vises før forklaringene er ferdige og
-demo-modus uten API-nøkkel.
+at utelukkede aldri når KI-laget, rader som vises før forklaringene er ferdige,
+demo-modus uten API-nøkkel, sensoroppsett for live KI (5.8: README og
+`docs/innlevering/sjekkliste-live-ki.md`; ÅB-8 er avgjort med utviklingsnøkkelen, AV-21,
+og innleveringsoppgavene gjenstår) og redigering av preferansetekst (5.9, P-10B).
 Domenekjernen i
 `backend/domene/` har regelmotoren med alle fire harde regler (kompetanse-minstekrav,
 kolliderende vakt, 11-timersregelen og 35-timersregelen), timer i perioden,
@@ -33,7 +35,11 @@ tolkninger. Uten gyldig lagret tolkning får en preferanse midlertidig 50 poeng 
 Story 5.2 (ferdig, PR #34) er bare testdekning, siden koden allerede sendte
 lagrede tolkninger inn i Rangeringen som vanlig input. Regelmotortester viser at
 preferansen alene avgjør mellom ellers like kandidater, og en API-test viser at rutene
-ikke kaller KI mens Rangeringen beregnes. `scripts/modelltest_*.py` er isolerte modellforsøk før
+ikke kaller KI mens Rangeringen beregnes. Story 5.9 lar turnusansvarlig endre en
+gyldig kandidats tekst (`PUT …/kandidater/{id}/preferanse`). `ansatt.preferanseversjon`
+øker ved hver endring og sammenlignes i all betinget lagring av tolkninger, så et
+KI-svar på en eldre versjon forkastes, også ved A–B–A. Versjonen inngår i grunnlagsmerket
+(P-09). `scripts/modelltest_*.py` er isolerte modellforsøk før
 story 5.1. Planleggingsgrunnlaget er `product-brief.md`
 i roten, PRD, UX, arkitektur og epics under `_bmad-output/planning-artifacts/`.
 
@@ -61,6 +67,9 @@ i roten, PRD, UX, arkitektur og epics under `_bmad-output/planning-artifacts/`.
   ettertid. Det står ikke i diffen og kan ikke rekonstrueres senere.
 - Måtte generert kode rettes, si i brødteksten hva som var galt. Det er
   dokumentasjonen av kvalitetssikring emnet ber om.
+- En story settes til `done` med akseptkriterier delt ut til `deferred-work.md` bare
+  når kriteriene hører til innleveringen eller sensuren. Kan de oppfylles før
+  fristen, står storyen `in-progress` (AV-22).
 - Uansett vei skal kvalitetssikringen kunne spores: i branch er det PR-gjennomgangen,
   rett på `main` er det commit-meldingen og, for KI-generert kode, KI-loggen.
 - Kode generert av KI logges i `docs/ki-logg/<dato>-<tema>.md`: oppgaven, prompten,
@@ -68,6 +77,11 @@ i roten, PRD, UX, arkitektur og epics under `_bmad-output/planning-artifacts/`.
   kvalitetssikret. Emnet vurderer denne dokumentasjonen.
 - En hard regel i regelmotoren er ikke ferdig før den har tester som dekker
   grensetilfellene. Testene er det sterkeste beviset på kvalitetssikring.
+- Sier en spesifikasjon, KI-logg eller PR at en test viser noe, skal det vises med en
+  mutasjon: bryt koden testen skal vokte, se testen bli rød, tilbakestill, og noter
+  mutasjonen og den røde meldingen der påstanden står. Lar det seg ikke gjøre, skriv
+  hva testen faktisk kontrollerer. PR-gjennomgangen sjekker det samme (T7 i retroen
+  for epic 5, slik 5.4 og 5.9 gjorde).
 - `bmad-build` kjøres med underagenter: én samler epic-konteksten, og egne agenter
   gjennomgår koden uten å ha sett implementeringen. Det koster mer enn å gjøre alt i
   én økt, men gir en uavhengig gjennomgang. Valgt av Kuduz 2026-10-24 før story 1.2.
@@ -141,8 +155,9 @@ i roten, PRD, UX, arkitektur og epics under `_bmad-output/planning-artifacts/`.
      `backend/adaptere/ki/demoinnhold.json`, uten nettverkskall, og ellers maltekst satt
      sammen av godkjente påstander. Ukjent `KI_MODUS`, ugyldige tegn i nøkkelen eller feil
      form på `OPENROUTER_MODEL` gir ingen KI. Begge tilfellene logger én linje. En tolkning som lagres mens
-     godkjenningsflaten er åpen, gir `endret_grunnlag` (P-09). Etter story 5.1 må en
-     eldre database slettes, fordi `ansatt` har nye kolonner.
+     godkjenningsflaten er åpen, gir `endret_grunnlag` (P-09). Etter story 5.1 og 5.9
+     må en eldre database slettes, fordi `ansatt` har nye kolonner (5.9:
+     `preferanseversjon`).
   - Test: `.venv\Scripts\python -m pytest`. Testene bygger appen med `lag_app` mot en
     database i `tmp_path` og rører ikke `backend/turnushjelperen.db`. Hver hard regel har
     egen testmodul i `tester/regelmotor/`. `tester/test_arkitektur.py` kjører
@@ -231,6 +246,12 @@ i roten, PRD, UX, arkitektur og epics under `_bmad-output/planning-artifacts/`.
   `npm.cmd install` og `npm.cmd run dev`. Funnet av Johannes 2026-11-07 ved den
   manuelle testen av story 1.3. Det gjelder trolig flere i gruppa. README-steg 4 sier
   det samme.
+- `bmad-build` kompilerer `epic-<N>-context.md` på nytt når en fil i planverket er
+  nyere. Den nye filen kan miste bindende detaljer: `dca2c3f` mistet rundt 15, blant
+  annet at Avveiningen ikke skal inn i grunnlagsmerket, og filen ble tilbakestilt i
+  `f4733be`. Før en ny versjon committes: diff mot forrige versjon og planverket, og
+  forklar hvert bortfall i commit-meldingen. Behold heller forrige versjon med
+  tillegg hvis bortfallene ikke har grunnlag (T8 i retroen for epic 5).
 - Kjør ikke flere frontend-testkjøringer samtidig, heller ikke fra parallelle
   underagenter. Komponenttestene starter jsdom og krever mye minne. På en maskin med
   7,7 GB RAM ga fire samtidige kjøringer tidsavbrudd på riktig kode. Derfor har

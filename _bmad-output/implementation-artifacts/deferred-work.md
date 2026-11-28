@@ -9,6 +9,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-loggoppsett-backend.md`
   summary: `ARCHITECTURE-SPINE.md` sier at runtime-/driftslogging ikke er besluttet (Consistency Conventions, linje 116, og Deferred, linje 215), mens backend nå viser appens INFO-meldinger i terminalen.
   evidence: Valg C (Ragnhild 2026-11-23): endringen er behandlet som en feilretting innenfor det utsatte punktet, og spinen er ikke rørt. Spinen bør oppdateres ved neste arkitekturgjennomgang eller i retrospektiven for epic 5.
+  status: Løst 2026-11-28 (T1 i retroen for epic 5). Driftsloggingen er ført i Consistency Conventions og strøket under Deferred i `ARCHITECTURE-SPINE.md`.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-1-tolke-tekstbaserte-ansattpreferanser-med-ki.md`
   summary: Testdataene kan ikke vise at preferansepoeng endrer rekkefølgen. Bare #4127 har gyldige kandidater (fire), og marginene er så store at 25 % preferansevekt ikke snur dem. Jonas, Mette, Thomas og Ingrid står i samme rekkefølge før og etter tolkning.
   evidence: Live-kontroll 2026-11-16: scorene endret seg som regnet (+6,25, +6,25, −12,50, +12,50), rekkefølgen ikke. At poengene kan snu en rekkefølge dekkes bare av enhetstestene i `tester/regelmotor/test_rangering.py`.
@@ -102,10 +103,10 @@
   evidence: Utsatt av Mithad 2026-11-16 og beholdt av Ragnhild ved PR #30. API-endepunkt, knapp og automatiske tester laget 2026-11-19 (`spec-5-1-prov-igjen.md`). Løst 2026-11-19: godkjent av Mithad etter uavhengig gjennomgang, inkludert en egen live-test av samtidighet mot en kjørende backend (se `.logs/mithad-kuduz/979-2026-11-19-22-00-00-gjennomgang-pr-33.md`), og merget til `main` (PR #33). Story 5.1 er `done` i `sprint-status.yaml`.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-1-prov-igjen.md`
   summary: Flerprosessdrift krever delt lås eller vedvarende versjon for preferanseforsøk.
-  evidence: Gjennomgangen 2026-11-19 fant at låser er per app-prosess og at identiske verdier kan skjule et mellomliggende forsøk. V1 dokumenterer én worker; verifiser atomisk samordning før støtte for flere workers.
+  evidence: Gjennomgangen 2026-11-19 fant at låser er per app-prosess og at identiske verdier kan skjule et mellomliggende forsøk. V1 dokumenterer én worker; verifiser atomisk samordning før støtte for flere workers. Story 5.9 (2026-11-26) legger til en vedvarende versjon for teksten, så en tekstendring oppdages også mellom prosesser. Låsen er fortsatt per prosess, så to prosesser kan fortsatt tolke samme versjon samtidig.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-1-prov-igjen.md`
-  summary: Test og håndter tekstendring A–B–A under KI-kall når preferanseredigering innføres i story 5.9.
-  evidence: Betinget lagring sammenligner tekstens verdi og kan ikke oppdage en mellomliggende endring tilbake til samme verdi. Den nåværende appen har ikke preferanseredigering.
+  summary: "[LØST 2026-11-28, PR #42 merget i `c6817df`] Test og håndter tekstendring A–B–A under KI-kall når preferanseredigering innføres i story 5.9."
+  evidence: Betinget lagring sammenla bare tekstens verdi og kunne ikke oppdage en mellomliggende endring tilbake til samme verdi. Story 5.9 innfører `ansatt.preferanseversjon`, som økes ved hver endring og sammenlignes i all betinget lagring (oppstart, «Prøv igjen» og redigering). Testene `test_a_b_a_*` i `backend/tester/api/test_preferanseredigering.py` og `test_a_b_a_forkaster_svaret_på_den_første_a` i `backend/tester/lagring/test_preferansetolkning.py`. Settes til løst når PR-en er gjennomgått og merget.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-1-tolke-tekstbaserte-ansattpreferanser-med-ki.md`
   summary: "[LØST 2026-11-16, AV-19] Gruppa har ikke vedtatt feilreglene for preferansetolkning (3 nye forsøk etter 2/4/8 s, 90 s budsjett, minst 1 s og 60 s ved 429, sluttstatus `kunne_ikke_tolkes` med feiltype). Konstantene i `backend/adaptere/ki/openrouter.py` er Mithads forslag 2026-11-16."
   evidence: P-05/OP-03 og PRD §8 krever avklaring før story 5.1 og 5.2 kan bli `done`. Funnet i kodegjennomgangen 2026-11-16 (blind). Vedtaket føres i `docs/beslutninger/avklaringspunkter.md`. Løst 2026-11-16: Ragnhild Sætren vedtok verdiene på vegne av gruppa (AV-19, `avklaringspunkter.md` §11). «Prøv igjen» er ikke en del av vedtaket og står som eget funn.
@@ -149,6 +150,17 @@
 - source_spec: none
   summary: "Story 5.8, innlevering: lever nøkkelen til sensor i innleveringsteksten etter at ÅB-8 er avgjort (felles utviklingsnøkkel eller egen sensornøkkel med kredittgrense), kjør nøkkelsjekken av git-historikken og noter resultatet, og la én person installere fra en ren klone bare etter README og kjøre flyten både med sensornøkkelen og i demo-modus."
   evidence: Delt ut av story 5.8 2026-11-23 (Ragnhild valgte «Del opp» i bmad-build). Oppgavene kan bare gjøres nær innleveringsfristen, og nøkkelleveransen venter på ÅB-8 (epics.md). Byggøkten for 5.8 lager README-veiledningen, kommandoen for nøkkelsjekken og sjekklisten disse oppgavene følger.
+  status: Delvis 2026-11-28. ÅB-8 er avgjort (AV-21): sensor får den felles utviklingsnøkkelen, som har egen kredittgrense. Nøkkelen står i innleveringsteksten og sendes i tillegg på e-post og i Teams av Johannes W. Gaertner, som eier den. Nøkkelsjekken av git-historikken, testen fra ren klone og selve leveransen gjenstår ([sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md)).
 - source_spec: none
   summary: "Story 5.8, etter sensur: slett eller bytt nøkkelen sensor fikk i OpenRouter, og navngi den ansvarlige personen i innleveringen."
   evidence: Delt ut av story 5.8 2026-11-23 (Ragnhild valgte «Del opp» i bmad-build). Kan først gjøres etter at sensuren er ferdig (epics.md, story 5.8, siste akseptkriterium).
+  status: Ansvarlig avklart 2026-11-28 (AV-21). Johannes W. Gaertner bytter utviklingsnøkkelen etter sensur. Selve byttet gjenstår.
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-9-redigere-preferansetekst.md`
+  summary: "[LØST 2026-11-26, PR #42] AGENTS.md sa fortsatt at 5.8 og 5.9 står i backlog, og nevner bare story 5.1 som grunn til å slette en eldre database (5.9 la til `preferanseversjon`)."
+  evidence: Funnet av Blind Hunter i gjennomgangen av story 5.9 2026-11-26. Løst 2026-11-26: Ragnhild valgte å rette AGENTS.md i PR #42, så statusen blir riktig når PR-en merges.
+
+## Deferred from: code review of spec-5-9-redigere-preferansetekst (2026-11-28)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-5-9-redigere-preferansetekst.md`
+  summary: "Ingen frontendtest viser at 401 på PUT eller POST `/api/vakter/{nr}/kandidater/{id}/preferanse` gir innloggingen med «sesjonen er utløpt». Fjernes `true` (beskyttet) i `lagrePreferanse` eller `provPreferanse` i `api.ts`, blir ingen test rød."
+  evidence: Funnet av Verification Gap og Blind Hunter i PR-gjennomgangen av story 5.9 2026-11-28 (Johannes). Hullet fantes for `provPreferanse` fra story 5.1; én `<App />`-test bør dekke begge kallene.
