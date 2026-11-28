@@ -112,6 +112,32 @@ test("nettverksfeil etter forsøk krever oppdatert rangering før valg", async (
   expect(kallTil(fetch, KANDIDATER_URL)).toBe(2);
 });
 
+test.each([
+  [409, "tolkning_paagar"],
+  [409, "ikke_feilet"],
+  [503, "ki_utilgjengelig"],
+] as const)("%i %s ved «Prøv igjen» viser melding ved raden og henter listen på nytt, uten å erstatte tabellen", async (status, kode) => {
+  const first = TO_GYLDIGE.kandidater[0];
+  const failed = { ...first, tolkestatus: "kunne_ikke_tolkes" as const, preferansekategori: null };
+  const sti = `${KANDIDATER_URL}/${first.id}/preferanse`;
+  const fetch = falskFetch({
+    [KANDIDATER_URL]: ok({ ...TO_GYLDIGE, kandidater: [failed] }),
+    [`POST ${sti}`]: feil(status, kode),
+  });
+  const bruker = userEvent.setup();
+  render(<Kandidatliste vaktnummer={4127} onVelg={vi.fn()} />);
+  await bruker.click(await screen.findByRole("button", { name: t.provPreferanse(first.navn) }));
+  const rad = screen.getByText(first.navn, { selector: ".ansattnavn" }).closest("tr")!;
+  expect(await within(rad).findByText(feiltekst(kode))).toBeTruthy();
+  // Toppmeldingen (utenfor tabellen, ikke avveiningspanelets eget `role="status"`).
+  const toppmelding = screen.getAllByRole("status").find((el) => !el.closest("table"))!;
+  expect(toppmelding.textContent).toBe(feiltekst(kode));
+  // Tabellen er ikke erstattet med et feilpanel: kandidaten og Velg-knappen er fortsatt der.
+  expect(screen.getByRole("button", { name: g.velgEtikett(first.navn) })).toBeTruthy();
+  expect(screen.getByRole("button", { name: t.provPreferanse(first.navn) })).toHaveProperty("disabled", false);
+  expect(kallTil(fetch, KANDIDATER_URL)).toBe(2);
+});
+
 describe("Kandidatliste (story 2.1)", () => {
   test("kostnad og satsfordeling vises på riktig kandidat", async () => {
     const grunnlag = TO_GYLDIGE.kandidater[0];

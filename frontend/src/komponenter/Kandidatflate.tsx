@@ -161,12 +161,23 @@ export function Kandidatliste({ vaktnummer, onVelg, demomodus = false }: { vaktn
     setRadmelding(null);
     statusRef.current?.focus();
     try {
-      const svar = await provPreferanse(vaktnummer, id);
+      let svar: { status: "tolket" | "feilet" | "endret" } | null = null;
+      try {
+        svar = await provPreferanse(vaktnummer, id);
+      } catch (feil) {
+        // 409 (tolkning_paagar/ikke_feilet) og 503 (ki_utilgjengelig) er forventede,
+        // forbigående tilstander, ikke en grunn til å kaste bort hele rangeringen: vis
+        // meldingen ved raden og hent listen på nytt, som ved redigering (5.9).
+        if (feil instanceof ApiFeil && (feil.status === 409 || feil.status === 503)) {
+          const tekst = feiltekst(feil.kode);
+          if (gyldig()) { setMelding(tekst); setRadmelding({ id, tekst }); }
+        } else throw feil;
+      }
       if (!gyldig()) return;
       const kandidater = await hentKandidater(vaktnummer);
       if (!gyldig()) return;
       setTilstand(tilstandFraSvar(kandidater));
-      setMelding(svar.status === "tolket" ? t.tolket : svar.status === "feilet" ? t.tolkefeil : t.tolkEndret);
+      if (svar) setMelding(svar.status === "tolket" ? t.tolket : svar.status === "feilet" ? t.tolkefeil : t.tolkEndret);
     } catch (feil) {
       if (!gyldig()) return;
       fokuserFeil.current = document.activeElement === statusRef.current;
