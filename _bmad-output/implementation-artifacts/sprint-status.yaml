@@ -190,7 +190,7 @@ action_items:
       når avveiningens identitet ikke stemmer, i stedet for reservetekst. Vurder å
       sende vist merke til ruten, så den svarer endret_grunnlag uten KI-kall."
     owner: "gruppa"
-    status: in-progress # 2026-11-29 Johan valgte variant A (bare frontend: egen tilstand og knapp for å laste listen på nytt, ingen endring i API-kontrakten) og C (linje under Feilsøking i README, gjort på main). Variant B (vist merke til ruten, endret_grunnlag uten KI-kall) er valgt bort. A gjenstår med bmad-build i branch med PR.
+    status: done # Gjelder fra merge av PR-en, med eventuelle endringer fra PR-gjennomgangen (Johan 2026-11-29). Den manuelle kontrollen gjøres i de avsluttende testene før innlevering (docs/innlevering/sjekkliste-live-ki.md). 2026-11-29 Johan valgte variant A (bare frontend: egen tilstand og knapp for å laste listen på nytt, ingen endring i API-kontrakten) og C (linje under Feilsøking i README). Variant B (vist merke til ruten, endret_grunnlag uten KI-kall) er valgt bort. A levert i branch retro-5-t4-endret-grunnlag, spec-retro-5-t4-endret-grunnlag.md, docs/ki-logg/2026-11-29-retro-5-t4.md.
     ref: "_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md"
   - id: "epic-5-retro-t5-refaktorer-tolkningsflyt"
     epic: 5

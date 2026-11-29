@@ -163,6 +163,7 @@ har satt opp, feiler testen.
 | | Én kandidat får `avveining_feilet` mens en annen får en gyldig forklaring. Begge flater viser reservetekst og fire nøkkeltall for kandidaten som velges. Bekreftelsen sender gjeldende grunnlagsmerke. | 5.4 |
 | | `forhandsgenerert`, `mal` og `mal` med tom `modell` (backend uten `demoinnhold.json`) vises i både kandidatlisten og godkjenningen | 5.7, retro 5, T3 |
 | | Forsinkede svar lar testen velge en uåpnet kandidat, åpne rad to og fullføre godkjenning mens rad én venter. Samme kandidat og merke gir ett forklaringskall gjennom begge flater. Nytt merke, ny flyt, navigasjon med ny sesjonskontroll og annen vakt utløser egne oppslag. Tomtilstanden utløser null forklaringskall. [Nettleserkontroll ved 680 px](ki-logg/2026-11-22-progressiv-lasting.md#nettleserkontroll). | 5.5 |
+| | Et svar (`ok` eller `avveining_feilet`) for samme vakt og kandidat med et annet, ikke-tomt merke gir «Grunnlaget er endret» med knappen «Last på nytt» i begge flater, ikke reserveteksten eller påstandene. Nøkkeltallene står, og Velg/Godkjenn er aktiv. Knappen henter listen eller grunnlaget på nytt, og forklaringen for det nye merket vises uten nytt forklaringskall. I listen står tabellen til ny GET er ferdig, statuslinjen har fokus og «Listen er lastet på nytt.», et sent svar etter vaktbytte vises ikke, og en GET som feiler gir feilpanelet. Tomt, manglende eller ikke-streng merke i svaret, tomt vist merke og feil vakt eller kandidat gir reservetekst som før. Et gjenbrukt svar overskriver ikke en forespørsel som finnes fra før, og et svar som ikke er gyldig for det nye merket (ukjent kilde, tomme påstander, live uten modell, ugyldig dato), gjenbrukes ikke. `endret` slettes fra oppslaget, så et merke som kommer tilbake (A–B–A), gir et nytt forklaringskall. Raden som ba om omlastingen, er åpen igjen og viser forklaringen uten nytt kall, også når den ikke er nr. 1. På godkjenningsflaten er «Last på nytt» sperret mens POST pågår og etter et usikkert POST-svar | retro 5, T4 |
 | [`godkjenningsflate.test.tsx`](../frontend/tester/komponenter/godkjenningsflate.test.tsx) | «Godkjenn erstatning» sender grunnlagsmerket; endret grunnlag krever nytt trykk; ugyldig kandidat og datafeil stopper godkjenning; allerede bemannet vakt gir bare «Til Vaktvalg» med fokus; sent POST-svar, sesjonsbytte og dobbeltklikk kontrolleres | 3.1, 3.2 |
 | | Kandidatkortets timetall, timebelastningslinje og ulempeindikator for den topprangerte kandidaten, uten avviksnotat, og tekstvarsel ved høy belastning | 4.5 |
 | | Avviksnotatet viser kostnad, nivå, timebelastning og ulempe for valgt og topprangert kandidat side om side uten å blokkere godkjenning, og oppdateres (her: forsvinner) ved endret grunnlag før ny bekreftelse kreves | 4.5 |
@@ -504,3 +505,21 @@ komponenttester. Etter gjennomgangen 2026-11-29 bestod 945 backendtester, fronte
 er utsatt til gruppas siste kontroll før innlevering, i
 [sjekklisten for live KI](innlevering/sjekkliste-live-ki.md). Mutasjonene som gjorde hver ny test rød, står i
 [KI-loggen](ki-logg/2026-11-28-retro-5-t2-t3.md).
+
+## Retro 5, T4 – endret grunnlag i forklaringspanelet (2026-11-29)
+
+[Spesifikasjonen](../_bmad-output/implementation-artifacts/spec-retro-5-t4-endret-grunnlag.md)
+retter R1 i [retroen for epic 5](../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md)
+som variant A, bare frontend. Komponenttestene står i tabellen over (retro 5, T4). Raden
+`{ grunnlagsmerke: METTE.grunnlagsmerke }` i «godkjenning forkaster svar …» er flyttet til en
+egen test, fordi et annet merke nå gir endret-tilstanden.
+
+Etter endringen bestod frontendbygget, 52 modultester og 133 komponenttester. Backend er
+ikke endret, og 945 backendtester bestod. Gjennomgangen 2026-11-29 la til 14 komponenttester
+(147): sperre etter usikkert POST og mens POST pågår, gjenbruk bare av svar som er gyldige
+for det nye merket, `endret` slettes fra oppslaget (A–B–A), tomt vist merke gir
+reservetekst, og raden som ba om omlastingen, åpnes igjen. Den manuelle kontrollen med to
+faner mot ekte backend i demo-modus, fokus på knappen og layout ved 680 px er ikke gjort.
+Den står i [sjekklisten for live KI](innlevering/sjekkliste-live-ki.md) under «Test fra en
+ren klone». Mutasjonene som gjorde de nye testene røde, står i
+[KI-loggen](ki-logg/2026-11-29-retro-5-t4.md).

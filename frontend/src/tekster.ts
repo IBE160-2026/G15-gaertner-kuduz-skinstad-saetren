@@ -165,6 +165,10 @@ export const TEKSTER = {
       poengnavn: { kostnad: "kostnadspoeng", timebelastning: "timebelastningspoeng", ulempe: "i ulempescore", preferanse: "preferansepoeng" },
       laster: "Henter KI-forklaring …", reserve: "Reservetekst · KI-forklaring utilgjengelig",
       reservetekst: "Vi kunne ikke vise en kontrollert KI-forklaring. Du kan bruke nøkkeltallene nedenfor til å vurdere kandidaten.",
+      // Svaret gjelder et nyere grunnlagsmerke enn visningen (retro 5, T4, R1). Ikke en KI-feil.
+      endret: "Grunnlaget er endret etter at visningen ble hentet. Last på nytt for å se en oppdatert forklaring.",
+      endretKilde: "Grunnlaget er endret · forklaringen er ikke vist",
+      lastPaaNytt: "Last på nytt",
       forhandsgenerert: (modell: string, dato: string) => `Forhåndsgenerert KI-forklaring · ${modell}, ${dato}`,
       mal: "Satt sammen fra beregnede tall, ikke KI-generert",
       kilde: (modell: string) => `KI-generert · ${modell}`,
@@ -174,6 +178,8 @@ export const TEKSTER = {
     tolket: "Preferansen er tolket. Rangeringen er oppdatert.",
     tolkefeil: "Preferansen kunne ikke tolkes. Du kan prøve igjen.",
     tolkEndret: "Preferansen er endret. Rangeringen er oppdatert.",
+    // Etter «Last på nytt» i et avveiningspanel med endret grunnlag (retro 5, T4).
+    listeLastetPaaNytt: "Listen er lastet på nytt.",
     provPreferanse: (navn: string) => `Prøv preferansen til ${navn} igjen`,
     // Kort melding i preferansecellen når «Prøv igjen» får et forventet nei fra API-et.
     // Nøkkelen er feilkoden. Rangeringen blir stående og hentes på nytt (retro 5, T2).

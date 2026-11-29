@@ -46,6 +46,9 @@ av Johannes 2026-11-10. Ikke drøftet i gruppa ennå — er dere uenige, endre t
 | 5.8 Live-KI for sensor | Sonnet | Konfigurasjon og dokumentasjon |
 | 5.9 Redigere preferansetekst (P-10B) | Opus | Skjemaendring, versjon i betinget lagring og grunnlagsmerke (P-09), samtidighet med låsen fra 5.1 |
 | Loggoppsett for backend (feilretting) | Sonnet | Avgrenset konfigurasjon, feil synes i terminalen |
+| Retro 5, T4: endret grunnlag i forklaringspanelet | Sonnet, gjennomgang med Opus | Avgrenset frontendtilstand, men oppslaget fra 5.5 og identitetsregelen i AD-4 må holde |
+
+Retro 5, T4 ble bygget på Opus: Johan valgte det ved oppstart, selv om anbefalingen var Sonnet med gjennomgang av Opus.
 
 Står en story ikke i tabellen, bruk regelen over og før den inn her.
 
