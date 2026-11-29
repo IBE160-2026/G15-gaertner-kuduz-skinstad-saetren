@@ -1,8 +1,32 @@
 # Turnushjelperen – beslutningsgrunnlag for ferdigstilling av PRD
 
-**Status: P-01–P-13 har vedtatte hovedvalg basert på skriftlige svar fra Johannes, Kim, Mithad og Ragnhild, bekreftet som gruppevedtak av Kim 2026-11-09. Følgevalgene i P-04/P-08/P-10/P-12/P-13 og dokumentasjonspunkt E-02 er avklart av Kim 2026-11-09 for senere innarbeiding i PRD. E-01 er lukket. Implementasjon og sluttkontroller er ikke utført gjennom dette dokumentet.**
+**Vedtaksstatus 2026-11-09 (historisk): P-01–P-13 har vedtatte hovedvalg basert på skriftlige svar fra Johannes, Kim, Mithad og Ragnhild, bekreftet som gruppevedtak av Kim 2026-11-09. Følgevalgene i P-04/P-08/P-10/P-12/P-13 og dokumentasjonspunkt E-02 er avklart av Kim 2026-11-09 for senere innarbeiding i PRD. E-01 er lukket. Implementasjon og sluttkontroller er ikke utført gjennom dette dokumentet.**
 
 Utarbeidet 2026-11-07 etter kontroll av hele arbeidstreets PRD, §§0–9 og FR-1–FR-14. Kontrollen gjelder krav og dokumentsamsvar, ikke implementert funksjonalitet, testresultater eller juridisk etterlevelse. PRD-endringene fra tidligere samme dag er med i kontrollgrunnlaget. Lokal HEAD ved kontrollstart: `a6285ca`.
+
+## Oppdatert status 2026-11-29
+
+De opprinnelige alternativene, medlemmenes svar og vedtakene 08.–09.11 er bevart
+nedenfor. Der det står «gjenstår», «må innarbeides» eller «ikke utført», gjelder det
+tidspunktet for den opprinnelige kontrollen, med mindre en senere dato er oppgitt.
+Gjennomføringen følges i [beslutningsreferatet §14](avklaringspunkter.md#14-statuskontroll-2026-11-29)
+og [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml).
+
+| Område | Status og henvisning 29.11 |
+| --- | --- |
+| Dokumentinnarbeiding etter møtet | Utført 10.11 i PRD og berørte plandokumenter; se [valideringsrapporten](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/validation-report-2026-11-10.md). Det er senere statusvedlikehold i gjeldende PRD og vurderingsmatrise som fortsatt må følges opp (K-06). |
+| P-01–P-09 og P-11 | Hovedkravene om beregning, KI-status, faktakontroll, referanse, datadekning, ny bekreftelse og tomtilstand er levert. [Referatet §14.1](avklaringspunkter.md#141-gjennomført-arbeid-og-bevis) knytter dem til implementasjon og kontrollbevis. T4s tydeligere UX ved endret forklaringsgrunnlag gjenstår som forbedring. |
+| P-10B / story 5.9 | Levert og merget 28.11, PR #42 (`c6817df`), etter fungerende kjerneflyt. Se [spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-5-9-redigere-preferansetekst.md) og [KI-loggen](../ki-logg/2026-11-26-story-5-9-redigere-preferansetekst.md). Forslaget om utsettelse i [avklaringsrunden 22.11](avklaringsrunde-2026-11-22.md) ble ikke vedtatt. |
+| P-12 | Varig godkjenning er levert. Historisk lagring av vist forklaring er fortsatt utenfor v1; valgfri to-kandidatsammenligning i P-07 er fortsatt et strekkmål. |
+| P-13 / OP-02 | Mobil og nettbrett er v2 etter AV-17 (14.11). Smale skrivebordsvinduer er kontrollert i story 4.6. Ekstern forståelsestest og gruppas designvurdering er gjennomført og godkjent 25.11; se [protokollen](../testing/2026-11-22/p13-protokoll.md). Den nye datafeilteksten er godkjent, men ikke prøvd på en ny deltaker. |
+| E-01 / E-02 | E-01 er lukket som dokumentasjonspunkt 08.11. [E-02-sammenligningen](../emne/e-02-proposal-sammenligning.md) er forberedt og oppdatert 29.11; endelig kontroll på innleveringscommit gjenstår. |
+| ÅB-8 / story 5.8 | Nøkkeloppsettet er avgjort med AV-20 og AV-21: terminalvariabel og felles utviklingsnøkkel med Johannes som eier. Storyen står `done` etter AV-22, mens faktisk levering og sluttkontroller gjenstår i [sjekklisten](../innlevering/sjekkliste-live-ki.md). |
+
+Alle 30 stories i epic 1–5 står `done`. Det betyr ikke at alle leveringskontroller
+eller senere forbedringer er utført. Åpne gruppevalg, innleveringsarbeid, T4 og
+kjente begrensninger er samlet i [referatet §14.2](avklaringspunkter.md#142-åpne-punkter-og-vedtatte-avgrensninger).
+Denne statusoppdateringen registrerer eksisterende vedtak og gjennomføring; den
+vedtar ingen nye produktkrav eller utsettelser.
 
 ## 1. Bruk dokumentet i gruppemøtet
 
@@ -432,6 +456,11 @@ Kjerneformålet er beholdt: støtte turnusansvarlig ved ombemanning av én vakt 
 
 ## 6. Samordning og kontroller etter møtet
 
+**Historisk arbeidsliste fra 07.–09.11.** Dokumentinnarbeidingen ble utført 10.11,
+og implementasjonen er senere levert som beskrevet i [oppdatert status](#oppdatert-status-2026-11-29).
+Tabellen bevares for å vise hvilke avvik som utløste arbeidet. ÅB-8-avsnittet under
+er også historisk; valget ble senere avgjort i AV-21.
+
 Dette er dokumentarbeid eller kvalitetssikring, ikke nye produktvalg. Ikke merk oppgaver som utført bare fordi de står her.
 
 | Punkt | Faktisk avvik eller kontrollbehov | Anbefalt oppfølging |
@@ -462,6 +491,10 @@ Dette er dokumentarbeid eller kvalitetssikring, ikke nye produktvalg. Ikke merk 
 
 ## 7. Hva må være på plass for å kalle PRD-en ferdig?
 
+**Historiske ferdigstillingskriterier fra 09.11.** Innarbeidingen og senere
+gjennomføring er registrert i [oppdatert status](#oppdatert-status-2026-11-29).
+E-02s sluttkontroll består; de øvrige punktene skal ikke leses som en ny restliste.
+
 Kontrollen gir et samlet grunnlag for de kjente avklaringene nå. Den gir ingen garanti mot nye funn under implementasjon. Følgende er foreslått ferdigstillingskriterium for dokumentet:
 
 **Status etter avklaringene 2026-11-09:** Hovedvalgene P-01–P-13 er vedtatt, inkludert begge delvalg i P-05 og felles tillegg i P-06/P-11. P-04 retter fasitforventningen uten å endre seeddata; P-08 viser datagrensen og stopper vurdering/godkjenning på ufullstendig grunnlag; P-07s valgfrie sammenligning er et strekkmål etter fungerende v1. P-10B planlegges som egen story etter kjerneflyten; P-12B er utsatt til kjerneflyten virker og er ikke krav i v1. Gruppemedlemmene har felles ansvar for P-13s mobil-/nettbrettavklaring og forståelsestest. E-02 er avklart mot proposalen i `ee6d798` med avviksliste over; samsvar med faktisk levert app kontrolleres ved innlevering. Vedtakene må fortsatt føres i beslutningsreferatet og samordnes med PRD, stories og arkitektur før dokumentene kan kalles ferdige.
@@ -476,6 +509,9 @@ Kontrollen gir et samlet grunnlag for de kjente avklaringene nå. Den gir ingen 
 Dette dokumentet er beslutningsgrunnlag for innarbeiding i PRD. Ferdig PRD krever fortsatt samordning med beslutningsreferatet, stories og arkitektur. Åpne implementasjons- og sluttkontroller skal ikke omtales som utført før de er dokumentert.
 
 ## 8. Kontrollens dekning og kilder
+
+Tabellen dokumenterer dekningen ved den opprinnelige PRD-kontrollen. Senere
+kontroller og avgjørelser står i [oppdatert status](#oppdatert-status-2026-11-29).
 
 | PRD-del | Resultat av kontrollen |
 | --- | --- |

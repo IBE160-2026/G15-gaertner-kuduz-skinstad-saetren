@@ -1,4 +1,24 @@
-# Fire gjenstående gruppevalg
+# Fire gruppevalg – avklaringsrunde 22.11.2026
+
+## Oppdatert status 29.11.2026
+
+Dette dokumentet bevarer forslagene og Kims svar fra 22.11. Nyere gjennomføring og
+gruppevedtak er ført nedenfor. **Av de fire opprinnelige valgene er bare den generelle
+versjonslåsepolicyen fortsatt åpen.**
+
+| Punkt | Status 29.11 | Grunnlag og videre oppfølging |
+| --- | --- | --- |
+| 1. Nattevakters sluttdato | Avklart 22.11 | Startdato beholdes i v1, samlet sluttdatoendring er v2. Se [referatet §11](avklaringspunkter.md#2026-11-22--nattevakters-dato-i-v1). AV-02s klokkeslett og KS-03s faktiske varighet gjelder fortsatt. |
+| 2. Eksakte versjonslåser | Gruppevalg åpent | Eksakte låser brukes i dag, men ingen generell policy om videreføring er vedtatt. Det åpne gruppevalget står i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). Forslaget nedenfor er fortsatt et forslag. |
+| 3. Story 5.9 / P-10B | Levert 28.11 | Forslaget om utsettelse ble ikke vedtatt. Preferanseredigering ble godkjent av Johannes på vegne av gruppa og merget i PR #42 (`c6817df`). Se [spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-5-9-redigere-preferansetekst.md) og [KI-loggen med rettinger og A–B–A-kontroll](../ki-logg/2026-11-26-story-5-9-redigere-preferansetekst.md). |
+| 4. Sensornøkkel, ansvar og kreditt | Avklart 28.11, levering gjenstår | AV-21 valgte den felles utviklingsnøkkelen med egen kredittgrense, med Johannes som eier og ansvarlig for levering og bytte etter sensur. Anbefalingen nedenfor om en egen sensornøkkel ble ikke vedtatt. Se [AV-21](avklaringspunkter.md#2026-11-28--sensor-bruker-utviklingsnøkkelen-av-21-åb-8-story-58) og [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md). |
+
+Nøkkelvalget er lukket; nøkkellevering, historikksjekk, ren klone med demo/live,
+stopp av utviklingsbruk og bytte etter sensur gjenstår. Story 5.8 står `done` etter
+AV-22, med innleveringsoppgavene skilt ut. Samlet gjennomføringsstatus og øvrige
+rester står i [referatet §14](avklaringspunkter.md#14-statuskontroll-2026-11-29).
+
+## Opprinnelig forslag 22.11.2026
 
 Forslag til én samlet avklaringsrunde 22.11.2026. Punkt 1 er godkjent av Kim;
 punkt 2–4 står fortsatt som forslag.
@@ -19,6 +39,9 @@ forbrukstall er ukjent kostnad, ikke null. Se [testveiledningen](../modelltest-o
 og AV-16/ÅB-8 i [referatet](avklaringspunkter.md#13-målbare-prd-mål-og-beslutningseiere-2026-11-13).
 
 ## Svar
+
+**Historiske svar fra 22.11.2026.** Punktene nedenfor gjengir status da svarene ble
+gitt. Senere avklaringer og gjennomføring står i tabellen øverst.
 
 Kim svarte 22.11: «1 ok 2 avvent til gruppeavgjørelse 3. Holdes åpen foreløpig
 4. Holdes åpen foreløpig».

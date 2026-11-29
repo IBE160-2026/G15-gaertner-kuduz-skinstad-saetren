@@ -6,7 +6,8 @@
 > **Deltakere:** Johannes W. Gaertner, Mithad Kuduz, Kim O. Skinstad og Ragnhild Sætren  
 > **Beslutningsgrunnlag:** [IBE160_Beslutningsgrunnlag_PR4_Story12_OPPDATERT.pdf](IBE160_Beslutningsgrunnlag_PR4_Story12_OPPDATERT.pdf) (oppdatert 2026-10-31, 6 sider)  
 > **Dokumentstatus:** Beslutningsreferat; vedtatte beslutninger og åpne oppfølgingspunkter  
-> **Sist oppdatert:** 2026-11-28 (AV-22: regel for delvis levering av en story, T6 i retroen for epic 5, ført i §2 og §11); 2026-11-28 (AV-21: sensor bruker utviklingsnøkkelen, ÅB-8 avgjort, ført i §2, §11 og §13); 2026-11-25 (P-13 lukket etter ekstern forståelsestest og gruppas designvurdering, ført i §11 og §12); 2026-11-19 (story 5.1 ferdigstilt med «Prøv igjen», PR #33, OP-03 løst, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (story 5.1 står som `in-progress`, «Prøv igjen» utsatt, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (AV-19: feilregler for preferansetolkning, ført i §2, §11 og §13); 2026-11-16 (story 4.4 ferdig, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (AV-18: porttyper som frosne dataklasser, ført i §2 og §11); 2026-11-15 (lik totalscore med eksakt `Fraction` og statuslinjen i AGENTS.md etter story 4.4, ført i §11); 2026-11-15 (faktarettelser i AGENTS.md, ført i §11); 2026-11-14 (AV-17: mobil og nettbrett er v2, smale nettleservinduer gjelder i v1; OP-16: komponenttester for frontend og manuell kontroll etter alternativ A, ført i §2 og §11); 2026-11-13 (AV-15/AV-16: målbare suksessmål og beslutningseiere ført i §13); 2026-11-12 (OP-05: test på macOS og fra ren klone ført i §11; K-01 løst og OP-09 bortfalt, ført i §11); 2026-11-11 (avgrensning og akseptmål for forståelsestesten i P-13 ført i §12; 2026-11-10: P-01–P-13 og E-01/E-02 fra beslutningsgrunnlaget 2026-11-07 ført i §12, dokumentvedtak skilt fra implementasjon og utestående kontroll)
+> **Sist oppdatert:** 2026-11-29. Gjeldende gjennomføring, bevis og rester står i [§14](#14-statuskontroll-2026-11-29). Oversikten i §2 og henvisningene er oppdatert; daterte vedtak, møtesvar og historiske arbeidslister er bevart.
+> **Tidligere oppdateringer:** 2026-11-28 (AV-22: regel for delvis levering av en story, T6 i retroen for epic 5, ført i §2 og §11); 2026-11-28 (AV-21: sensor bruker utviklingsnøkkelen, ÅB-8 avgjort, ført i §2, §11 og §13); 2026-11-25 (P-13 lukket etter ekstern forståelsestest og gruppas designvurdering, ført i §11 og §12); 2026-11-19 (story 5.1 ferdigstilt med «Prøv igjen», PR #33, OP-03 løst, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (story 5.1 står som `in-progress`, «Prøv igjen» utsatt, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (AV-19: feilregler for preferansetolkning, ført i §2, §11 og §13); 2026-11-16 (story 4.4 ferdig, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (AV-18: porttyper som frosne dataklasser, ført i §2 og §11); 2026-11-15 (lik totalscore med eksakt `Fraction` og statuslinjen i AGENTS.md etter story 4.4, ført i §11); 2026-11-15 (faktarettelser i AGENTS.md, ført i §11); 2026-11-14 (AV-17: mobil og nettbrett er v2, smale nettleservinduer gjelder i v1; OP-16: komponenttester for frontend og manuell kontroll etter alternativ A, ført i §2 og §11); 2026-11-13 (AV-15/AV-16: målbare suksessmål og beslutningseiere ført i §13); 2026-11-12 (OP-05: test på macOS og fra ren klone ført i §11; K-01 løst og OP-09 bortfalt, ført i §11); 2026-11-11 (avgrensning og akseptmål for forståelsestesten i P-13 ført i §12; 2026-11-10: P-01–P-13 og E-01/E-02 fra beslutningsgrunnlaget 2026-11-07 ført i §12, dokumentvedtak skilt fra implementasjon og utestående kontroll)
 > **Plassering:** `docs/beslutninger/avklaringspunkter.md`
 
 ## 1. Formål, status og leseveiledning
@@ -21,11 +22,15 @@ Dette dokumentet gjengir beslutningene fra gruppemøtet 2. november 2026 om PR #
 - **Forslag, ikke vedtatt:** Kan brukes som innspill i planlegging, men må ikke behandles som bindende beslutning.
 - **Kontroll gjenstår:** En beslutning om å kontrollere noe er tatt, men selve kontrollen er **ikke** utført eller dokumentert her.
 
-**Viktig skille:** At alle de 12 nummererte beslutningspunktene er gjennomgått, betyr ikke at alle korrigeringer er utført, at PR #4 er godkjent eller at Story 1.2 er `done`. Repoet er ikke kontrollert mot sitt siste innhold ved utarbeidelsen av dette referatet. Alle konsekvensbeskrivelser må derfor følges opp mot faktiske prosjektfiler før endring.
+**Viktig skille ved utarbeidelsen 02.11:** At alle de 12 nummererte beslutningspunktene er gjennomgått, betyr ikke at alle korrigeringer er utført, at PR #4 er godkjent eller at Story 1.2 er `done`. Repoet var ikke kontrollert mot sitt siste innhold ved utarbeidelsen av dette referatet. Senere godkjenninger står i §11, og oppdatert gjennomføringsstatus står i [§14](#14-statuskontroll-2026-11-29).
 
 **Godkjenningstrinn:** Godkjent spesifikasjon av Story 1.2 betyr `ready-for-dev`; `done` forutsetter data, implementasjon og nødvendige tester i samsvar med gjeldende ferdigkriterier. En teknisk mergebar PR er ikke automatisk faglig godkjent. Åpne korrigeringspunkter kan bli stående etter merge (KS-01), men eksisterende PR-godkjenningskrav gjelder fortsatt.
 
 ## 2. Beslutningsoversikt
+
+Statuskolonnene er avstemt 29.11.2026. «Vedtatt» beskriver beslutningen;
+gjennomføring og restarbeid står i [§14](#14-statuskontroll-2026-11-29). Datoer og
+ansvar fra de opprinnelige meldingene er bevart i §3–§13 og vedtaksloggen i §11.
 
 ### 2.1 Hovedbeslutninger (nummereringen følger PDF-en)
 
@@ -49,13 +54,13 @@ Dette dokumentet gjengir beslutningene fra gruppemøtet 2. november 2026 om PR #
 | ID | Tema | Status | Kort registrering | Ansvarlig |
 |---|---|---|---|---|
 | K-01 | Feil regneeksempel | Løst 2026-11-02 (registrert 2026-11-12) | `22 + 2 × 21 + 3 × 29 = 151`, ikke 136. Eksempelet er byttet til 182 p = kveld 16 t · helg 32 t · natt 34 t i `1a7ad04`, før merge av PR #4 (§11). | Ragnhild Sætren |
-| K-02 | Høy timebelastning | Vedtatt 2026-11-09 (P-04) | Terskel minst 32,4 t før visningsavrunding. Ingrid beholdes på 32 t og er under grensen; retting av forventning i Story 1.2 er dokumentarbeid, visning/test gjenstår. | Gruppen |
+| K-02 | Høy timebelastning | Gjennomført i story 4.2, kontrollert 2026-11-15 | Vedtaket 09.11 (P-04) er innarbeidet: terskel minst 32,4 t før visningsavrunding. Ingrid beholdes på 32 t og er under grensen. Visning, grensetester og nettleserkontroll er dokumentert i §4 og §14.1. | Gruppen |
 | K-03 | Avrunding | Vedtatt | Beregn/sorter uavrundet; vis én desimal. | Ikke bestemt |
-| K-04 | `RangertKandidat`/KI-kontrakt | Produktvalg vedtatt 2026-11-09 (P-06/P-07); kontrakt og tester gjenstår | Strukturerte, faktakontrollerte begrunnelser og én forhåndsberegnet referansekandidat; se §12. | Gruppen |
-| K-05 | KI-sporbarhet | Prinsipp vedtatt; kontroll åpen | Behold logging uendret; sjekk senere dokumentasjon inkl. tak 300. | Ikke bestemt |
-| K-06 | Dokumentkvalitet | Samordning pågår 2026-11-10 | P-vedtakene føres i planleggingsdokumentene; endelig dokumentkontroll gjenstår. | Gruppen |
+| K-04 | `RangertKandidat`/KI-kontrakt | Gjennomført i 4.4 og 5.3/5.4 | Produktvalgene 09.11 (P-06/P-07) er levert: strukturerte, faktakontrollerte begrunnelser og én forhåndsberegnet referansekandidat. Porttypen følger AV-18. Se §14.1. | Gruppen |
+| K-05 | KI-sporbarhet | Delvis kontrollert 2026-11-29; samlet sluttkvittering åpen | Prompt-, rettings-, reviewspor og begrunnelse for tak 300 finnes. Avgrenset bevis og kontrollens restomfang står i §4 og §14.2. Loggreglene følger AV-08 med senere registrerte endringer. | Ikke bestemt |
+| K-06 | Dokumentkvalitet | Innarbeidet 2026-11-10; senere statusvedlikehold pågår | De tre beslutningsdokumentene er oppdatert 29.11 med bevart historikk. Foreldet status i gjeldende PRD og vurderingsmatrise og endelig leveransekontroll følges fortsatt opp (§14.2). | Gruppen |
 | OP-01 | Avgrensninger i v1 | Vedtatt | Ingen omfattende tariff-, fraværs-, stillingsprosent-, helligdags- eller juridisk modell. | Ikke bestemt |
-| OP-02 | UX og mobil | Vedtatt; ansvar presisert 2026-11-13 (AV-16) | Samordne mockuper nå; detaljert UX, mobil og brukerprøving etter fungerende kandidatvisning. Mobil-/nettbrettvalg før story 4.6 ferdigstilles (§13). | Hele gruppa |
+| OP-02 | UX og mobil | Avgrensning vedtatt i AV-17; P-13 lukket 2026-11-25 | Mobil/nettbrett er v2. Smale skrivebordsvinduer er kontrollert i 4.6. Ekstern forståelsestest og gruppas designvurdering er gjennomført; den nye datafeilteksten er ikke prøvd på en ny deltaker (§11 og §14.1). | Hele gruppa |
 | OP-03 | KI-feil ved preferansetolkning | Løst 2026-11-19 (P-05 2026-11-09, AV-19 2026-11-16, «Prøv igjen» PR #33) | Midlertidig 50 poeng med egen vente-/feilstatus, avgrensede nye forsøk og brukerutløst nytt forsøk. Ventetrinn, antall forsøk, tidsbudsjett og sluttstatus er fastsatt i AV-19. Brukerutløst nytt forsøk er levert og godkjent (§11). | Gruppen |
 | OP-04 | Agentoppsett/underagenter | Vedtatt 2026-11-04 | Gjennomgått og godkjent: `bmad-build` kjøres med underagenter, som i AGENTS.md fra PR #5 (§11). | Johannes W. Gaertner (godkjent på vegne av gruppa) |
 | OP-05 | Ren klone/plattformtesting | Delvis vedtatt 2026-11-07; macOS og ren klone testet 2026-11-11 og 2026-11-12 | Koden skrives for å virke på tvers av operativsystem og testes fysisk først og fremst på Windows. Begrunnelsen 07.11 om at ingen i gruppa har Mac, var feil: Ragnhild har Mac. Appen er testet på macOS (275 av 275 backendtester 11.11) og fra ren klone på macOS (337 av 337 backendtester og 26 av 26 frontendtester 12.11). Linux kjøres bare i CI (§11). | Johannes W. Gaertner |
@@ -75,26 +80,30 @@ Dette dokumentet gjengir beslutningene fra gruppemøtet 2. november 2026 om PR #
 | AV-13 | Enhet i designtokens | Vedtatt 2026-11-06 | Skriftstørrelser i `rem`; spacing, kanter, radius, sporing og faste bredder i `px`. Ingen rå størrelser i komponentene (§11). | Johannes W. Gaertner (vedtatt på vegne av gruppa) |
 | AV-14 | Layoutbredde | Vedtatt 2026-11-06 | Appbar over hele bredden; innholdet får `max-width: 1180px`. Fast bredde på 1180px forkastes (§11). | Johannes W. Gaertner (vedtatt på vegne av gruppa) |
 | AV-15 | Målbare suksessmål i PRD §7 | Vedtatt 2026-11-13 | SM-3 etter ferdig kandidatberegning uten ekstra handling; SM-4 med faktakontrollert relevant myk faktor og særtilfeller; SM-C2 med faktakontroll og 90 s for live avveining (§13). | Hele gruppa; Kim O. Skinstad bekreftet på vegne av gruppa |
-| AV-16 | Beslutningseiere i PRD §8 | Vedtatt 2026-11-13 | Hele gruppa eier åpne valg om mobil/nettbrett og sensors OpenRouter-nøkkel. Fristene og åpne valg står i §13. | Hele gruppa; Kim O. Skinstad bekreftet på vegne av gruppa |
+| AV-16 | Beslutningseiere i PRD §8 | Vedtatt 2026-11-13; valgene senere avgjort | Hele gruppa eier valgene om mobil/nettbrett og sensors OpenRouter-nøkkel. Mobilvalget er avgjort i AV-17 og nøkkelvalget i AV-21. Gjennomføring og rester står i §13–§14. | Hele gruppa; Kim O. Skinstad bekreftet på vegne av gruppa |
 | AV-17 | Mobil, nettbrett og smale vinduer | Vedtatt 2026-11-14 | Mobil og nettbrett er v2. V1 skal fungere godt i smale nettleservinduer, for eksempel på en skjerm på høykant eller med flere vinduer side om side. Story 4.6 skrives om (§11). | Johannes W. Gaertner, Mithad Kuduz og Ragnhild Sætren |
-| AV-18 | Porttyper i `domene/porter` | Vedtatt ved godkjenning av PR #29 den 16.11.2026 (Ragnhild Sætren), gjennom gruppas vanlige PR-prosess der ett medlem gjennomgår og godkjenner på vegne av gruppa. Arkitekturvalget bygger på tidligere beslutning og implementasjon. Krever ingen separat gruppegodkjenning. | Portene `TolketPreferanse` og `RangertKandidat` er frosne dataklasser uten logikk, ikke Pydantic-modeller som arkitekturen opprinnelig sa. Pydantic brukes i `adaptere/api` (§11). | Ragnhild Sætren (gjennomgang av PR #29); bekreftes av gruppa |
+| AV-18 | Porttyper i `domene/porter` | Vedtatt ved godkjenning av PR #29 den 16.11.2026 (Ragnhild Sætren), gjennom gruppas vanlige PR-prosess der ett medlem gjennomgår og godkjenner på vegne av gruppa. Arkitekturvalget bygger på tidligere beslutning og implementasjon. Krever ingen separat gruppegodkjenning. | Portene `TolketPreferanse` og `RangertKandidat` er frosne dataklasser uten logikk, ikke Pydantic-modeller som arkitekturen opprinnelig sa. Pydantic brukes i `adaptere/api` (§11). | Ragnhild Sætren (godkjent på vegne av gruppa i PR #29) |
 | AV-19 | Feilregler for preferansetolkning (P-05/OP-03) | Vedtatt 2026-11-16 (Ragnhild Sætren, på vegne av gruppa) | Ved 5xx og nettverksfeil 3 nye forsøk etter 2, 4 og 8 s. 429 teller ikke som forsøk og venter til `X-RateLimit-Reset` (minst 1 s; 60 s uten lesbar verdi). All venting for én tekst er begrenset til 90 s. 402, andre 4xx og ubrukelige svar prøves ikke på nytt. Sluttstatus er `kunne_ikke_tolkes` med feiltype lagret. Se §11. «Prøv igjen»-knappen er ikke en del av dette vedtaket. | Ragnhild Sætren (verdiene er Mithad Kuduz' forslag i PR #30) |
-| AV-20 | Nøkkel til live KI for sensor (story 5.8) | Vedtatt 2026-11-23 | Sensor setter `OPENROUTER_API_KEY` i terminalen før backend startes, slik README allerede viser. Backend leser fortsatt ikke `.env`. Akseptkriteriet i story 5.8 om å kopiere `.env.example` til `.env` er rettet. Hvilken nøkkel sensor får (ÅB-8), er ikke avgjort her (§11). | Hele gruppa; Ragnhild Sætren bekreftet på vegne av gruppa |
+| AV-20 | Nøkkel til live KI for sensor (story 5.8) | Vedtatt 2026-11-23 | Sensor setter `OPENROUTER_API_KEY` i terminalen før backend startes, slik README viser. Backend leser fortsatt ikke `.env`. Akseptkriteriet i 5.8 er rettet. Selve nøkkelvalget ble senere avgjort 28.11 i AV-21 (§11). | Hele gruppa; Ragnhild Sætren bekreftet på vegne av gruppa |
 | AV-21 | Hvilken nøkkel sensor bruker for live KI (ÅB-8, story 5.8) | Vedtatt 2026-11-28 | Sensor bruker den felles utviklingsnøkkelen (utfall 1 i ÅB-8). Nøkkelen har en egen kredittgrense i OpenRouter. Johannes W. Gaertner eier nøkkelen. Han sender den til sensor på e-post og i direktemelding i Teams, og den står i tillegg i innleveringsteksten, aldri i repoet. Utviklingsbruken på nøkkelen stopper ved innlevering, og Johannes bytter nøkkelen etter sensur (§11). | Hele gruppa; Johannes W. Gaertner bekreftet på vegne av gruppa |
 | AV-22 | Delvis levering av en story (T6 og S1 i retroen for epic 5) | Vedtatt 2026-11-28 | En story kan settes til `done` med akseptkriterier delt ut til `deferred-work.md` («Del opp») bare når kriteriene ikke kan oppfylles før innleveringsfristen, fordi de hører til innleveringen eller sensuren. Kriteriene endres ikke. Kriterier som kan oppfylles før fristen, holder storyen `in-progress`, som story 5.1. Story 5.8 blir stående `done` (§11). | Hele gruppa; Johannes W. Gaertner bekreftet på vegne av gruppa |
-| OP-10 | Story 1.3 | Vedtatt 2026-11-06; de fire spørsmålene avklart i spesifikasjonen 2026-11-06 | Johannes W. Gaertner tar Story 1.3. Vite-proxy, personlig eller tilfeldig testpassord, PyJWT 2.15.1 og `hashlib.scrypt`, tabellen `bruker`. JWT-nøkkelen lages tilfeldig ved oppstart, avvik fra epics (§11). | Johannes W. Gaertner |
-| OP-11 | Story 1.5 | Meldt 2026-11-08 | Mithad Kuduz tar Story 1.5, Vaktoversikt med «Krever handling». Implementeringen starter etter at PR #8 (Story 1.4) er merget (§11). | Mithad Kuduz |
-| OP-12 | Story 2.3 | Meldt 2026-11-11 | Mithad Kuduz tar Story 2.3, 11-timersregelen (daglig hvile). Implementeringen starter etter at PR #14 (Story 2.2) er merget, og etter at gruppa har avklart om overlappende vakter også skal telle under 11-timersregelen (§11). | Mithad Kuduz |
-| OP-13 | Story 3.1 | Meldt 2026-11-12 | Johannes W. Gaertner tar Story 3.1, Velge kandidat og se godkjenningsflaten. Arbeidet går parallelt med Story 2.4 (Ragnhild Sætren), fordi 3.1 bruker listen over gyldige kandidater uansett hvor mange regler som finnes (§11). | Johannes W. Gaertner |
+| OP-10 | Story 1.3 | Ferdig; ansvar og oppsett avklart 2026-11-06 | Johannes tok storyen. Vite-proxy, personlig eller tilfeldig testpassord, PyJWT 2.15.1 og `hashlib.scrypt`, tabellen `bruker`. JWT-nøkkelen lages tilfeldig ved oppstart, avviket er dokumentert i §11. Se sprintstatus via §14. | Johannes W. Gaertner |
+| OP-11 | Story 1.5 | Ferdig; ansvar meldt 2026-11-08 | Mithad tok Vaktoversikt med «Krever handling», etter PR #8. Den opprinnelige meldingen står i §11; ferdigstatus i sprintstatus via §14. | Mithad Kuduz |
+| OP-12 | Story 2.3 | Ferdig; ansvar meldt 2026-11-11 | Mithad tok 11-timersregelen etter PR #14. Overlapp og periodekant er avklart og gjennomført (§11 og §14.1). | Mithad Kuduz |
+| OP-13 | Story 3.1 | Ferdig; ansvar meldt 2026-11-12 | Johannes tok godkjenningsflaten parallelt med 2.4, siden flaten bruker regelmotorens gyldige liste. Historikken står i §11; ferdigstatus i sprintstatus via §14. | Johannes W. Gaertner |
 | OP-14 | Story 2.4 | Meldt 2026-11-11; implementert 2026-11-12; PR #17 godkjent og merget av Mithad 2026-11-13 | Ragnhild Sætren tar Story 2.4, 35-timersregelen (ukentlig fri). Beslutning A (overlapp telles med i unionen, som fasiten) og B (nøytral tekst ved tom liste til 2.6) er avgjort i storyen (§11). | Ragnhild Sætren |
-| OP-15 | Story 2.5 | Meldt 2026-11-13 | Mithad Kuduz tar Story 2.5, Ekskludert-boks med oppsummering av utelukkelser. Bygget med Sonnet 5 etter anbefalingen i docs/modellvalg-stories.md. | Mithad Kuduz |
-| OP-16 | Komponenttester for frontend | Vedtatt 2026-11-14; implementert på branchen `frontend-komponenttester`, PR-gjennomgang gjenstår | Vitest 5.1.0 med Testing Library og jsdom 28.1.0 ved siden av `node --test`, én kommando (`npm run test`). De fem utsatte punktene fra 1.5, 2.1, 2.4, 2.5 og 3.1 er dekket. Manuell kontroll bare der testene ikke kan kontrollere det aktuelle (alternativ A), etter sjekklisten i `docs/testing.md` (§11). | Johannes W. Gaertner |
-| OP-17 | Story 4.5 | Meldt 2026-11-17 | Mithad Kuduz tar Story 4.5, Avviksnotat og nøkkeltall på godkjenningsflaten. Avhengighetene (4.2, 4.3, 4.4, 4.7) er alle `done`. Bygget med Sonnet 5 etter anbefalingen i docs/modellvalg-stories.md. | Mithad Kuduz |
+| OP-15 | Story 2.5 | Ferdig; ansvar meldt 2026-11-13 | Mithad leverte Ekskludert-boksen med oppsummering av utelukkelser. Bygget med Sonnet 5 etter anbefalingen i docs/modellvalg-stories.md (§11 og §14). | Mithad Kuduz |
+| OP-16 | Komponenttester for frontend | Vedtatt og merget i PR #20, 2026-11-14 (`388f1fb`) | Vitest 5.1.0 med Testing Library og jsdom 28.1.0 ved siden av `node --test`, én kommando (`npm run test`). De fem utsatte punktene fra 1.5, 2.1, 2.4, 2.5 og 3.1 er dekket. Manuell kontroll følger fortsatt alternativ A og [testveiledningen](../testing.md) (§11 og §14.1). | Johannes W. Gaertner |
+| OP-17 | Story 4.5 | Ferdig; ansvar meldt 2026-11-17 | Mithad leverte avviksnotat og nøkkeltall på godkjenningsflaten etter 4.2/4.3/4.4/4.7. Bygget med Sonnet 5 etter anbefalingen i docs/modellvalg-stories.md (§11 og §14). | Mithad Kuduz |
 | OP-18 | Story 5.2 | Meldt 2026-11-20; implementert, gjennomgått (PR #34) og merget av Kim O. Skinstad 2026-11-20 | Mithad Kuduz tar Story 5.2, Rangeringen bruker tolkede preferanser. Avhengighetene (4.4, 5.1) er begge `done`. Bygget med Sonnet 5, gjennomgang med Opus, etter anbefalingen i docs/modellvalg-stories.md. | Mithad Kuduz |
-| OP-19 | Story 5.7 | Meldt 2026-11-22 | Mithad Kuduz tar Story 5.7, Demo-modus uten API-nøkkel. Avhengighetene (5.1, 5.3, 4.7) er alle `done`. Bygges med Sonnet 5, etter anbefalingen i docs/modellvalg-stories.md. | Mithad Kuduz |
-| OP-20 | Story 5.8 | Meldt 2026-11-23 | Ragnhild Sætren tar Story 5.8, Sensor kan kjøre live KI, på branchen `story-5.8-sensor-live-ki`. Avhengigheten 5.7 er `done`. README-delen følger AV-20; levering av nøkkel avhenger fortsatt av ÅB-8. | Ragnhild Sætren |
+| OP-19 | Story 5.7 | Ferdig; PR #38 merget 2026-11-23 (`8a9bdfc`) | Mithad leverte demo-modus uten API-nøkkel etter 5.1/5.3/4.7. Bygget med Sonnet 5 etter anbefalingen i docs/modellvalg-stories.md. Kildemerking og demooppslag ble fulgt opp i PR-en (§14.1). | Mithad Kuduz |
+| OP-20 | Story 5.8 | Dokumentasjonsdelen levert; PR #41 merget 2026-11-23 (`2c466ca`) | Ragnhild leverte sensoroppsettet etter AV-20. ÅB-8 er avgjort i AV-21; faktisk nøkkellevering og sluttkontroller gjenstår. Storyen står `done` etter AV-22 (§14.2). | Ragnhild Sætren |
 
 ## 3. Detaljerte hovedbeslutninger
+
+Problemstillinger, anbefalinger og «Åpent»-felt nedenfor gjengir møtet 02.11 og
+eventuelle daterte tillegg. For dagens gjennomføring brukes [§14](#14-statuskontroll-2026-11-29);
+historiske kontrollbehov er ikke automatisk fortsatt åpne.
 
 ### AV-01 – Story 4.7 skal inngå i v1
 
@@ -289,12 +298,24 @@ Disse punktene kommer fra teknisk opprydding på side 5 av PDF-en. At de er **re
 
 **Senere vedtak 2026-11-09 (P-06/P-07, gjeldende status):** Produktkravene om strukturerte, faktakontrollerte begrunnelser og én forhåndsberegnet gyldig referanse er fastsatt. Kontrakt og negative tester gjenstår i story 5.3/5.4. Linjene nedenfor er historisk status fra 02.11.
 
+**Oppfølging 2026-11-29:** Gjennomført i story 4.4 og 5.3/5.4. Porttypen følger
+AV-18; kontrakt, faktakontroll, referanseregel og reservetekst er levert med
+kontrollbevis i [§14.1](#141-gjennomført-arbeid-og-bevis). Setningen om gjenstående
+kontrakt/test over beskriver status 09.11.
+
 - **Status:** Åpent; ingen konkret endring godkjent.
 - **Codex-anbefaling:** Samordne `RangertKandidat` i epics, arkitektur og KI-input med vedtatt rangeringsmodell og ulempfelt. Domenet/regelmotoren beregner faktor- og totalscore, KI forklarer.
 - **Kontrollbehov:** Finn faktiske forskjeller før forslag til retting legges frem. Ingen agent får gjennom K-04 alene mandat til å endre kontrakten eller lage ny funksjonalitet.
 - **Ansvarlig/frist:** Ikke bestemt.
 
 ### K-05 – Sporbarhet og eksisterende KI-logging
+
+**Oppfølging 2026-11-29:** [KI-loggen for ÅB-3](../ki-logg/2026-11-02-ab-3-ulempebelastning.md)
+inneholder prompt, leveranse, rettinger etter review og begrunnelse for tak 300;
+[regneeksemplene](../../scripts/ulempe_regneeksempler.py) er bevart i repoet.
+Dette er en avgrenset kontroll av tilgjengelig bevis, ikke en full revisjon av alle
+KI-logger. Samlet sluttkvittering for K-05 er fortsatt åpen. Punktene nedenfor
+gjengir møtets prinsipp; senere endringer i loggregler følger AV-08 og §11.
 
 - **Status:** Prinsipp vedtatt; dekning skal kontrolleres senere.
 - **Gruppens beslutning:** **Ingen endring** i eksisterende logging, `AGENTS.md`, `CLAUDE.md` eller andre loggregler. Kontroller senere om eksisterende logg/dokumentasjon ivaretar prompt-, rettings-, review- og kontrollsporbarhet, inklusive grunnlag for tak på 300.
@@ -305,12 +326,22 @@ Disse punktene kommer fra teknisk opprydding på side 5 av PDF-en. At de er **re
 
 **Oppfølging 2026-11-10:** De identifiserte P-vedtakene er samordnet i PRD og berørte dokumenter, med [valideringsrapport](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/validation-report-2026-11-10.md). Dette lukker ikke generell dokumentkontroll ved senere implementasjon. Linjene nedenfor beskriver status 02.11.
 
+**Oppfølging 2026-11-29:** Dette referatet, [avklaringsrunden 22.11](avklaringsrunde-2026-11-22.md)
+og [PRD-beslutningsgrunnlaget](prd-beslutningsgrunnlag-2026-11-07.md) har oppdatert
+nåstatus og henvisninger, med bevart historikk. Gjeldende PRD §8.1 og eldre
+storyavsnitt i vurderingsmatrisen har fortsatt foreldet status. Disse og E-02s
+sluttkontroll følges i [§14.2](#142-åpne-punkter-og-vedtatte-avgrensninger);
+K-06 lukkes ikke generelt ved denne oppdateringen.
+
 - **Status:** Åpent; Codex-anbefalingen er **ikke** et gruppevedtak om korrigering.
 - **Codex-funn:** Utdatert beskrivelse av kostnadsmodell, feil lenker og misvisende status som «løst» uten godkjenning.
 - **Kontrollbehov:** Finn konkrete forekomster, skill åpenbar retting fra kravendring, og legg frem konflikter. Ikke merk uavklarte punkter som løst.
 - **Ansvarlig/frist:** Ikke bestemt.
 
 ## 5. Oppfølgingspunkter (OP-01–OP-09)
+
+Punktene bevarer møtestatus og daterte tillegg. Oppdatert gjennomføring for OP-02,
+OP-03 og de senere storymeldingene står i §2 og [§14](#14-statuskontroll-2026-11-29).
 
 ### OP-01 – Eksplisitt avgrensning av v1
 
@@ -386,6 +417,10 @@ Disse punktene kommer fra teknisk opprydding på side 5 av PDF-en. At de er **re
 
 ## 6. Konsistenskontroller (KS-01–KS-04)
 
+Opprinnelige kontrollkrav og statuslinjer er bevart med daterte oppfølginger.
+Gjeldende statusoversikt står i §2; senere gjennomføring og bevis står i
+[§14.1](#141-gjennomført-arbeid-og-bevis).
+
 ### KS-01 – Åpne korrigeringer ved merge
 
 - **Status:** Vedtatt.
@@ -434,6 +469,12 @@ Disse punktene kommer fra teknisk opprydding på side 5 av PDF-en. At de er **re
 | **Prosjektstyring / issues.md / sprintstatus** | Henvisninger til vedtak og åpne oppgaver, ansvar, reell story-/PR-status | Oppdater ved faktisk arbeid; ikke lukk punkter uten avklaring. OP-06 er ikke vedtatt plan. |
 
 ## 8. Prioritert oppfølgingsliste
+
+**Historisk arbeidsliste fra møtet, med senere daterte tillegg.** Kategoriene
+«før merge», «før ready-for-dev» og «før done» viser de opprinnelige milepælene.
+PR #4 og de aktuelle stories er senere ferdigstilt. Gjeldende gjennomføring og
+reelle rester står i [§14](#14-statuskontroll-2026-11-29); listen bevares som
+prosesshistorikk og skal ikke brukes som dagens oppgaveliste.
 
 Prioritetskategoriene nedenfor skiller **allerede vedtatte krav** fra **forslag om prioritering**. En anbefalt kategori skaper ikke i seg selv en ny merge-/ferdigblokkering. Ingen dato eller person er lagt til uten vedtak.
 
@@ -489,6 +530,10 @@ Prioritetskategoriene nedenfor skiller **allerede vedtatte krav** fra **forslag 
 
 ### Forslag til korte referanser fra agentinstruksjoner (ikke utført)
 
+**Historisk forslag fra 02.11.** Henvisningen er senere innført i
+[AGENTS.md, «Gruppevedtak og avklaringspunkter»](../../AGENTS.md#gruppevedtak-og-avklaringspunkter).
+Ordlyden under viser forslaget slik det sto; AV-08s senere endringsregel gjelder.
+
 Dersom gruppen senere ønsker å gjøre dokumentet enklere å oppdage, kan en **kort lenke** legges inn i `AGENTS.md` eller `CLAUDE.md` *etter særskilt godkjenning* – ikke kopier hele dokumentet:
 
 ```md
@@ -504,7 +549,7 @@ Respekter dokumentets statusmarkeringer; ved konflikt med øvrige prosjektinstru
 
 - **Hovedgrunnlag:** [IBE160_Beslutningsgrunnlag_PR4_Story12_OPPDATERT.pdf](IBE160_Beslutningsgrunnlag_PR4_Story12_OPPDATERT.pdf), oppdatert 2026-10-31, seks sider. PDF-en bygger på to Codex-analyser og var et **forslag til beslutningsgrunnlag**, ikke en registrering av vedtak.
 - **Faktiske gruppevedtak:** Formidlet fra møtet 2026-11-02 og bekreftet punkt for punkt av gruppens representant i den påfølgende samtalen. Der gruppen ikke oppga begrunnelse, ansvar eller frist, står det eksplisitt «ikke oppgitt»/«ikke bestemt».
-- **Kontrollbegrensning:** Dette dokumentet er **ikke** en gjennomgang av nåværende kildekode eller repository-innhold. Verken PR #4 eller Story 1.2 er endret gjennom utarbeidelsen av denne filen. Ingen tester, merges, commits eller pushes er utført.
+- **Kontrollbegrensning ved utarbeidelsen 02.11:** Dokumentet var ikke en gjennomgang av daværende kildekode eller repository-innhold. Verken PR #4 eller Story 1.2 ble endret gjennom utarbeidelsen av filen. Ingen tester, merges, commits eller pushes ble utført som del av den opprinnelige referatskrivingen. Senere kontrollgrunnlag og avgrensninger står i §11 og [§14](#14-statuskontroll-2026-11-29).
 
 ## 11. Oppdateringer etter møtet
 
@@ -1081,11 +1126,31 @@ om fire nye individuelle stemmer. Versjonslåser, 5.9 og sensoropplegg ble holdt
 - **Ikke endret:** Akseptkriteriene i 5.8 og oppgavene i
   [sjekklisten for live KI](../innlevering/sjekkliste-live-ki.md).
 
+### 2026-11-29 – Status og henvisninger avstemt med gjennomført arbeid
+
+- **Hvem:** Kim O. Skinstad ba om å oppdatere de tre beslutningsdokumentene med
+  bevart historikk. Codex utførte dokumentvedlikeholdet etter statuskontrollen samme dag.
+- **Grunnlag:** Sprintstatus, implementasjon, spesifikasjoner, KI-logger og
+  dokumenterte kontroller som er lenket i [§14](#14-statuskontroll-2026-11-29).
+- **Endret:** Statusoversikten i §2, daterte oppfølginger og historikkmerking,
+  henvisninger i §12–§13 og ny samlet status i §14. [Avklaringsrunden 22.11](avklaringsrunde-2026-11-22.md)
+  og [PRD-beslutningsgrunnlaget](prd-beslutningsgrunnlag-2026-11-07.md) har fått
+  nåstatus med lenker til nyere avgjørelser og bevis.
+- **Avgrensning:** Ingen nye produktvalg eller utsettelser er vedtatt. Historiske
+  medlemssvar og vedtak er bevart. K-05, øvrig dokumentvedlikehold i K-06 og
+  innleveringskontrollene lukkes ikke gjennom denne oppdateringen.
+
 ## 12. PRD-vedtak 2026-11-09 og status ved dokumentsamordning
+
+**Historisk status ved samordningen 10.11, med daterte tillegg.** Tabellen bevarer
+produktvedtakene og de daværende kontrollbehovene. Senere gjennomføring for hver
+gruppe av P-punkter står i [§14.1](#141-gjennomført-arbeid-og-bevis), og faktiske
+rester står i [§14.2](#142-åpne-punkter-og-vedtatte-avgrensninger). «Gjenstår» i
+tabellen skal derfor ikke leses som en udatert status for dagens app.
 
 Kilde: [PRD-beslutningsgrunnlaget](prd-beslutningsgrunnlag-2026-11-07.md), med skriftlige svar fra alle fire og Kims bekreftelse på vegne av gruppen 2026-11-09. Tabellen registrerer **produktvedtak**, ikke implementasjon eller beståtte tester. Tidligere formuleringer i §3–§11 er historikk; ved motstrid om disse temaene gjelder vedtakene nedenfor. KS-02s fasit for #4127 og KS-04s avgrensede godkjenning av datadekning for #4127/#4189 består.
 
-| ID | Vedtatt krav eller avgrensning | Dokument-/implementasjonsstatus og gjenstående kontroll |
+| ID | Vedtatt krav eller avgrensning | Historisk status ved samordningen, med daterte tillegg |
 |---|---|---|
 | P-01 | Rangeringen bruker modellert **merkostnad ved tildeling** over berørte uker, uten fratrekk for opprinnelig ansatt. | Krav skal inn i FR-7/FR-9 og story 4.3/4.4; beregning og grensetester gjenstår. |
 | P-02 | Fordel faktisk forløpt tid fra både eksisterende og ny vakt på kalenderuker i `Europe/Oslo`; 36-timersgrensen gjelder hver berørt uke. FR-8 viser eksisterende timer i startuken. | Ukeskifte, nøyaktig 36 t og begge sommertidsskifter må testes i domenekoden. |
@@ -1114,11 +1179,69 @@ Kilde: [PRD-beslutningsgrunnlaget](prd-beslutningsgrunnlag-2026-11-07.md), med s
 - **SM-3:** Inntil fem høyest rangerte gyldige kandidater og antall utelukkede per hard regel vises når kandidatberegningen er ferdig, uten ekstra handling. Null gyldige og datafeil har egne utfall. Målet er avklart før story 4.4.
 - **SM-4:** En gyldig KI-forklaring har minst én relevant, faktakontrollert påstand om en myk faktor. Ved én gyldig kandidat brukes ingen referansekandidat; ved KI-feil vises reservetekst. Vaktkostnad, timebelastning, ulempebelastning og preferansekategori/-status med poeng er synlige også ved reservetekst. «Faktoren som bidrar mest» er ikke et krav. Målet er avklart før story 5.3.
 - **SM-C2:** Før en live KI-forklaring vises, skal den bestå faktakontroll. Innen 90 sekunder fra første live-kall for avveiningen vises en godkjent forklaring eller tydelig merket reservetekst, i samsvar med AD-7. Dette er ikke en frist fra vaktvalg og gjelder ikke demo-modus. Målet er avklart før story 5.3.
-- **Kvalitetssikring som gjenstår:** Berørte stories og tester må dekke ferdig beregning, én kandidat, likhet, feil og reservetekst samt 90-sekundersgrensen med falsk OpenRouter. Vedtaket er ikke bevis for at kontrollene er utført.
+- **Kontrollbehov ved vedtaket 13.11:** Berørte stories og tester måtte dekke ferdig beregning, én kandidat, likhet, feil og reservetekst samt 90-sekundersgrensen med falsk OpenRouter. Vedtaket alene var ikke bevis for utført kontroll.
+- **Oppdatert 29.11:** Funksjonene og de tilhørende kontrollene er senere levert i 4.4 og 5.3–5.7. Se [§14.1](#141-gjennomført-arbeid-og-bevis), [testveiledningen](../testing.md), [5.3-loggen](../ki-logg/2026-11-20-avveining-per-kandidat.md) og [oppfølgingen av 5.4](../ki-logg/2026-11-22-oppfolging-pr-37.md). Endelig live-/demo-kontroll på innleveringsversjonen gjenstår i [sjekklisten](../innlevering/sjekkliste-live-ki.md).
 
 ### AV-16 – Eier for åpne valg
 
 - **Mobil/nettbrett (OP-02/P-13):** AV-16 gjorde hele gruppa til beslutningseier 2026-11-13. Valget ble tatt 2026-11-14 (AV-17, §11): mobil og nettbrett er v2, og v1 skal fungere godt i smale nettleservinduer. Desktop og gjeldende tilgjengelighetskrav gjelder fortsatt. P-13s oppgavebaserte forståelsestest ble utført og lukket 2026-11-25 (§11).
 - **Sensornøkkel (ÅB-8):** Hele gruppa er beslutningseier. Hvilken OpenRouter-nøkkel sensor får, hvem som betaler og hvor mye kreditt som trengs, avgjøres før innlevering ut fra faktisk forbruk. Ingen nøkkel eller verdi skal inn i repoet. **Avgjort 2026-11-28 (AV-21, §11):** sensor bruker den felles utviklingsnøkkelen, som har egen kredittgrense. Johannes W. Gaertner eier den og bytter den etter sensur.
 
-**Avklart 2026-11-16 (AV-19):** P-05 vedtok avgrensede nye forsøk ved forbigående feil i preferansetolkning. Ventetrinn, antall forsøk, tidsbudsjett, startpunkt for målingen og sluttstatus er nå fastsatt i §11 (AV-19). **Fortsatt åpent:** brukerutløst «Prøv igjen». AD-7s 2/4/8 sekunder, 90 sekunder og `avveining_feilet` beskriver avveining; de overføres ikke automatisk til tolkning. FR-13s 480 minutter er en overstyrbar standard etter OP-10/AD-3. P-12B om historisk lagring av forklaring er fortsatt utenfor v1 og krever eget vedtak og story.
+**Historisk status 2026-11-16 (AV-19):** P-05 vedtok avgrensede nye forsøk ved forbigående feil i preferansetolkning. Ventetrinn, antall forsøk, tidsbudsjett, startpunkt for målingen og sluttstatus ble fastsatt i §11 (AV-19). På dette tidspunktet gjenstod brukerutløst «Prøv igjen». AD-7s regler for avveining ble ikke automatisk overført til tolkning; tolkningen har sitt eget vedtak i AV-19.
+
+**Oppdatert 2026-11-29:** «Prøv igjen» er levert og godkjent 19.11 (OP-03, PR #33),
+og story 5.2 er ferdig (PR #34). Nyere feilhåndtering er levert i T2/T3 (PR #43).
+Manuell kontroll under oppstartstolkning gjenstår i [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md).
+FR-13s 480 minutter er fortsatt en overstyrbar standard etter OP-10/AD-3. P-12B om
+historisk lagring av forklaring er fortsatt utenfor v1 og krever eget vedtak og story.
+
+## 14. Statuskontroll 2026-11-29
+
+Denne seksjonen samler gjennomføring og rester etter vedtakene i §2–§13. Den
+erstatter de gamle arbeidslistene som nåstatus, mens opprinnelige alternativer,
+svar, vedtak og daterte kontroller beholdes som historikk. Grunnlaget er lokal
+`main` ved `e0feee0` før denne dokumentoppdateringen, og de lenkede prosjektbevisene.
+Ingen nye live-kall, nettleserkontroller eller tester fra ren klone er utført i
+statuskontrollen.
+
+[Sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml)
+har alle 30 stories i epic 1–5 som `done`. Story 5.8 har innleverings- og
+sensuroppgaver skilt ut etter AV-22. Ferdig storykode betyr derfor ikke at
+leveransens sluttkontroll eller senere forbedringer er ferdige.
+
+### 14.1 Gjennomført arbeid og bevis
+
+| Punkter | Gjennomføring og kontrollgrunnlag |
+| --- | --- |
+| P-01–P-03 | Merkostnad, oppdeling av faktisk tid per kalenderuke og visning av timer/satser er levert i 4.1/4.3/4.4. Se [kostnadsberegningen](../../backend/domene/regelmotor/kostnad.py), [ukefordelingen](../../backend/domene/regelmotor/timer_i_uka.py), [kostnadstestene](../../backend/tester/regelmotor/test_kostnad.py), [tidstestene](../../backend/tester/regelmotor/test_timer_i_uka.py) og [visningskomponenten](../../frontend/src/komponenter/Kostnadsvisning.tsx). Kostnad regnes i `Decimal`; rangeringsinput følger vedtaket om `float` fra 15.11 (§11). |
+| P-04 / K-02 | Story 1.2s dokumentforventning er rettet, og story 4.2 har levert indikator, grensekontroller og nettleserkontroll. Ingrid har fortsatt 32 t og ligger under grensen 32:24. Se [KI-loggen](../ki-logg/2026-11-15-arbeidsbelastningslinje.md) og [testene](../../backend/tester/regelmotor/test_timebelastning.py). |
+| P-05 / OP-03 / AV-19 | Separate statuser for manglende tekst, tolket tekst, venting og feil, midlertidig 50 poeng, avgrensede forsøk og brukerutløst «Prøv igjen» er levert i 5.1/5.2 (PR #33/#34). Datoene og feilreglene står i §11. Se [tolknings-API-testene](../../backend/tester/api/test_preferansetolkning.py), [transporttestene](../../backend/tester/ki/test_openrouter.py) og [5.2-loggen](../ki-logg/2026-11-20-rangering-tolkede-preferanser.md). T2/T3s senere feilhåndtering er levert i PR #43; [KI-logg](../ki-logg/2026-11-28-retro-5-t2-t3.md). |
+| P-06/P-07 / K-04 / AV-18 | Porten og forklaringskontrakten er levert i 4.4 og 5.3/5.4: strukturerte påstander, faktakontroll, forhåndsberegnet referanse og merket reservetekst. Se [porten](../../backend/domene/porter/rangering.py), [faktakontrollen](../../backend/adaptere/ki/avveining.py), [5.3-loggen](../ki-logg/2026-11-20-avveining-per-kandidat.md) og [5.4-oppfølgingen](../ki-logg/2026-11-22-oppfolging-pr-37.md). [Språk- og påstandskontrollen 22.11](../testing/2026-11-22/paastander.md) er gjennomført. |
+| P-08 / KS-04 | Regelmotor og godkjenning stopper ved ufullstendig nødvendig grunnlag. Alle fem faktiske periodekantvakter #4261–#4265 er kontrollert gjennom ny vurdering, godkjenningsgrunnlag og POST, med bevart datagrense og uten lagring. Se [spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-p-08-fem-periodekantvakter.md) og [KI-loggen](../ki-logg/2026-11-22-p-08-periodekantvakter.md). KS-04s avgrensede godkjenning for #4127/#4189 består. |
+| P-09 / P-12 / story 3.2 | Forsinkede svar forkastes, endret grunnlag krever oppdatering og ny bekreftelse, og godkjenning/bemanning lagres varig. Se [godkjennings-API-testene](../../backend/tester/api/test_godkjenningsgrunnlag.py) og [komponenttestene](../../frontend/tester/komponenter/godkjenningsflate.test.tsx). Historisk lagring av vist forklaring er ikke levert og er heller ikke v1-krav (P-12A). T4s tydeligere tilstand ved endret forklaringsgrunnlag gjenstår nedenfor. |
+| P-10B / story 5.9 | Preferanseredigering er godkjent av Johannes på vegne av gruppa og merget 28.11 i PR #42 (`c6817df`). Tilgangskontroll, lagring, ugyldiggjøring, ny rangering og A–B–A er håndtert. Se [spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-5-9-redigere-preferansetekst.md) og [KI-loggen med rettinger og mutasjoner](../ki-logg/2026-11-26-story-5-9-redigere-preferansetekst.md). Forslaget om utsettelse 22.11 ble ikke vedtatt. |
+| P-11 | Egen tomtilstand med utelukkelsesoppsummering og «Innleie av personell kan vurderes» er levert i 2.6. [Kandidatflatens komponenttester](../../frontend/tester/komponenter/kandidatflate.test.tsx) og [P-13-protokollen](../testing/2026-11-22/p13-protokoll.md) dokumenterer skillet mot datafeil. Ingen innleiefunksjon er vedtatt. |
+| P-13 / OP-02 / AV-17 | Smale skrivebordsvinduer er levert og kontrollert i 4.6; se [endelig nettleserkontroll 22.11](../testing/2026-11-22/kontroll.md). Ekstern forståelsestest og gruppas designvurdering er godkjent 25.11; se [protokollen](../testing/2026-11-22/p13-protokoll.md). Den nye datafeilteksten er godkjent, men ikke prøvd på en ny deltaker. Dette er en dokumentert begrensning, og P-13 er lukket. |
+| AV-01/05/07/09–12, K-03, KS-02/03 | Ulempeberegning og rangering er levert i 4.4/4.7 med 672 faktiske timer, tak 300, vektene 40/20/15/25 og eksakt `Fraction` ved sortering. Se [rangeringslogikken](../../backend/domene/regelmotor/rangering.py), [KS-03-kontrollen](ks-03-tidskategorier-2026-11-15.md), [oppfølgingen av alle 16 tidskategoriruter](../ki-logg/2026-11-21-oppfolging-pr-24.md) og [rangeringstestene](../../backend/tester/regelmotor/test_rangering.py). Opprinnelig fasitkontroll i KS-02 og senere kontroll av kode/fasit må fortsatt skilles. |
+| OP-16 | Komponenttestriggen er gjennomgått og merget i PR #20 (`388f1fb`). [Spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-frontend-komponenttester.md), [KI-loggen](../ki-logg/2026-11-14-komponenttester.md) og [testveiledningen](../testing.md) dokumenterer leveransen og grensene for automatisk kontra manuell kontroll. |
+| Story 5.5–5.7 / AV-15 | Progressiv lasting, lekkasjeinvarianten og demo-modus er levert. Testen av utelukkede kjøres mot både live-adapter med falsk transport og ekte demoadapter; se [lekkasjetestene](../../backend/tester/api/test_lekkasjeinvariant.py). Demooppslag, faktakontroll og kildemerking er dokumentert i [testveiledningen](../testing.md) og [vurderingsmatrisens bevisavsnitt](../emne/vurderingsmatrise.md). |
+| E-01 / dokumentinnarbeiding | E-01 er lukket som dokumentasjonspunkt 08.11, med kilden og begrensningen i §12 og PRD-beslutningsgrunnlaget. P-vedtakene ble samordnet i planverket 10.11; se [valideringsrapporten](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/validation-report-2026-11-10.md). Senere statusvedlikehold i K-06 er en egen rest. |
+
+### 14.2 Åpne punkter og vedtatte avgrensninger
+
+| Punkt | Gjeldende status og oppfølging |
+| --- | --- |
+| Generell versjonslåsepolicy | Fortsatt et åpent gruppevalg i [avklaringsrunden](avklaringsrunde-2026-11-22.md) og [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). Eksakte låser finnes allerede; dette er ikke i seg selv et generelt vedtak. |
+| E-02 og T6: sluttkontroll ved innlevering | [E-02-sammenligningen](../emne/e-02-proposal-sammenligning.md) er forberedt og oppdatert 29.11. Full innleveringscommit, rent miljø/README, tester, faktiske kjerneflyter og endelig avviksvurdering gjenstår. Ren-klone-kontrollen på macOS fra 12.11 (OP-05) er historisk bevis og erstatter ikke sluttkontrollen av leveringsversjonen. |
+| AV-20/21/22, ÅB-8 og story 5.8 | Terminaloppsett, valg av felles utviklingsnøkkel, Johannes som eier og regelen for delvis levering er avgjort. Faktisk nøkkellevering, kontroll av git-historikk og sporede `.env`, ren klone med demo/live, stopp av utviklingsbruk ved innlevering og bytte etter sensur gjenstår. Følg [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md), ikke det gamle forslaget om egen sensornøkkel. Nøkkelverdien skal aldri inn i repoet. |
+| T4: endret forklaringsgrunnlag | Variant A gjenstår: egen frontendtilstand og knapp for å laste listen på nytt i begge flater. README-tipset (C) er utført; API-endringen (B) er valgt bort. Følges i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml) og S4 i [retroen for epic 5](../../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md). |
+| T2/T3: gjenstående manuell kontroll og fokus | Kodeendringene er levert i PR #43. «Prøv igjen» under oppstartstolkning skal kontrolleres mot ekte backend ved sluttkontrollen ([sjekklisten](../innlevering/sjekkliste-live-ki.md)). Fokusproblemet ved 404 som tømmer kandidatlisten etter «Prøv igjen» eller «Lagre» står i [utsatt arbeid](../../_bmad-output/implementation-artifacts/deferred-work.md). |
+| S2/S3: nye forsøk | Gruppa har ikke avgjort om «Prøv igjen» også skal gjelde ventende tekster, eller om en bufret reservetekst etter forbigående feil skal kunne prøves på nytt i samme visning. Dagens oppførsel er dokumentert i [refleksjonsgrunnlaget §6.1](../emne/refleksjonsrapport-stoffgrunnlag.md#61-kodekvalitet-og-vedlikehold), og spørsmålene står i [retroen](../../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md). |
+| K-05: samlet sporbarhetskontroll | Avgrenset grunnlag er kontrollert: [ÅB-3-loggen](../ki-logg/2026-11-02-ab-3-ulempebelastning.md) og [regneeksemplene](../../scripts/ulempe_regneeksempler.py) bevarer prompt, leveranse, retting, review og begrunnelse for tak 300. Dette lukker ikke en samlet revisjon av alle KI-logger. Omfang og sluttkvittering må dokumenteres før K-05 kalles lukket. |
+| K-06: videre dokumentvedlikehold | De tre beslutningsdokumentene er oppdatert 29.11. Foreldet status i [gjeldende PRD §8.1](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/prd.md) og eldre storyavsnitt i [vurderingsmatrisen](../emne/vurderingsmatrise.md) må fortsatt avstemmes. E-02s endelige dokument-/leveransekontroll består. |
+| Problemvalidering | Behovssamtalen i [P-13-protokollen](../testing/2026-11-22/p13-protokoll.md) er gjennomført og gir et lokalt signal fra en person med turnuserfaring. Den er ikke full problemvalidering. Sterkere påstander krever mer bevis eller en tydelig avgrensning. |
+| Vedtatte avgrensninger og teknisk gjeld | Mobil/nettbrett er v2 (AV-17). P-07s valgfrie sammenligning er strekkmål; historisk forklaringslagring er ikke v1-krav (P-12). V1 bruker én worker; delt låsing trengs før eventuell flerprosessdrift. T5 er avsluttet som dokumentert teknisk gjeld, ikke utført refaktorering. Se [utsatt arbeid](../../_bmad-output/implementation-artifacts/deferred-work.md) og [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). |
+
+De historiske meldingene OP-06/OP-07/OP-08/OP-09 gjelder arbeidsrekkefølge og
+ansvar ved tidligere milepæler; de er ikke nye restoppgaver. Ingen nye ansvarlige
+eller frister er tildelt gjennom denne statusoppdateringen.
