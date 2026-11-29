@@ -174,7 +174,7 @@ action_items:
       som melding ved raden og hent listen på nytt, i stedet for å erstatte tabellen
       (Kandidatflate.tsx:170-173). Komponenttest over de tre kodene."
     owner: "gruppa"
-    status: open
+    status: done # 2026-11-28 rett på main etter Mithads valg, ikke PR. docs/ki-logg/2026-11-28-t2-feilkoder-prov-igjen.md. 2026-11-29 erstattet av retro-5-t2-t3-feilhandtering (også 404 og tekstene i spesifikasjonen), docs/ki-logg/2026-11-28-retro-5-t2-t3.md
     ref: "_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md"
   - id: "epic-5-retro-t3-testhull-og-feilvern-avveining"
     epic: 5
