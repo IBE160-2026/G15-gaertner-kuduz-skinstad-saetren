@@ -134,3 +134,61 @@ Fire eksisterende avkryssinger videreføres i [issues.md](issues.md):
 - E-02 sluttkontrolleres på innleveringscommit; nøkkel- og leveringskontroller følger også eksisterende T6 og sjekklisten.
 
 Ingen nye punkter i Kims liste. Prosjektets øvrige restarbeid er allerede registrert hos Johannes og i sprintstatus/utsatt arbeid.
+
+## 2026-11-29 kl. 15:49 — Kimsk81
+
+### Oppgave
+
+Sammenhold de tre dokumentene `avklaringspunkter.md`, `avklaringsrunde-2026-11-22.md` og `prd-beslutningsgrunnlag-2026-11-07.md` med faktisk gjennomført arbeid og reelle åpne punkter. Dette er en statusundersøkelse, ikke en oppgave om å endre vedtak eller implementere restarbeidet.
+
+### Plan
+
+- Les beslutningene og sensorveiledningen; sammenhold med sprintstatus, kode, eksisterende tester, spesifikasjoner, KI-logger, P-13-protokoll, E-02 og innleveringssjekklisten.
+- Kontroller lokal mergehistorikk og skill historiske utsagn fra gjeldende status. Bruk tidligere gjennomgang i denne filen som støtte, men les dagens bevis.
+- Kjør hele backendens eksisterende testsamling og frontendens bygg og tester. Logg funn og oppfølgingsbehov etter `sesjonslogg`.
+
+### Resultat
+
+Grunnlaget er ren lokal `main` ved `e93468395a6a5db996687f50a96c30f232769289`. Ingen fetch eller ny GitHub-lesing er gjort i denne undersøkelsen. Status gjelder denne versjonen, ikke en fremtidig innleveringscommit. De tre undersøkte dokumentene og appkoden er ikke endret.
+
+**Dokumentenes samsvar med nåsituasjonen:**
+
+| Dokument | Vurdering og konkrete avvik |
+| --- | --- |
+| [Beslutningsreferatet](../../docs/beslutninger/avklaringspunkter.md) | Har nyere vedtak til 28.11 og er den viktigste beslutningskilden. P-13, AV-21 og AV-22 er riktig ført i §11. Statusoversikten i §2 og slutten av §13 henger etter: K-02 sier fortsatt at visning/test gjenstår, K-04 at kontrakt/test gjenstår, OP-16 at PR-gjennomgang gjenstår, og §13 sier at «Prøv igjen» fortsatt er åpent. K-02s eget avsnitt beskriver allerede gjennomføringen. §12 er uttrykkelig et historisk øyeblikksbilde ved dokumentsamordningen 10.11; de gamle gjenstår-tekstene bør få en tydelig henvisning til dagens status, ikke skrives om som om arbeidet var gjort 10.11. |
+| [Avklaringsrunden 22.11](../../docs/beslutninger/avklaringsrunde-2026-11-22.md) | Punkt 1 er fortsatt riktig: startdato i v1, samlet sluttdatoendring i v2. Punkt 2, generell versjonslåsepolicy, er fortsatt åpent. Punkt 3 er gjennomført ved story 5.9/PR #42, ikke utsatt. Punkt 4 er avgjort ved AV-21: felles utviklingsnøkkel med kredittgrense, Johannes som eier og ansvarlig for levering/bytte. Anbefalingen om egen sensornøkkel ble ikke vedtatt. Svarene fra 22.11 er gyldig historikk, men trenger datert oppfølging for å unngå å fremstå som dagens åpne liste. |
+| [PRD-beslutningsgrunnlaget 07.11](../../docs/beslutninger/prd-beslutningsgrunnlag-2026-11-07.md) | God kilde til alternativer, begrunnelser, medlemmenes svar og vedtak 08.–09.11. Dokumentet sier selv at det ikke kontrollerer implementasjonen. §§6–8 er derfor historiske arbeidslister, ikke en gyldig liste over dagens mangler. Dokumentinnarbeiding ble utført 10.11 med valideringsrapport, implementasjonen er senere levert, mobilvalget er tatt og P-13 er lukket. E-02s endelige leveransekontroll gjenstår fortsatt. |
+
+**Faktisk gjennomføring:** Alle 30 stories i epic 1–5 står `done` i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). Dette er sammenholdt med kode og testmoduler, ikke brukt alene som bevis.
+
+| Punkter | Gjennomført og bevis |
+| --- | --- |
+| P-01–P-03 | Merkostnad med 36-timersgrense og 150 % overtid, oppdeling per berørt kalenderuke og kostnadsvisning med timer/satser: `backend/domene/regelmotor/kostnad.py`, `timer_i_uka.py`, domenetestene og `frontend/src/komponenter/Kostnadsvisning.tsx`. Kostnaden beregnes i Decimal, og rangeringsinput går gjennom float som vedtatt 15.11. |
+| P-04 / K-02 | Eksakt grense 32:24, Ingrid på 32 timer under grensen: `timebelastning.py`, `test_timebelastning.py`, kandidat-API-testene og dokumentert nettleserkontroll 15.11. §2s resttekst er utdatert. |
+| P-05 / OP-03 / AV-19 | Midlertidig 50 med separate statuser, avgrensede forsøk og «Prøv igjen» er levert. OP-03 ble lukket 19.11 i PR #33; story 5.2 er også ferdig. Nyere T2/T3 forbedrer feilhåndteringen, men er ikke bevis for at den opprinnelige knappen mangler. |
+| P-06/P-07 / K-04 | Porten, strukturerte og faktakontrollerte påstander, referanseregel og reservetekst er levert i 4.4 og 5.3/5.4; `domene/porter/rangering.py`, `adaptere/ki/avveining.py`, API-ruten og tilhørende tester. Lokal historikk bekrefter merge av PR #37 i `4bca0ae`. [Kontrollen 22.11](../../docs/testing/2026-11-22/kontroll.md) og [påstandsgjennomgangen](../../docs/testing/2026-11-22/paastander.md) dokumenterer språk/fakta. Valgfri sammenligning mellom to merkede kandidater er fortsatt et strekkmål, ikke et manglende v1-krav. |
+| P-08 / KS-04 | Vurdering og godkjenning stoppes for alle fem faktiske periodekantvakter #4261–#4265. `spec-p-08-fem-periodekantvakter.md`, [KI-loggen](../../docs/ki-logg/2026-11-22-p-08-periodekantvakter.md) og API-testene dokumenterer kontrollen. Den kjente datagrensen er beholdt; den skal ikke «løses» ved å anta fri etter den. |
+| P-09 / P-12 | Varig godkjenning, kontroll av endret grunnlag og ny bekreftelse er levert i 3.2 og senere integrasjon. Forsinkede svar forkastes. Vist forklaring lagres ikke historisk, i samsvar med P-12A; dette er en vedtatt avgrensning. T4s tydeligere melding ved endret forklaringsgrunnlag er en fortsatt åpen UX-forbedring. |
+| P-10B / story 5.9 | Levert og merget 28.11 i `c6817df` (PR #42). PUT-ruten, redigeringsskjemaet, ugyldiggjøring og `preferanseversjon` finnes. [KI-loggen](../../docs/ki-logg/2026-11-26-story-5-9-redigere-preferansetekst.md) dokumenterer blant annet A–B–A-kontroll og mutasjoner. Forslaget fra 22.11 om utsettelse ble ikke vedtatt. |
+| P-11 / P-13 / OP-02 | Tomtilstanden er levert. Ekstern P-13 er gjennomført og godkjent 25.11: [protokollen](../../docs/testing/2026-11-22/p13-protokoll.md). Ny datafeiltekst er godkjent av gruppa, men ikke prøvd på en ny deltaker; det er en dokumentert begrensning. Mobil/nettbrett er v2 (AV-17), smale skrivebordsvinduer er kontrollert. |
+| AV-01/07/09–12, KS-02/03 | Ulempeberegning og rangering er levert; 672 faktiske timer, tak 300 og vekter 40/20/15/25 finnes i domenet. KS-03-kontrollen er fra 15.11, og [oppfølgingen 21.11](../../docs/ki-logg/2026-11-21-oppfolging-pr-24.md) dekker alle 16 kategoriruter med uavhengig tabellfasit. §8s gamle arbeidstekster beskriver ikke nye kodehull. |
+| OP-16 | Komponenttestriggen er på main; lokal historikk viser PR #20 i `388f1fb`. «PR-gjennomgang gjenstår» i referatets §2 er foreldet. |
+| E-01 | Lukket som dokumentasjonspunkt 08.11; kilden er gruppas gjengivelse av faglærers muntlige utsagn. Ingen ny formell avklaring er innhentet. |
+
+**Reelle rester og avgrensninger:**
+
+- Generell videreføring av eksakte versjonslåser krever fortsatt gruppevalg. Eksakte låser finnes allerede i manifest/requirements; det er ikke det samme som et generelt vedtak.
+- E-02 og T6 må sluttføres på innleveringsversjonen. [E-02-forberedelsen](../../docs/emne/e-02-proposal-sammenligning.md) er oppdatert 29.11, men full commit-ID, rent miljø, faktiske flyter og endelig avviksvurdering mangler. [Innleveringssjekklisten](../../docs/innlevering/sjekkliste-live-ki.md) har uavkrysset historikksjekk, kontroll av sporede `.env`, ren klone i demo/live, levering av nøkkelen, stopp av utviklingsbruk og bytte etter sensur. Kontroll av «Prøv igjen» mot ekte backend under oppstartstolkning er også utsatt hit. Tidligere macOS-/ren-klone-test fra 12.11 erstatter ikke dette.
+- T4 variant A gjenstår: egen tilstand for endret forklaringsgrunnlag og knapp for å laste listen på nytt. README-delen er gjort, API-variant B er valgt bort. T5 er avsluttet som dokumentert teknisk gjeld; refaktoreringen er ikke utført.
+- S2/S3 er fortsatt spørsmål om å tillate nytt forsøk mens preferansen venter, og å prøve en reservetekst på nytt etter forbigående feil. Dagens atferd er dokumentert som begrensning, ingen endring er vedtatt. Et kjent fokusproblem etter 404 som tømmer kandidatlisten er også ført i utsatt arbeid.
+- Flere serverprosesser er fortsatt betinget fremtidig arbeid; én worker er v1-avgrensningen. A–B–A er allerede løst i 5.9. Lokal behovssamtale er gjennomført, men gir ikke grunnlag for en sterk påstand om full problemvalidering.
+- K-05 har nå vesentlig tilgjengelig grunnlag: [ÅB-3-loggen](../../docs/ki-logg/2026-11-02-ab-3-ulempebelastning.md) inneholder prompt, leveranse, retting, review og begrunnelse for tak 300; `scripts/ulempe_regneeksempler.py` bevarer regnegrunnlaget. Referatet har ingen eksplisitt sluttkvittering for den samlede K-05-kontrollen. Dette funnet er ikke en full revisjon av alle KI-logger.
+- K-06s dokumentinnarbeiding fra 10.11 er utført, men dagens statussamordning er ikke ferdig. Også gjeldende PRD §8.1 og eldre storyavsnitt i vurderingsmatrisen har tekst om senere levert arbeid. Anbefalt retting er datert nåstatus med lenker til bevis, bevart historikk og ingen tilbakedatering av vedtak.
+
+**Kvalitetssikring:** Frontendbygget bestod; `npm.cmd run test` ga 52 beståtte modultester og 102 beståtte komponenttester på Node 24.19.0. Kun én frontendtestkjøring. Full backendkjøring på Python 3.14.7 ga 944 beståtte og én feilet kontroll på 151,93 sekunder: `test_ruff_finner_ingen_feil` fant ikke modulen `ruff` i det lokale miljøet. Installerte den allerede sporede avhengigheten med `uv pip install --no-cache --python .\backend\.venv\Scripts\python.exe ruff==0.17.6`, uten å endre requirements eller kode. Kjørte bare den feilede kontrollen på nytt: én bestått på 0,16 sekunder. Alle 945 testtilfellene har dermed bestått samlet over de to kjøringene; det er ikke en ny full kjøring etter installasjonen. Import-linter-kontrollen bestod i fullkjøringen. Ingen nye tester, mutasjoner, live-kall, nøkkellesing eller ny nettleser-/ren-klone-kontroll i denne økten. Dette er ikke en ny verifisering på minsteversjonene Python 3.12 og Node 22.12.
+
+Dokumentasjonen kontrolleres med `git diff --check`, lokal lenkemålskontroll og opptelling av fem åpne avkryssinger. Underveis kom det en separat endring i `960-2026-11-23-21-23-00-sensorvurdering-del-1.md`; den er ikke gjort av denne undersøkelsen og holdes utenfor loggcommiten. Bare denne sesjonsfila og `issues.md` committes, uten push.
+
+### Åpne punkter
+
+De fire eksisterende punktene i Kims liste videreføres. Ett nytt samlet dokumentpunkt føres i `issues.md`: oppdater nåstatus i de tre undersøkte dokumentene, avstem gjeldende PRD/vurderingsmatrise og kvitter K-05-kontrollen når tilstrekkelig bevis er gjennomgått. Øvrig restarbeid (T4/T6, S2/S3 og fokusproblemet) er allerede registrert i sprintstatus, utsatt arbeid og Johannes' liste og dupliseres ikke hos Kim.

@@ -2,6 +2,10 @@
 
 **Status 2026-11-29.** Bred BMAD-kontroll lukket fire av åtte åpne avkryssinger. Fire står igjen: betinget flerprosessdrift, gruppas generelle versjonslåsevalg, videre problemvalidering og E-02 ved innlevering. A–B–A, P-13 og valget av sensornøkkel er avklart; dette må skilles fra restarbeidet. Historiske statusmerknader nedenfor er bevart. [Gjennomgang og bevis](979-2026-11-14-10-33-00-status-aapne-punkter.md#2026-11-29-kl-1253--kimsk81)
 
+**Dokumentkontroll senere 29.11:** De fire punktene videreføres. Ett nytt dokumentpunkt under gir totalt fem åpne avkryssinger i Kims liste; dette er ikke en full opptelling av prosjektets restarbeid.
+
+- [ ] 2026-11-29 [Status i de tre beslutningsdokumentene](979-2026-11-14-10-33-00-status-aapne-punkter.md#2026-11-29-kl-1549--kimsk81) — Oppdater nåstatus i beslutningsreferatet (§2/§13: K-02, K-04, OP-16 og «Prøv igjen»), avklaringsrunden 22.11 (5.9 levert og sensornøkkel valgt) og PRD-beslutningsgrunnlaget (historisk grunnlag med nyere oppfølging). Samordne også foreldet status i gjeldende PRD §8.1 og vurderingsmatrisen. Bevar daterte vedtak og historikk. K-05 har tilgjengelig prompt-/rettings-/reviewspor og begrunnelse for tak 300, men samlet kontroll må kvitteres med avgrenset bevis før den kalles lukket.
+
 - [x] 2026-11-23 [Sensorvurdering av del 1](960-2026-11-23-21-23-00-sensorvurdering-del-1.md) — Presiser i README at 19 preferansetolkninger gjelder nyinnlastede testdata og at gyldige lagrede tolkninger gjenbrukes. Rett steg 2-lenken i innloggingsutkastet til sensor. (løst 2026-11-29: README-presisering i `c625afe`; sensorlenken var rettet 25.11)
   **Kontroll 2026-11-29.** [README](../../README.md#ki-demo-modus-eller-live) knytter 19 kall til nyinnlastede testdata og beskriver gjenbruk, også fra demo-modus. [Innleveringsteksten](../../docs/innlevering/sjekkliste-live-ki.md#i-innleveringsteksten) viser til «Kom i gang», steg 2, variant A. Det tidligere utkastet er erstattet av denne teksten.
   **Status 2026-11-25.** Innleveringsteksten viser nå til «Kom i gang», steg 2, variant A. Presiseringen om antall tolkekall gjenstår.
