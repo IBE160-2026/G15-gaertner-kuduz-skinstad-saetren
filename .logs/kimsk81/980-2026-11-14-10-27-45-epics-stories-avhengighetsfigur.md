@@ -122,3 +122,29 @@ Fjernet `scripts/synkroniser_storyfigur.py`, tilhørende test og `.github/workfl
 ### Åpne punkter
 
 Ingen.
+
+## 2026-11-29 kl. 13:26 — Kimsk81
+
+### Oppgave
+
+Oppdatere avhengighetsfiguren før alle lokale endringer publiseres, inkludert den allerede committede gjennomgangen av åpne punkter (`e9362e5`).
+
+### Plan
+
+- Sammenhold figuren med sprintstatus, vedtakene AV-21/22 og P-13-resultatet.
+- Oppdater status og foreldede merknader, kontroller SVG-strukturen og inspiser en rendering.
+- Kontroller det avbrutte push-forsøket, ta inn nyere `origin/main`, commit og push alle lokale endringer etter brukerens instruks.
+
+### Resultat
+
+Story 4.6, 5.5, 5.7, 5.8 og 5.9 var fortsatt gule. Figuren viser nå alle 30 stories som ferdige. Statusdatoen er 29.11.2026, P-13 er merket lukket og sensornøkkelen valgt. Innleveringskontrollene og selve leveringen i 5.8 er fortsatt markert som gjenstående i tråd med AV-21/22.
+
+Tegnforklaringen var delvis dekket av epic 1. Diagramdelen er flyttet 60 enheter ned og lerretet utvidet. Første rendering viste også fire eksisterende pilruter over storytekst; disse er lagt rundt rutene. Samme forbindelser er beholdt. Den tidligere synkroniseringsordningen er ikke gjeninnført.
+
+En engangskontroll med XML-parser sammenholdt alle 30 unike story-ID-er og statusklasser med sprintstatus. Alle samsvarte som `done`. Antall forbindelser og farge-/linjeklasser er beholdt, og fire pilgeometrier er endret. Figuren er rendret og inspisert to ganger i skjult Chrome ved 1800 × 1990 px. Tegnforklaringen og endrede etiketter er lesbare, og pilene som ble flyttet går utenom teksten. `git diff --check` bestod. Ingen apptester er kjørt for denne dokumentasjonsendringen. [KI-logg](../../docs/ki-logg/2026-11-29-oppdatert-avhengighetsfigur.md)
+
+Fetch og direkte kontroll av remote bekreftet at det avbrutte push-forsøket ikke hadde publisert loggcommiten. Tre nyere commits på `origin/main`, sist `68aff7f`, ble tatt inn med vanlig lokal merge uten konflikter. Brukerens beskjed om å pushe alle endringer gjelder både denne oppdateringen og de lokale commitene fra før.
+
+### Åpne punkter
+
+Ingen nye. De fire gjenstående prosjektpunktene i [issues.md](issues.md) fra statusgjennomgangen videreføres.
