@@ -40,3 +40,19 @@ Johan ba om å bygge T4 fra retroen for epic 5 som variant A, bare i frontend. E
   
   Står i `docs/innlevering/sjekkliste-live-ki.md`.
 - Johan avgjør om T4 settes til `done` ved merge med den manuelle kontrollen utsatt, slik T3 ble, eller først etter kontrollen (AV-22).
+
+## 2026-11-29 kl. 13:40 — johagartnerHiMolde
+
+### Oppgave
+Johan avgjorde statusen for T4 og ba om at arbeidet pushes og at PR opprettes.
+
+### Plan
+- Før avgjørelsen inn i sprintstatus og vurderingsmatrisen.
+- Push branchen og opprett PR med instruksen om å merge ved godkjenning.
+
+### Resultat
+- T4 settes til `done` i sprintstatus. Det gjelder fra merge, med eventuelle endringer fra PR-gjennomgangen. Den manuelle kontrollen gjøres i de avsluttende testene. Vurderingsmatrisen sier det samme.
+- Punktet om status for T4 i `issues.md` er løst.
+
+### Åpne punkter
+- Manuell kontroll av T4 i de avsluttende testene (`docs/innlevering/sjekkliste-live-ki.md`).
