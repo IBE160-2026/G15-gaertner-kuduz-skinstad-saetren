@@ -36,8 +36,12 @@ Hente siste endringer og fortsette `bmad-build` for T2 og T3 fra retroen for epi
   - `npm run test`: 52 modultester og 102 komponenttester bestått.
 - **PR:** [#43](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/43).
 - **Punktet lukket i issues.md:** «T2 og T3 bygges med `bmad-build` i en branch med PR».
+- **Oppfølging samme dag:** Johan valgte å fjerne motsigelsen i stedet for å forklare den.
+  - Matriseraden «Uventet unntak» i spesifikasjonen sier nå `logger.error` med unntakstypen. Johan reforhandlet den låste delen.
+  - Spec Change Log, KI-loggen og `sprint-status.yaml` er oppdatert. Koden er uendret.
+  - Den manuelle kontrollen er utsatt til gruppas siste kontroll før innlevering. Den står nå i `docs/innlevering/sjekkliste-live-ki.md` under «Test fra en ren klone», og i spesifikasjonen, KI-loggen og `testing.md`.
+  - Punktet om bekreftelse er lukket i issues.md.
 
 ### Åpne punkter
-- Johan bekrefter at T3 logger med `logger.error` og unntakstypen, ikke med `logger.exception` som den låste matriseraden i spesifikasjonen og T3 i retroen sier. Avviket begrunnes med AD-4. Godkjenning av PR #43 regnes som bekreftelse.
-- Manuell kontroll i demo-modus mot ekte backend: «Prøv igjen» mens oppstartstolkningen pågår, skal gi «tolkes allerede» uten at tabellen forsvinner.
+- Manuell kontroll i demo-modus mot ekte backend: «Prøv igjen» mens oppstartstolkningen pågår, skal gi «tolkes allerede» uten at tabellen forsvinner. Utsatt til gruppas siste kontroll før innlevering (sjekklisten for live KI).
 - Utsatt (`deferred-work.md`): 404 eller datafeil etter «Prøv igjen» eller «Lagre» som tømmer listen, viser ikke statuslinjen, og fokus går til `body`. Gjelder også PUT fra 5.9.
