@@ -648,6 +648,94 @@ test("retry failure leaves the candidate available for another attempt", async (
   expect(screen.getByRole("button", { name: t.provPreferanse(first.navn) })).toBeTruthy();
 });
 
+// Retro 5, T2 (R2): et forventet nei fra POST skal ikke erstatte rangeringen med feilpanelet.
+test.each([
+  [409, "tolkning_paagar", feiltekst("tolkning_paagar"), t.provRad.tolkning_paagar],
+  [409, "ikke_feilet", t.tolkEndret, t.provRad.ikke_feilet],
+  [503, "ki_utilgjengelig", feiltekst("ki_utilgjengelig"), t.provRad.ki_utilgjengelig],
+  [404, "ikke_funnet", t.redigerPreferanse.ikkeGyldig, null],
+] as const)("«Prøv igjen» med %i %s beholder rangeringen og henter listen på nytt", async (status, kode, melding, rad) => {
+  const [first, second] = TO_GYLDIGE.kandidater;
+  const failed = { ...first, tolkestatus: "kunne_ikke_tolkes" as const, preferansekategori: null };
+  const sti = `${KANDIDATER_URL}/${first.id}/preferanse`;
+  // Ved 404 er kandidaten ikke lenger gyldig og er borte fra den nye listen. Ved
+  // `ikke_feilet` har preferansen fått ny status, så raden har ikke lenger «Prøv igjen».
+  const interpreted = { ...first, tolkestatus: "tolket" as const, preferansekategori: "onsker_flere", preferansepoeng: 100 };
+  const etter = status === 404 ? [{ ...second, plass: 1 }] : kode === "ikke_feilet" ? [interpreted, second] : [failed, second];
+  const fetch = falskFetch({
+    [VAKT_URL]: ok(VAKT_4127),
+    [KANDIDATER_URL]: [ok({ ...TO_GYLDIGE, kandidater: [failed, second] }), ok({ ...TO_GYLDIGE, kandidater: etter })],
+    [`POST ${sti}`]: feil(status, kode),
+  });
+  const bruker = userEvent.setup();
+  render(<Kandidatflate vaktnummer={4127} onVelg={vi.fn()} />);
+  await bruker.click(await screen.findByRole("button", { name: t.provPreferanse(first.navn) }));
+  const statuslinje = await screen.findByText(melding);
+  expect(statuslinje.getAttribute("role")).toBe("status");
+  expect(document.activeElement).toBe(statuslinje);
+  // Tabellen står, og feilpanelets «Prøv igjen» (uten kandidatnavn) vises ikke.
+  expect(screen.getByRole("region", { name: t.rangeringstabell })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: TEKSTER.provIgjen })).toBeNull();
+  expect(kallTil(fetch, KANDIDATER_URL)).toBe(2);
+  expect(kallTil(fetch, `POST ${sti}`)).toBe(1);
+  const navn = [...document.querySelectorAll(".rangeringstabell tbody .ansattnavn")].map((r) => r.textContent);
+  expect(screen.getByRole("button", { name: g.velgEtikett(second.navn) })).toHaveProperty("disabled", false);
+  if (rad) {
+    expect(navn).toEqual([first.navn, second.navn]);
+    expect(screen.getByText(rad).closest("tr")?.textContent).toContain(first.navn);
+    expect(screen.getByRole("button", { name: g.velgEtikett(first.navn) })).toHaveProperty("disabled", false);
+    if (kode === "ikke_feilet") {
+      expect(screen.getByText(rad).closest("tr")?.textContent).toContain(t.preferansekategorier.onsker_flere);
+      expect(screen.queryByRole("button", { name: t.provPreferanse(first.navn) })).toBeNull();
+    } else {
+      expect(screen.getByRole("button", { name: t.provPreferanse(first.navn) })).toHaveProperty("disabled", false);
+    }
+  } else {
+    expect(navn).toEqual([second.navn]);
+    for (const tekst of Object.values(t.provRad)) expect(screen.queryByText(tekst)).toBeNull();
+  }
+});
+
+// Bare paret av status og kode i matrisen er et forventet nei. Andre svar gir feilpanelet
+// som før, uten ny GET (gjennomgangen av retro 5, T2).
+test.each([
+  [500, "intern_feil"],
+  [500, "tolkning_paagar"],
+] as const)("«Prøv igjen» med %i %s gir feilpanelet", async (status, kode) => {
+  const first = TO_GYLDIGE.kandidater[0];
+  const failed = { ...first, tolkestatus: "kunne_ikke_tolkes" as const, preferansekategori: null };
+  const sti = `${KANDIDATER_URL}/${first.id}/preferanse`;
+  const fetch = falskFetch({
+    [KANDIDATER_URL]: ok({ ...TO_GYLDIGE, kandidater: [failed] }),
+    [`POST ${sti}`]: feil(status, kode),
+  });
+  const bruker = userEvent.setup();
+  render(<Kandidatliste vaktnummer={4127} onVelg={vi.fn()} />);
+  await bruker.click(await screen.findByRole("button", { name: t.provPreferanse(first.navn) }));
+  expect(await screen.findByRole("button", { name: TEKSTER.provIgjen })).toBeTruthy();
+  expect(screen.queryByRole("region", { name: t.rangeringstabell })).toBeNull();
+  for (const tekst of Object.values(t.provRad)) expect(screen.queryByText(tekst)).toBeNull();
+  expect(kallTil(fetch, KANDIDATER_URL)).toBe(1);
+});
+
+// Spesifikasjonens matrise: feiler GET-en etter et forventet nei, vises feilpanelet som i dag.
+test("«Prøv igjen» med 409 og feil i ny GET gir feilpanelet uten radmelding", async () => {
+  const first = TO_GYLDIGE.kandidater[0];
+  const failed = { ...first, tolkestatus: "kunne_ikke_tolkes" as const, preferansekategori: null };
+  const sti = `${KANDIDATER_URL}/${first.id}/preferanse`;
+  const fetch = falskFetch({
+    [KANDIDATER_URL]: [ok({ ...TO_GYLDIGE, kandidater: [failed] }), feil(500, "intern_feil")],
+    [`POST ${sti}`]: feil(409, "tolkning_paagar"),
+  });
+  const bruker = userEvent.setup();
+  render(<Kandidatliste vaktnummer={4127} onVelg={vi.fn()} />);
+  await bruker.click(await screen.findByRole("button", { name: t.provPreferanse(first.navn) }));
+  expect(await screen.findByRole("button", { name: TEKSTER.provIgjen })).toBeTruthy();
+  expect(screen.queryByRole("region", { name: t.rangeringstabell })).toBeNull();
+  expect(screen.queryByText(t.provRad.tolkning_paagar)).toBeNull();
+  expect(kallTil(fetch, KANDIDATER_URL)).toBe(2);
+});
+
 
 test("retry focus and late response after changing shifts", async () => {
   const first = TO_GYLDIGE.kandidater[0];

@@ -10,6 +10,8 @@
 Beslutningsstøtte for turnusansvarlige som må bemanne én enkelt vakt på nytt: harde
 regler filtrerer bort ugyldige kandidater, en enkel modell rangerer de gyldige, og KI
 forklarer avveiningene. Gruppeprosjekt i IBE160 ved Høgskolen i Molde, fire medlemmer.
+Innleveringsfristen er 2026-12-15 (oppgitt av Johannes 2026-11-15). Sensor vurderer
+siste commit før fristen.
 Stacken er React/TypeScript med Vite, Python/FastAPI og SQLite via SQLAlchemy.
 KI-leverandøren er OpenRouter med `openai/gpt-6-luna` (valgt 2026-10-16, før det
 Haiku 5.5). Story 1.1–1.6, 2.1–2.6, 3.1, 3.2, 4.1–4.7 og 5.1–5.9 er ferdige. Det ferdige
@@ -148,7 +150,8 @@ i roten, PRD, UX, arkitektur og epics under `_bmad-output/planning-artifacts/`.
      logges ut ved omstart, også ved `--reload`. `TURNUSHJELPEREN_JWT_MINUTTER`
      (standard 480) må være et positivt heltall, ellers starter ikke API-et.
      Med `OPENROUTER_API_KEY` satt i terminalen tolkes ventende preferansetekster i
-     bakgrunnen ved oppstart (19 betalte kall med testdataene, ca. 1–2 min). `--reload`
+     bakgrunnen ved oppstart (19 betalte kall rett etter at testdataene er lastet, ca.
+     1–2 min; lagrede tolkninger, også fra demo-modus, gjenbrukes). `--reload`
      starter tolkningen på nytt for tekster som ikke er ferdige. `KI_MODUS` er
      `openrouter` (standard) eller `demo`. Uten nøkkel eller med `demo` kjører
      `DemoKiAdapter` (story 5.7, AD-6): forhåndsgenererte tolkninger og avveininger fra

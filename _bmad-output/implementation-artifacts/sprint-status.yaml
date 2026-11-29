@@ -174,7 +174,7 @@ action_items:
       som melding ved raden og hent listen på nytt, i stedet for å erstatte tabellen
       (Kandidatflate.tsx:170-173). Komponenttest over de tre kodene."
     owner: "gruppa"
-    status: open
+    status: done # 2026-11-28 rett på main etter Mithads valg, ikke PR. docs/ki-logg/2026-11-28-t2-feilkoder-prov-igjen.md. 2026-11-29 erstattet av retro-5-t2-t3-feilhandtering (også 404 og tekstene i spesifikasjonen), docs/ki-logg/2026-11-28-retro-5-t2-t3.md
     ref: "_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md"
   - id: "epic-5-retro-t3-testhull-og-feilvern-avveining"
     epic: 5
@@ -182,7 +182,7 @@ action_items:
       uten KI, 401 på PUT/POST …/preferanse). Gi avveiningsruten feilvern (avveining_feilet
       + logger.exception), og logg feiltypen når forklar gir None."
     owner: "gruppa"
-    status: open
+    status: done # 2026-11-29 branch retro-5-t2-t3-feilhandtering, PR #43. Johan valgte logger.error med unntakstypen, ikke logger.exception, fordi logglinjer bare skal ha ID-er og feiltype (AD-4). Manuell kontroll står i docs/innlevering/sjekkliste-live-ki.md. docs/ki-logg/2026-11-28-retro-5-t2-t3.md
     ref: "_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md"
   - id: "epic-5-retro-t4-ux-endret-grunnlag"
     epic: 5

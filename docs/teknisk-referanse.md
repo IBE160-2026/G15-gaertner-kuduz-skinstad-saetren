@@ -83,8 +83,8 @@ flaten ble hentet, må turnusansvarlig bekrefte på nytt (P-09).
 
 **Avveining.** `{"status": "ok", "ki_kilde", "modell", "generert", "paastander"}`, der
 `ki_kilde` er `live`, `forhandsgenerert` eller `mal`. Feiler KI-en eller faktakontrollen,
-er svaret `{"status": "avveining_feilet"}`, og frontend viser reserveteksten. En utelukket
-kandidat avvises før modellkallet.
+eller kaster KI-delen et uventet unntak, er svaret `{"status": "avveining_feilet"}`, og
+frontend viser reserveteksten. En utelukket kandidat avvises før modellkallet.
 
 **Prøv igjen.** Svarer `{"status": "tolket" | "feilet" | "endret"}`. 409
 `tolkning_paagar` betyr at teksten allerede tolkes, 409 `ikke_feilet` at den ikke står
@@ -149,6 +149,19 @@ Avgjøres én gang ved oppstart (`ki_fra_miljo` i `backend/adaptere/api/main.py`
   En tekst som er endret underveis, gir `… forkastet: teksten er endret.`. En tekst som
   ikke kunne tolkes, gir en `WARNING:`-linje med feiltypen, for eksempel `(nettverk)`.
   «Prøv igjen» og redigering skriver ingen linjer.
+- Avveiningen logger bare når den gir reservetekst, med kandidat-ID og feiltype og aldri
+  påstander eller modellsvar (retro 5, T3, AD-4):
+
+  ```
+  WARNING:     Avveining for kandidat 6 ga reservetekst (faktakontroll).
+  ERROR:     Avveining for vakt 4127 og kandidat 6 feilet uventet (RuntimeError).
+  ```
+
+  Feiltypene er `4xx`, `5xx`, `429`, `nettverk`, `tidsbudsjett`, `ubrukelig` (svaret kan
+  ikke leses som ett fullstendig JSON-objekt) og `faktakontroll`. `ingen_myk_faktor`
+  logges på INFO, fordi avveiningen da ikke kaller modellen. ERROR-linjen kommer fra
+  avveiningsruten og har bare unntakstypen, ikke unntaksteksten eller tracebacken. En
+  godkjent forklaring logger ingenting.
 
 ### Takt og nye forsøk (AD-7, AV-19)
 
