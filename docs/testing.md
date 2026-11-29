@@ -500,5 +500,7 @@ retter R2, R5 og R6 i [retroen for epic 5](../_bmad-output/implementation-artifa
 
 Etter endringen bestod 945 backendtester, frontendbygget, 52 modultester og 99
 komponenttester. Etter gjennomgangen 2026-11-29 bestod 945 backendtester, frontendbygget,
-52 modultester og 102 komponenttester. Mutasjonene som gjorde hver ny test rød, står i
+52 modultester og 102 komponenttester. Manuell kontroll av «Prøv igjen» mot ekte backend
+er utsatt til gruppas siste kontroll før innlevering, i
+[sjekklisten for live KI](innlevering/sjekkliste-live-ki.md). Mutasjonene som gjorde hver ny test rød, står i
 [KI-loggen](ki-logg/2026-11-28-retro-5-t2-t3.md).

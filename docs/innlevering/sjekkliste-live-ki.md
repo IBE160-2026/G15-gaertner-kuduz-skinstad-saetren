@@ -56,6 +56,12 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
   - Live: sett sensornøkkelen etter README og start backend i samme terminal. Appbaren
     viser ikke «Demo-modus», og forklaringene merkes «KI-generert · openai/gpt-6-luna».
     Begge deler må stemme: uten KI i det hele tatt mangler også demomerket.
+  - «Prøv igjen» mot ekte backend (retro 5, T2, utsatt hit av Johan 2026-11-29): «Prøv
+    igjen» mens oppstartstolkningen pågår, skal gi «tolkes allerede» uten at tabellen
+    forsvinner. I demo-modus er tolkningen ferdig nesten med en gang, så det kan være
+    vanskelig å gjenskape. Lar det seg ikke gjøre, noter det her. Komponenttestene i
+    `kandidatflate.test.tsx` dekker frontenddelen
+    ([spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-retro-5-t2-t3-feilhandtering.md)).
   - Noter dato, operativsystem, commit og avvik fra README her: ______
 
 ## I innleveringsteksten

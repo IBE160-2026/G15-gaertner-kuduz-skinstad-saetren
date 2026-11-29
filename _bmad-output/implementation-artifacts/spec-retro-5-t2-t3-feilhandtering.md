@@ -42,7 +42,7 @@ context:
 | Ikke lenger feilet | POST gir 409 `ikke_feilet` | Som over, med en melding om at preferansen er endret og rangeringen oppdatert | Som over |
 | KI utilgjengelig | POST gir 503 `ki_utilgjengelig` | Som over, med en melding om at tolkning ikke er tilgjengelig nå | Som over |
 | Ikke lenger gyldig | POST gir 404 `ikke_funnet` | Som PUT i 5.9: listen hentes på nytt, og statuslinjen viser `rp.ikkeGyldig`. Ingen radmelding, fordi kandidaten ikke lenger står i tabellen. | Som over |
-| Uventet unntak | `forklar`, `forklar_med_oppslag` eller `forklaringsnøkkel` kaster | 200 `avveining_feilet` med identitet, og én `logger.exception`-linje med vakt og kandidat | — |
+| Uventet unntak | `forklar`, `forklar_med_oppslag` eller `forklaringsnøkkel` kaster | 200 `avveining_feilet` med identitet, og én `logger.error`-linje med vakt, kandidat og unntakstypen, uten unntakstekst og traceback | — |
 | `forklar` gir `None` | Tolkefeil, ubrukelig JSON, avvist av faktakontrollen, ingen myk faktor | Én logglinje med kandidat-ID og feiltype (`4xx`, `ubrukelig`, `faktakontroll` …). Ingen myk faktor logges på INFO, resten på WARNING. | — |
 
 **Decisions (Johan, 2026-11-28):**
@@ -92,13 +92,14 @@ context:
 - `forklar` logger `ubrukelig` når `les_jsoninnhold` gir `None`, og `faktakontroll` for alt `valider` avviser.
 - Eksisterende test endret: `test_direkte_sertifikatfeil_logger_årsaken_uten_feiltekst` forventer nå også oppsummeringslinjen fra `forklar` (`… ga reservetekst (nettverk).`). Endringen er tilsiktet.
 - Testen uten forklaringsport krever ingen ERROR-linje. Ellers ville feilvernet skjult at `isinstance(ki, Forklarer)` var fjernet (mutasjon B3).
-- Matrisens «én `logger.exception`-linje» (frosset) strider mot «Logglinjer har bare ID-er og feiltype» (frosset, AD-4): `logger.exception` skriver unntaksteksten og tracebacken. Koden følger «Always» med `logger.error` og unntakstypen. Matriseraden står urørt til Johan bekrefter den (se Spec Change Log).
+- Feilvernet logger med `logger.error` og unntakstypen, ikke `logger.exception`, fordi `logger.exception` skriver unntaksteksten og tracebacken, som kan ha påstander eller modellsvar (Always, AD-4). Matriseraden ble rettet etter dette 2026-11-29 (Spec Change Log).
 - Mutasjonene (M1–M11, B1–B13) og de røde meldingene står i `docs/ki-logg/2026-11-28-retro-5-t2-t3.md`.
-- Manuell kontroll i demo-modus er ikke kjørt. Se «Ikke gjort» i KI-loggen.
+- Manuell kontroll mot ekte backend er utsatt til gruppas siste kontroll før innlevering (Johan 2026-11-29). Den står i `docs/innlevering/sjekkliste-live-ki.md` under «Test fra en ren klone».
 
 ## Spec Change Log
 
-- 2026-11-29, etter gjennomgangen (iterasjon 0, ingen loopback). Utløser: Blind Hunter og Edge Case Hunter fant at `logger.exception` kan skrive påstander eller modellsvar til loggen gjennom unntaksteksten og tracebacken, for eksempel en `ValidationError` fra `AvveiningUt` med `input_value`. Endret: Tasks-punktet for `main.py` og testpunktet for `test_avveining.py` (ikke frosset) sier nå `logger.error` med unntakstypen. Unngått: et feilvern som bryter AD-4 i nettopp de uventede tilfellene. KEEP: feilvernet, identiteten i svaret, at testen uten forklaringsport krever null ERROR-linjer (B3), og alt i frontend. Matriseraden i den frosne delen har fortsatt `logger.exception`. Den må Johan bekrefte eller endre.
+- 2026-11-29, etter gjennomgangen (iterasjon 0, ingen loopback). Utløser: Blind Hunter og Edge Case Hunter fant at `logger.exception` kan skrive påstander eller modellsvar til loggen gjennom unntaksteksten og tracebacken, for eksempel en `ValidationError` fra `AvveiningUt` med `input_value`. Endret: Tasks-punktet for `main.py` og testpunktet for `test_avveining.py` (ikke frosset) sier nå `logger.error` med unntakstypen. Unngått: et feilvern som bryter AD-4 i nettopp de uventede tilfellene. KEEP: feilvernet, identiteten i svaret, at testen uten forklaringsport krever null ERROR-linjer (B3), og alt i frontend. Matriseraden i den frosne delen hadde fortsatt `logger.exception`.
+- 2026-11-29, Johan reforhandlet den frosne delen: matriseraden «Uventet unntak» sier nå «én `logger.error`-linje med vakt, kandidat og unntakstypen, uten unntakstekst og traceback». Raden og «Logglinjer har bare ID-er og feiltype» (Always) kunne ikke begge oppfylles, og Johan valgte å fjerne motsigelsen fremfor å forklare den. Koden er uendret. Manuell kontroll er utsatt til gruppas siste kontroll før innlevering.
 - 2026-11-29: `main` med Mithads T2 (`01e07e9`) er merget inn i branchen. Koden for T2 er beholdt, og Mithads test er fjernet. Krysstestene står i KI-loggen.
 
 ## Review Triage Log
@@ -131,4 +132,4 @@ Tre lag: Blind Hunter (BH), Edge Case Hunter (EC) og Verification Gap (VG), på 
 - `npm.cmd run build` og `npm.cmd run test` (fra `frontend/`, én kjøring om gangen) -- forventet: grønt.
 
 **Manual checks (if no CLI):**
-- Ekte backend i demo-modus: «Prøv igjen» mens oppstartstolkningen pågår, skal gi «tolkes allerede» uten at tabellen forsvinner. Hvis det ikke lar seg gjenskape, føres det som åpent punkt.
+- Ekte backend i demo-modus: «Prøv igjen» mens oppstartstolkningen pågår, skal gi «tolkes allerede» uten at tabellen forsvinner. Hvis det ikke lar seg gjenskape, føres det som åpent punkt. Utsatt til gruppas siste kontroll før innlevering (Johan 2026-11-29), se `docs/innlevering/sjekkliste-live-ki.md`.
