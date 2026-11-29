@@ -254,6 +254,12 @@ kontrolleres manuelt og hvorfor, står i [docs/testing.md](docs/testing.md).
   `Preferansetolkning er av: OPENROUTER_API_KEY har ugyldige tegn`:** Nøkkelen ble limt
   inn feil. Stopp backend med Ctrl+C, sett nøkkelen på nytt i samme terminal (lim inn
   nøyaktig) og start backend igjen.
+- **Live KI: forklaringene er reservetekst de første minuttene etter oppstart:**
+  Preferansetekstene tolkes fortsatt i bakgrunnen. Hver tolkning endrer grunnlaget som
+  listen ble vist med, og forklaringen til en eldre liste forkastes. Det er ikke en
+  KI-feil. Vent til terminalen har skrevet én linje per tekst etter
+  `Preferansetolkning: N tekster venter.`, gå tilbake til Vaktvalg og velg vakten på
+  nytt.
 - **Logget ut uten grunn:** Backend har startet på nytt. Logg inn igjen.
 
 ## Mappestruktur
