@@ -9,7 +9,7 @@ const t = TEKSTER.kandidatflate.avveining;
 const tall = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
 const kroner = new Intl.NumberFormat("nb-NO", { style: "currency", currency: "NOK" });
 
-function kildelinje(svar: Exclude<Panelresultat, "reserve">): string {
+function kildelinje(svar: Exclude<Panelresultat, "reserve" | "endret">): string {
   switch (svar.ki_kilde) {
     case "live": return t.kilde(svar.modell);
     case "forhandsgenerert": return t.forhandsgenerert(svar.modell, svar.generert);
@@ -17,8 +17,10 @@ function kildelinje(svar: Exclude<Panelresultat, "reserve">): string {
   }
 }
 
-export default function Avveiningspanel({ vaktnummer, kandidat, merke }: {
-  vaktnummer: number; kandidat: RangertKandidat; merke: string;
+// `onLastPaaNytt` henter flaten på nytt når grunnlaget er endret (retro 5, T4). `opptatt`
+// deaktiverer knappen mens flaten har en annen handling i gang.
+export default function Avveiningspanel({ vaktnummer, kandidat, merke, onLastPaaNytt, opptatt = false }: {
+  vaktnummer: number; kandidat: RangertKandidat; merke: string; onLastPaaNytt: () => void; opptatt?: boolean;
 }) {
   const [svar, settSvar] = useState<Panelresultat | "laster">("laster");
   const slåOpp = useContext(Avveiningsoppslag);
@@ -47,7 +49,13 @@ export default function Avveiningspanel({ vaktnummer, kandidat, merke }: {
   ];
   return <section className="avveiningspanel" aria-label={t.tittel(kandidat.navn)}>
     <h3 className="overskrift">{t.tittel(kandidat.navn)}</h3>
-    <div role="status" aria-live="polite">{svar === "reserve" && <p>{t.reservetekst}</p>}</div>
+    <div role="status" aria-live="polite">
+      {svar === "reserve" && <p>{t.reservetekst}</p>}
+      {svar === "endret" && <p>{t.endret}</p>}
+    </div>
+    {svar === "endret" && <button type="button" className="button-secondary button-kompakt" disabled={opptatt} onClick={onLastPaaNytt}>
+      {t.lastPaaNytt}
+    </button>}
     <p>{t.kvalifisert}</p>
     <p className="meta">{t.sammenligning(énDesimal.format(kandidat.totalscore))}</p>
     <dl>{fakta.map(([faktor, verdi]) => {
@@ -62,8 +70,9 @@ export default function Avveiningspanel({ vaktnummer, kandidat, merke }: {
     })}</dl>
     <div aria-live="polite">
       {typeof svar === "object" && svar.paastander.map((tekst) => <p key={tekst}>{tekst}</p>)}
-      {svar !== "reserve" && <p className="meta">{svar === "laster" ? t.laster : kildelinje(svar)}</p>}
+      {svar !== "reserve" && svar !== "endret" && <p className="meta">{svar === "laster" ? t.laster : kildelinje(svar)}</p>}
     </div>
     {svar === "reserve" && <p className="meta">{t.reserve}</p>}
+    {svar === "endret" && <p className="meta">{t.endretKilde}</p>}
   </section>;
 }

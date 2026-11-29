@@ -155,6 +155,8 @@ export function Kandidatliste({ vaktnummer, onVelg, demomodus = false }: { vaktn
   // kandidaten kan ha flyttet seg langt fra statuslinjen (manuell test 2026-11-26).
   // Et forventet nei fra «Prøv igjen» bruker samme plass (retro 5, T2).
   const [radmelding, setRadmelding] = useState<{ id: number; tekst: string } | null>(null);
+  // Raden som ba om «Last på nytt», åpnes igjen når den monteres med nytt merke (retro 5, T4).
+  const [omlastetId, setOmlastetId] = useState<number | null>(null);
   useEffect(() => {
     visningsversjon.current += 1;
     opptatt.current = false;
@@ -162,6 +164,7 @@ export function Kandidatliste({ vaktnummer, onVelg, demomodus = false }: { vaktn
     setMelding("");
     setRedigerId(null);
     setRadmelding(null);
+    setOmlastetId(null);
     fokuserFeil.current = true;
     return () => { visningsversjon.current += 1; };
   }, [vaktnummer]);
@@ -177,6 +180,8 @@ export function Kandidatliste({ vaktnummer, onVelg, demomodus = false }: { vaktn
     setPaagar(true);
     setMelding(t.tolker);
     setRadmelding(null);
+    // Raden fra «Last på nytt» åpnes bare etter den omlastingen, ikke etter senere handlinger (T4).
+    setOmlastetId(null);
     statusRef.current?.focus();
     try {
       let melding: string;
@@ -205,6 +210,34 @@ export function Kandidatliste({ vaktnummer, onVelg, demomodus = false }: { vaktn
     }
   }
 
+  // «Last på nytt» i et avveiningspanel med endret grunnlag (retro 5, T4, R1). Samme mønster
+  // som «Prøv igjen»: tabellen blir stående til listen er hentet, statuslinjen får fokus,
+  // og et sent svar etter vaktbytte eller ny sesjon vises ikke. Feil gir feilpanelet.
+  async function lastPaaNyttHandling(id: number) {
+    if (opptatt.current) return;
+    opptatt.current = true;
+    const generasjon = gjeldendeSesjonsgenerasjon();
+    const versjon = visningsversjon.current;
+    const gyldig = () => versjon === visningsversjon.current && generasjon === gjeldendeSesjonsgenerasjon();
+    setPaagar(true);
+    setMelding(t.kandidaterLaster);
+    setRadmelding(null);
+    statusRef.current?.focus();
+    try {
+      const kandidater = await hentKandidater(vaktnummer);
+      if (!gyldig()) return;
+      setOmlastetId(id);
+      setTilstand(tilstandFraSvar(kandidater));
+      setMelding(t.listeLastetPaaNytt);
+    } catch (feil) {
+      if (!gyldig()) return;
+      fokuserFeil.current = document.activeElement === statusRef.current;
+      setTilstand(tilstandFraFeil(feil));
+    } finally {
+      if (gyldig()) { opptatt.current = false; setPaagar(false); }
+    }
+  }
+
   // Å åpne et felt er en ny handling: meldingen fra forrige lagring fjernes, så den
   // ikke kommer tilbake etter Avbryt eller blir stående mens en annen rad redigeres.
   function apneRedigering(id: number) {
@@ -223,6 +256,7 @@ export function Kandidatliste({ vaktnummer, onVelg, demomodus = false }: { vaktn
     setPaagar(true);
     setMelding(rp.lagrer);
     setRadmelding(null);
+    setOmlastetId(null);
     statusRef.current?.focus();
     try {
       let svar: { status: LagrePreferanseStatus | "ikke_gyldig" };
@@ -315,6 +349,7 @@ export function Kandidatliste({ vaktnummer, onVelg, demomodus = false }: { vaktn
       <p role="status" tabIndex={-1} ref={statusRef}>{melding}</p>
       <Rangeringstabell
         vaktnummer={vaktnummer} kandidater={tilstand.kandidater} onVelg={onVelg} paagar={paagar} onProv={provPreferanseHandling}
+        onLastPaaNytt={lastPaaNyttHandling} omlastetId={omlastetId}
         redigering={{ id: redigerId, demomodus, melding: radmelding, onApne: apneRedigering, onLukk: () => setRedigerId(null), onLagre: lagrePreferanseHandling }}
       />
       <EkskludertBoks oppsummering={tilstand.utelukkelser} />
@@ -339,7 +374,7 @@ type Redigering = {
   onLagre: (id: number, tekst: string) => void;
 };
 
-function Rangeringstabell({ vaktnummer, kandidater, onVelg, paagar, onProv, redigering }: { vaktnummer: number; kandidater: RangertKandidat[]; onVelg: (ansattId: number) => void; paagar: boolean; onProv: (id: number) => void; redigering: Redigering }) {
+function Rangeringstabell({ vaktnummer, kandidater, onVelg, paagar, onProv, onLastPaaNytt, omlastetId, redigering }: { vaktnummer: number; kandidater: RangertKandidat[]; onVelg: (ansattId: number) => void; paagar: boolean; onProv: (id: number) => void; onLastPaaNytt: (id: number) => void; omlastetId: number | null; redigering: Redigering }) {
   const [visAlle, setVisAlle] = useState(false);
   const førsteNye = useRef<HTMLButtonElement>(null);
   const synlige = synligeKandidater(kandidater, visAlle);
@@ -368,6 +403,7 @@ function Rangeringstabell({ vaktnummer, kandidater, onVelg, paagar, onProv, redi
             <Kandidatrad
               key={`${vaktnummer}/${kandidat.id}/${kandidat.grunnlagsmerke}/${gjeldendeSesjonsgenerasjon()}`}
               vaktnummer={vaktnummer} kandidat={kandidat} alt={i % 2 === 1} onVelg={onVelg} paagar={paagar} onProv={onProv}
+              onLastPaaNytt={onLastPaaNytt} omlastet={kandidat.id === omlastetId}
               redigering={redigering}
               knappRef={i === SYNLIGE_KANDIDATER ? førsteNye : undefined}
             />
@@ -434,11 +470,14 @@ type RadProps = {
   knappRef?: RefObject<HTMLButtonElement | null>;
   paagar: boolean;
   onProv: (id: number) => void;
+  onLastPaaNytt: (id: number) => void;
+  /** Raden ba om «Last på nytt» og åpnes igjen med det nye merket. */
+  omlastet: boolean;
   redigering: Redigering;
 };
 
-function Kandidatrad({ vaktnummer, kandidat: r, alt, onVelg, knappRef, paagar, onProv, redigering }: RadProps) {
-  const [panel, settPanel] = useState<"åpent" | "skjult" | "uåpnet">(r.plass === 1 ? "åpent" : "uåpnet");
+function Kandidatrad({ vaktnummer, kandidat: r, alt, onVelg, knappRef, paagar, onProv, onLastPaaNytt, omlastet, redigering }: RadProps) {
+  const [panel, settPanel] = useState<"åpent" | "skjult" | "uåpnet">(r.plass === 1 || omlastet ? "åpent" : "uåpnet");
   const åpent = panel === "åpent";
   const panelId = `avveining-${r.id}`;
   return <>
@@ -484,7 +523,8 @@ function Kandidatrad({ vaktnummer, kandidat: r, alt, onVelg, knappRef, paagar, o
     </tr>
     <tr hidden={!åpent} id={panelId}>
       <td colSpan={8} className="avveining-celle">
-        {panel !== "uåpnet" && <Avveiningspanel vaktnummer={vaktnummer} kandidat={r} merke={r.grunnlagsmerke} />}
+        {panel !== "uåpnet" && <Avveiningspanel vaktnummer={vaktnummer} kandidat={r} merke={r.grunnlagsmerke}
+          onLastPaaNytt={() => onLastPaaNytt(r.id)} opptatt={paagar} />}
       </td>
     </tr>
   </>;

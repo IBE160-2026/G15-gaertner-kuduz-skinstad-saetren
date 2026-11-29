@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { nySesjonsgenerasjon, type RangertKandidat } from "../../src/api";
 import App from "../../src/App";
+import { AvveiningerForVakt } from "../../src/avveiningsoppslag";
 import { Kandidatliste } from "../../src/komponenter/Kandidatflate";
 import Godkjenningsflate from "../../src/komponenter/Godkjenningsflate";
 import { godkjenningssti, kandidatsti } from "../../src/navigasjon";
@@ -27,12 +28,12 @@ function godkjenning() {
 }
 
 /** Hold igjen akkurat det første svaret fra en rute, slik at neste visning kan fullføres først. */
-function forsinkFørste(fetch: FalskFetch, sti: string) {
+function forsinkFørste(fetch: FalskFetch, sti: string, metode = "GET") {
   let send!: (svar: Response) => void;
   let tatt = false;
   const vanlig = fetch.getMockImplementation()!;
   fetch.mockImplementation((input, init) => {
-    if (String(input) === sti && (init?.method ?? "GET") === "GET" && !tatt) {
+    if (String(input) === sti && (init?.method ?? "GET") === metode && !tatt) {
       tatt = true;
       return new Promise<Response>((resolve) => { send = resolve; });
     }
@@ -447,7 +448,7 @@ test("409 henter nytt grunnlag og ny avveining, og neste POST bruker nettopp det
 });
 
 test.each([
-  { kandidat_id: METTE.id }, { vaktnummer: 4189 }, { grunnlagsmerke: METTE.grunnlagsmerke },
+  { kandidat_id: METTE.id }, { vaktnummer: 4189 },
   { ki_kilde: "forhandsgenerert" }, { ki_kilde: "forhandsgenerert", generert: "2026-02-31" },
   { ki_kilde: "ukjent" }, { paastander: [] },
 ])("godkjenning forkaster svar med feil identitet, kilde eller innhold (%o)", async (avvik) => {
@@ -470,4 +471,265 @@ test("forsinket svar etter sesjonsbytte vises aldri", async () => {
   nySesjonsgenerasjon();
   await fullfør(live(JONAS, "Svar fra gammel sesjon."));
   expect(screen.queryByText("Svar fra gammel sesjon.")).toBeNull();
+});
+
+// Retro 5, T4 (R1): et svar for samme vakt og kandidat med et annet, ikke-tomt
+// grunnlagsmerke betyr at grunnlaget er endret i bakgrunnen, ikke at KI feilet.
+const k = TEKSTER.kandidatflate;
+const nyttMerke = "9".repeat(64);
+const JONAS_NY = { ...JONAS, grunnlagsmerke: nyttMerke };
+const NY_FORKLARING = "Forklaring for det nye grunnlaget.";
+const MED_NYTT_MERKE = {
+  ok: live(JONAS_NY, NY_FORKLARING),
+  avveining_feilet: { status: "avveining_feilet", vaktnummer: 4127, kandidat_id: JONAS.id, grunnlagsmerke: nyttMerke },
+} as const;
+type Flate = "liste" | "godkjenning";
+const FLATER: Flate[] = ["liste", "godkjenning"];
+
+/** Begge flatene med eget oppslag, som i App. Uten det finnes ikke gjenbruk. */
+function visFlate(flate: Flate) {
+  return render(<AvveiningerForVakt>
+    {flate === "liste" ? <Kandidatliste vaktnummer={4127} onVelg={vi.fn()} /> : godkjenning()}
+  </AvveiningerForVakt>);
+}
+
+function ruterForFlate(forklaringssvar: object) {
+  return {
+    [liste]: [ok({ ...TO_GYLDIGE, kandidater: [JONAS] }), ok({ ...TO_GYLDIGE, kandidater: [JONAS_NY] })],
+    [grunnlag]: [ok(GODKJENNING_JONAS), ok({ ...GODKJENNING_JONAS, kandidat: JONAS_NY, grunnlagsmerke: nyttMerke })],
+    [forklaring(JONAS)]: ok(forklaringssvar),
+  };
+}
+
+const handling = (flate: Flate) => flate === "liste" ? g.velgEtikett(JONAS.navn) : g.godkjenn;
+
+test.each(FLATER.flatMap((flate) => (["ok", "avveining_feilet"] as const).map((status) => [flate, status] as const)))(
+  "%s: svar (%s) med nytt merke gir endret-tilstanden, og «Last på nytt» viser svaret uten nytt kall", async (flate, status) => {
+  const fetch = falskFetch(ruterForFlate(MED_NYTT_MERKE[status]));
+  visFlate(flate);
+  const panel = within(await screen.findByRole("region", { name: t.tittel(JONAS.navn) }));
+  expect(await panel.findByText(t.endret)).toBeTruthy();
+  expect(panel.getByRole("status").textContent).toBe(t.endret);
+  expect(panel.getByText(t.endretKilde).closest("[aria-live], [role=status]")).toBeNull();
+  for (const tekst of [t.reservetekst, t.reserve, t.laster, t.kilde(modell), NY_FORKLARING]) {
+    expect(panel.queryByText(tekst)).toBeNull();
+  }
+  expect(panel.getByText(t.kostnad, { selector: "dt" }).nextElementSibling?.textContent).toMatch(/2\s?960,00/);
+  expect(panel.getByText(t.preferanse, { selector: "dt" }).nextElementSibling?.textContent).toMatch(/50,0 poeng/);
+  expect(screen.getByRole("button", { name: handling(flate) })).toHaveProperty("disabled", false);
+  expect(kallTil(fetch, flate === "liste" ? liste : grunnlag)).toBe(1);
+
+  await userEvent.setup().click(panel.getByRole("button", { name: t.lastPaaNytt }));
+  if (flate === "liste") {
+    const statuslinje = await screen.findByText(k.listeLastetPaaNytt);
+    expect(document.activeElement).toBe(statuslinje);
+    expect(kallTil(fetch, liste)).toBe(2);
+  } else {
+    expect(await screen.findByText(g.endret)).toBeTruthy();
+    expect(kallTil(fetch, grunnlag)).toBe(2);
+  }
+  const nytt = within(await screen.findByRole("region", { name: t.tittel(JONAS.navn) }));
+  if (status === "ok") {
+    expect(await nytt.findByText(NY_FORKLARING)).toBeTruthy();
+    expect(nytt.getByText(t.kilde(modell))).toBeTruthy();
+  } else {
+    expect(await nytt.findByText(t.reservetekst)).toBeTruthy();
+  }
+  expect(nytt.queryByText(t.endret)).toBeNull();
+  expect(nytt.queryByRole("button", { name: t.lastPaaNytt })).toBeNull();
+  expect(screen.getByRole("button", { name: handling(flate) })).toHaveProperty("disabled", false);
+  expect(kallTil(fetch, forklaring(JONAS))).toBe(1);
+});
+
+// Flyttet fra «godkjenning forkaster svar …»: et annet merke gir nå endret-tilstanden.
+test("godkjenning viser endret-tilstanden, ikke reserveteksten, for svar med et annet merke", async () => {
+  falskFetch({
+    [grunnlag]: ok(GODKJENNING_JONAS),
+    [forklaring(JONAS)]: ok({ ...live(JONAS, "Skal forkastes."), grunnlagsmerke: METTE.grunnlagsmerke }),
+  });
+  render(godkjenning());
+  await screen.findByText(t.endret);
+  expect(screen.getByText(t.endretKilde)).toBeTruthy();
+  expect(screen.queryByText("Skal forkastes.")).toBeNull();
+  expect(screen.queryByText(t.kilde(modell))).toBeNull();
+  expect(screen.queryByText(t.reservetekst)).toBeNull();
+  expect(screen.queryByText(t.reserve)).toBeNull();
+  expect(screen.getByRole("button", { name: g.godkjenn })).toHaveProperty("disabled", false);
+});
+
+test.each(FLATER.flatMap((flate) => (["ok", "avveining_feilet"] as const).flatMap((status) => [
+  { grunnlagsmerke: "" }, { grunnlagsmerke: undefined }, { grunnlagsmerke: null }, { grunnlagsmerke: 42 },
+  { kandidat_id: METTE.id }, { vaktnummer: 4189 },
+].map((avvik) => [flate, status, avvik] as const))))(
+  "%s: svar (%s) med %o gir reservetekst, ikke endret-tilstanden", async (flate, status, avvik) => {
+  falskFetch(ruterForFlate({ ...MED_NYTT_MERKE[status], ...avvik }));
+  visFlate(flate);
+  const panel = within(await screen.findByRole("region", { name: t.tittel(JONAS.navn) }));
+  expect(await panel.findByText(t.reservetekst)).toBeTruthy();
+  expect(panel.getByText(t.reserve)).toBeTruthy();
+  expect(panel.queryByText(t.endret)).toBeNull();
+  expect(panel.queryByText(t.endretKilde)).toBeNull();
+  expect(panel.queryByRole("button", { name: t.lastPaaNytt })).toBeNull();
+  expect(panel.queryByText(NY_FORKLARING)).toBeNull();
+  expect(screen.getByRole("button", { name: handling(flate) })).toHaveProperty("disabled", false);
+});
+
+test("«Last på nytt» lar tabellen stå til listen er hentet, og et sent svar etter vaktbytte vises ikke", async () => {
+  const fetch = falskFetch({
+    [liste]: ok({ ...TO_GYLDIGE, kandidater: [JONAS] }),
+    [forklaring(JONAS)]: ok(MED_NYTT_MERKE.ok),
+    "/api/vakter/4189/kandidater": ok(INGEN_GYLDIGE),
+  });
+  const { rerender } = render(<AvveiningerForVakt><Kandidatliste vaktnummer={4127} onVelg={vi.fn()} /></AvveiningerForVakt>);
+  const knapp = await screen.findByRole("button", { name: t.lastPaaNytt });
+  const fullfør = forsinkFørste(fetch, liste);
+  await userEvent.setup().click(knapp);
+  expect(document.activeElement).toBe(screen.getByText(k.kandidaterLaster));
+  expect(screen.getByRole("region", { name: k.rangeringstabell })).toBeTruthy();
+  expect(knapp).toHaveProperty("disabled", true);
+  expect(screen.getByRole("button", { name: g.velgEtikett(JONAS.navn) })).toHaveProperty("disabled", true);
+  expect(kallTil(fetch, liste)).toBe(2);
+  rerender(<AvveiningerForVakt><Kandidatliste vaktnummer={4189} onVelg={vi.fn()} /></AvveiningerForVakt>);
+  await screen.findByText(k.ingenGyldige);
+  await fullfør({ ...TO_GYLDIGE, kandidater: [JONAS_NY] });
+  expect(screen.getByText(k.ingenGyldige)).toBeTruthy();
+  expect(screen.queryByRole("region", { name: k.rangeringstabell })).toBeNull();
+  expect(screen.queryByText(k.listeLastetPaaNytt)).toBeNull();
+  expect(kallTil(fetch, forklaring(JONAS))).toBe(1);
+});
+
+test("«Last på nytt» i listen gir feilpanelet når GET feiler", async () => {
+  falskFetch({
+    [liste]: [ok({ ...TO_GYLDIGE, kandidater: [JONAS] }), feil(503, "tjeneste_utilgjengelig")],
+    [forklaring(JONAS)]: ok(MED_NYTT_MERKE.ok),
+  });
+  visFlate("liste");
+  await userEvent.setup().click(await screen.findByRole("button", { name: t.lastPaaNytt }));
+  const varsel = await screen.findByRole("alert");
+  expect(within(varsel).getByRole("button", { name: TEKSTER.provIgjen })).toBeTruthy();
+  expect(screen.queryByRole("region", { name: k.rangeringstabell })).toBeNull();
+});
+
+test("et gjenbrukt svar overskriver ikke en forespørsel som finnes fra før", async () => {
+  window.history.replaceState(null, "", kandidatsti(4127));
+  const fetch = falskFetch({
+    "/api/meg": ok(MEG), "/api/vakter/4127": ok(VAKT_4127),
+    [liste]: [ok({ ...TO_GYLDIGE, kandidater: [JONAS] }), ok({ ...TO_GYLDIGE, kandidater: [JONAS_NY] })],
+    [grunnlag]: ok({ ...GODKJENNING_JONAS, kandidat: JONAS_NY, grunnlagsmerke: nyttMerke }),
+    [forklaring(JONAS)]: ok(live(JONAS_NY, "Hentet for det nye grunnlaget.")),
+  });
+  const fullfør = forsinkFørste(fetch, forklaring(JONAS));
+  render(<App />);
+  await screen.findByText(t.laster);
+  const bruker = userEvent.setup();
+  await bruker.click(screen.getByRole("button", { name: g.velgEtikett(JONAS.navn) }));
+  await screen.findByText("Hentet for det nye grunnlaget.");
+  // Det første kallet var for listens gamle merke, men svaret gjelder det nye.
+  await fullfør(live(JONAS_NY, "Sent svar fra den gamle visningen."));
+  await bruker.click(screen.getByRole("button", { name: g.avbryt }));
+  await screen.findByText("Hentet for det nye grunnlaget.");
+  expect(screen.queryByText("Sent svar fra den gamle visningen.")).toBeNull();
+  expect(kallTil(fetch, forklaring(JONAS))).toBe(2);
+});
+
+// Etter gjennomgangen av T4 (2026-11-29).
+test("«Last på nytt» er sperret etter et usikkert POST, så kravet om kontroll i Vaktvalg står", async () => {
+  const fetch = falskFetch({
+    ...ruterForFlate(MED_NYTT_MERKE.ok),
+    [`POST ${grunnlag}`]: feil(500, "intern_feil"),
+  });
+  visFlate("godkjenning");
+  const knapp = await screen.findByRole("button", { name: t.lastPaaNytt });
+  await userEvent.setup().click(screen.getByRole("button", { name: g.godkjenn }));
+  expect(await screen.findByText(g.usikkert)).toBeTruthy();
+  expect(knapp).toHaveProperty("disabled", true);
+  expect(screen.getByRole("button", { name: g.godkjenn })).toHaveProperty("disabled", true);
+  expect(kallTil(fetch, grunnlag)).toBe(1);
+});
+
+test("«Last på nytt» er sperret mens godkjenningen sendes", async () => {
+  const fetch = falskFetch({
+    ...ruterForFlate(MED_NYTT_MERKE.ok),
+    [`POST ${grunnlag}`]: ok({ status: "godkjent" }),
+  });
+  const fullfør = forsinkFørste(fetch, grunnlag, "POST");
+  const onGodkjent = vi.fn();
+  render(<AvveiningerForVakt>
+    <Godkjenningsflate vaktnummer={4127} ansattId={JONAS.id} onGodkjent={onGodkjent} onTilbake={vi.fn()} onTilOversikt={vi.fn()} />
+  </AvveiningerForVakt>);
+  const knapp = await screen.findByRole("button", { name: t.lastPaaNytt });
+  const bruker = userEvent.setup();
+  await bruker.click(screen.getByRole("button", { name: g.godkjenn }));
+  expect(knapp).toHaveProperty("disabled", true);
+  await bruker.click(knapp);
+  expect(kallTil(fetch, grunnlag)).toBe(1);
+  await fullfør({ status: "godkjent" });
+  expect(onGodkjent).toHaveBeenCalledWith(JONAS.navn, 4127);
+  expect(kallTil(fetch, grunnlag)).toBe(1);
+});
+
+test("et merke som kommer tilbake (A–B–A), gir et nytt forklaringskall og ikke endret på nytt", async () => {
+  const fetch = falskFetch({
+    [grunnlag]: ok(GODKJENNING_JONAS),
+    [forklaring(JONAS)]: [ok(MED_NYTT_MERKE.ok), ok(live(JONAS, "Forklaring etter A–B–A."))],
+  });
+  visFlate("godkjenning");
+  await userEvent.setup().click(await screen.findByRole("button", { name: t.lastPaaNytt }));
+  expect(await screen.findByText("Forklaring etter A–B–A.")).toBeTruthy();
+  expect(screen.queryByText(t.endret)).toBeNull();
+  expect(kallTil(fetch, grunnlag)).toBe(2);
+  expect(kallTil(fetch, forklaring(JONAS))).toBe(2);
+});
+
+test.each(FLATER)("%s: tomt vist merke gir reservetekst, ikke endret-tilstanden", async (flate) => {
+  const tom = { ...JONAS, grunnlagsmerke: "" };
+  falskFetch({
+    [liste]: ok({ ...TO_GYLDIGE, kandidater: [tom] }),
+    [grunnlag]: ok({ ...GODKJENNING_JONAS, kandidat: tom, grunnlagsmerke: "" }),
+    [forklaring(JONAS)]: ok(MED_NYTT_MERKE.ok),
+  });
+  visFlate(flate);
+  const panel = within(await screen.findByRole("region", { name: t.tittel(JONAS.navn) }));
+  expect(await panel.findByText(t.reservetekst)).toBeTruthy();
+  expect(panel.queryByText(t.endret)).toBeNull();
+  expect(panel.queryByRole("button", { name: t.lastPaaNytt })).toBeNull();
+});
+
+test.each(FLATER.flatMap((flate) => [
+  { ki_kilde: "ukjent" }, { paastander: [] }, { modell: "" },
+  { ki_kilde: "forhandsgenerert", generert: "2026-02-31" },
+].map((avvik) => [flate, avvik] as const)))(
+  "%s: et svar med nytt merke og %o gjenbrukes ikke etter «Last på nytt»", async (flate, avvik) => {
+  const fetch = falskFetch(ruterForFlate({ ...MED_NYTT_MERKE.ok, ...avvik }));
+  visFlate(flate);
+  const panel = within(await screen.findByRole("region", { name: t.tittel(JONAS.navn) }));
+  expect(await panel.findByText(t.endret)).toBeTruthy();
+  await userEvent.setup().click(panel.getByRole("button", { name: t.lastPaaNytt }));
+  const nytt = within(await screen.findByRole("region", { name: t.tittel(JONAS.navn) }));
+  expect(await nytt.findByText(t.reservetekst)).toBeTruthy();
+  expect(nytt.queryByText(NY_FORKLARING)).toBeNull();
+  expect(nytt.queryByText(t.kilde(modell))).toBeNull();
+  expect(nytt.queryByText(t.forhandsgenerert(modell, "2026-02-31"))).toBeNull();
+  expect(kallTil(fetch, forklaring(JONAS))).toBe(2);
+});
+
+test("raden som ba om «Last på nytt», er åpen igjen og viser forklaringen uten nytt kall", async () => {
+  const metteNy = { ...METTE, grunnlagsmerke: nyttMerke };
+  const fetch = falskFetch({
+    [liste]: [ok({ ...TO_GYLDIGE, kandidater: [JONAS, METTE] }), ok({ ...TO_GYLDIGE, kandidater: [JONAS, metteNy] })],
+    [forklaring(JONAS)]: ok(live(JONAS, "Forklaring for Jonas.")),
+    [forklaring(METTE)]: ok(live(metteNy, "Forklaring for Mette med nytt merke.")),
+  });
+  visFlate("liste");
+  await screen.findByText("Forklaring for Jonas.");
+  const bruker = userEvent.setup();
+  await bruker.click(screen.getByRole("button", { name: t.visEtikett(METTE.navn) }));
+  const panel = within(screen.getByRole("region", { name: t.tittel(METTE.navn) }));
+  await bruker.click(await panel.findByRole("button", { name: t.lastPaaNytt }));
+  await screen.findByText(k.listeLastetPaaNytt);
+  expect(screen.getByRole("button", { name: t.skjulEtikett(METTE.navn), expanded: true })).toBeTruthy();
+  const nytt = within(screen.getByRole("region", { name: t.tittel(METTE.navn) }));
+  expect(await nytt.findByText("Forklaring for Mette med nytt merke.")).toBeTruthy();
+  expect(kallTil(fetch, forklaring(METTE))).toBe(1);
+  expect(kallTil(fetch, forklaring(JONAS))).toBe(1);
 });

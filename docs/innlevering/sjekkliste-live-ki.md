@@ -62,6 +62,14 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
     vanskelig å gjenskape. Lar det seg ikke gjøre, noter det her. Komponenttestene i
     `kandidatflate.test.tsx` dekker frontenddelen
     ([spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-retro-5-t2-t3-feilhandtering.md)).
+  - Endret grunnlag i forklaringspanelet (retro 5, T4): start backend i demo-modus og åpne
+    #4127 i to faner. Endre preferanseteksten til en kandidat i fane 2. Åpne en lukket rad
+    i fane 1. Panelet skal si «Grunnlaget er endret …», ikke vise reserveteksten, og
+    «Last på nytt» skal gi forklaringen i samme rad. Gjør det samme på godkjenningsflaten.
+    Kontroller fokusmarkeringen på «Last på nytt» og layouten i et vindu på 680 px
+    (AV-17). Lar det seg ikke gjenskape, noter det her. Komponenttestene i
+    `avveining.test.tsx` dekker frontenddelen
+    ([spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-retro-5-t4-endret-grunnlag.md)).
   - Noter dato, operativsystem, commit og avvik fra README her: ______
 
 ## I innleveringsteksten

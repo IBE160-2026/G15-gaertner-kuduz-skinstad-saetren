@@ -79,6 +79,14 @@ export default function Godkjenningsflate({ vaktnummer, ansattId, onTilbake, onG
     }
   }
 
+  // Endret grunnlag i avveiningspanelet (retro 5, T4): samme vei som 409 `endret_grunnlag`.
+  // Ikke etter et usikkert POST: ny henting ville oppheve kravet om kontroll i Vaktvalg.
+  function lastPaaNytt() {
+    if (sender.current || usikkert) return;
+    setMelding(t.endret);
+    setForsok((n) => n + 1);
+  }
+
   useEffect(() => {
     if (tilstand.type === "feil") retryknapp.current?.focus();
     if (tilstand.type === "allerede_bemannet") vaktvalgknapp.current?.focus();
@@ -166,7 +174,8 @@ export default function Godkjenningsflate({ vaktnummer, ansattId, onTilbake, onG
         <Ulempeindikator ulempe={kandidat.ulempebelastning} />
 
         <Avveiningspanel key={`${vakt.vaktnummer}/${kandidat.id}/${tilstand.grunnlagsmerke}/${gjeldendeSesjonsgenerasjon()}`}
-          vaktnummer={vakt.vaktnummer} kandidat={kandidat} merke={tilstand.grunnlagsmerke} />
+          vaktnummer={vakt.vaktnummer} kandidat={kandidat} merke={tilstand.grunnlagsmerke}
+          onLastPaaNytt={lastPaaNytt} opptatt={venter || usikkert} />
       </section>
 
       {tilstand.topprangert && <Avviksnotat valgt={kandidat} topprangert={tilstand.topprangert} />}
