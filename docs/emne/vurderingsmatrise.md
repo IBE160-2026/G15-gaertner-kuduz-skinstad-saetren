@@ -39,8 +39,9 @@ mens sluttkontroll på innleveringsversjonen gjenstår.
   P-13 med ekstern deltaker ble gjennomført 25.11. Sensorutkastet med den brutte
   lenken er slettet. ÅB-8 er avgjort (AV-21).
 - **Gjenstår før fristen 2026-12-15:**
-  - T4: levert i branchen `retro-5-t4-endret-grunnlag` og gjennomgått. Merge gjenstår, og
-    den manuelle kontrollen står i [sjekklisten for live KI](../innlevering/sjekkliste-live-ki.md).
+  - T4: levert i branchen `retro-5-t4-endret-grunnlag` og gjennomgått. Branchen merges når
+    PR-en er godkjent, og da er T4 `done`. Den manuelle kontrollen gjøres i de avsluttende
+    testene, etter [sjekklisten for live KI](../innlevering/sjekkliste-live-ki.md).
   - Skriv refleksjonsrapporten fra [stoffgrunnlaget](refleksjonsrapport-stoffgrunnlag.md).
   - Gjør T6 etter [sjekklisten for live KI](../innlevering/sjekkliste-live-ki.md):
     nøkkelleveranse, nøkkelsjekk i historikken og test fra ren klone, live og i demo.
