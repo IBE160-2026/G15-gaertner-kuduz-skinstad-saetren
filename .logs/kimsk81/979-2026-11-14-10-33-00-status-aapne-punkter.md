@@ -81,3 +81,56 @@ BMAD-konfigurasjonen ble løst med backendens Python etter at uv ble stoppet av 
 ### Åpne punkter
 
 De eksisterende 15 punktene i issues.md videreføres. Ingen nye punkter.
+
+## 2026-11-29 kl. 12:53 — Kimsk81
+
+### Oppgave
+
+Brukeren ba om en bred BMAD-gjennomgang av egne åpne punkter: finn hva som allerede er avklart, hva som kan avklares nå, og oppdater avkryssingene med dokumentert grunnlag.
+
+### Plan
+
+- Bruk `bmad-help` og `bmad-sprint-planning` med handling `status`, les sensorveiledningen og kontroller alle åtte åpne avkryssinger, også underpunktet om versjonslåser.
+- Sammenhold beslutningsreferat, avklaringsrunde, sprintstatus, utsatt arbeid, P-13, vurderingsmatrise, E-02, README, innleveringssjekkliste, testkode og KI-logger. Hent PR-gjennomgangene for #37 og #42 og oppdater origin-referansene.
+- Kjør relevante eksisterende tester. Lukk bare hele punkter med bevis; presiser det som er delvis løst, og behold reelle gruppevalg og leveringskontroller.
+
+### Resultat
+
+Arbeidskopien var ren ved oppstart. Lokal kode var `d451d67`. Fetch viste i tillegg tre nyere commits på `origin/main`, sist `68aff7f`; disse ble lest uten å flette dem inn. Ingen kode, styringsdokumenter eller andre brukeres logger er endret.
+
+Fire av åtte åpne avkryssinger i [issues.md](issues.md) er lukket:
+
+| Punkt | Grunnlag |
+| --- | --- |
+| README og sensorlenke | `c625afe` presiserer at 19 betalte tolkekall gjelder nyinnlastede testdata og at lagrede tolkninger, også fra demo, gjenbrukes. Innleveringssjekklisten har riktig lenke og viser til steg 2, variant A. Det gamle sensorutkastet er erstattet. |
+| P-01–P-09/P-11-samlepunktet | Siste registrerte rest var gjennomgang og integrasjon av 5.4. GitHub bekreftet Johannes' godkjenning og merge av PR #37 22.11 i `4bca0ae`. KI-loggene dokumenterer integrasjon, nettleserkontroll og mutasjoner; tidligere P-08- og språkkontroll er allerede dokumentert i punktlisten. |
+| P-10B / story 5.9 | GitHub bekreftet at Johannes godkjente PR #42 på vegne av gruppa, etter rettelser i `9293157`, og merget 28.11 i `c6817df`. Sprintstatus har storyen og tiltaket som `done`. Forslaget om utsettelse 22.11 ble ikke vedtatt. |
+| Sensornøkkel, ansvar og kreditt | AV-21, vedtatt 28.11, velger felles utviklingsnøkkel med kredittgrense og Johannes som eier og ansvarlig for levering og bytte. Vedtaket begrunner eksisterende kreditt ut fra forbruk. Dette lukker gruppevalget, mens faktisk levering og kontroll fortsatt gjenstår. |
+
+Delvis løste punkter er presisert uten å viske ut historikken:
+
+- A–B–A er håndtert med `preferanseversjon` i 5.9. KI-loggen for 5.9 dokumenterer mutasjoner der fjerning av versjonskontrollen gjorde de navngitte testene røde. Resten av 5.1-punktet gjelder bare eventuell flerprosessdrift; én worker er fortsatt v1-avgrensningen.
+- P-13 er lukket 25.11. MJ har faktisk turnuserfaring og beskrev manuell kontroll av vaktlister. Den tidlige forespørselen i chatten om ytterligere behovsbevis hadde et feil premiss om deltakeren; dette ble korrigert da hele protokollen var lest. Protokollen og E-02 kaller samtalen et lokalt signal, ikke full problemvalidering. Punktet om nyttebevis holdes derfor åpent med dette reduserte omfanget.
+- E-02 er forberedt og oppdatert 29.11, men sluttkontrollen må knyttes til innleveringscommit. AV-21/22 lukker beslutninger, ikke historikksjekk, ren klone med sensoropplegget, nøkkellevering eller bytte etter sensur.
+- Generell versjonslåsepolicy har fortsatt ingen dokumentert gruppeavgjørelse. Et konkret forslag om å videreføre eksakte låser med kontrollerte oppdateringer er ført i punktlisten. Brukeren fikk et valgfritt spørsmål om nyere gruppevedtak og ytterligere behovsbevis; ingen ny avgjørelse er forutsatt uten svar.
+
+**Bred BMAD-status.** Statusverktøyet leste den lokale sprintfilen: 30 ferdige stories, fem ferdige epics, én ferdig og fire valgfrie retrospektiver, ingen risiko-/formatvarsler. Åpne tiltak var versjonslåser og T4–T6. Nyere `origin/main` i `68aff7f` presiserer at T4 er `in-progress` med variant A (egen frontendtilstand/oppdateringsknapp, gjenstår) og C (README, utført), mens variant B er valgt bort. T5 er avsluttet som kjent teknisk gjeld, ikke utført refaktorering. T6s faktiske leveringskontroller gjenstår. Disse tiltakene er allerede fulgt i Johannes' punktliste og sprintstatus og er ikke opprettet på nytt hos Kim. Det samme gjelder S2/S3 og kjent fokusproblem når 404 etter preferansehandling tømmer kandidatlisten; ingen av dem er dokumentert rettet gjennom denne gjennomgangen. BMADs generiske forslag om flere retrospektiver er valgfritt og lukker ikke leveringskontrollene.
+
+**Kvalitetssikring i denne økten:**
+
+- Backend: `.venv/Scripts/python.exe -m pytest tester/api/test_preferanseredigering.py tester/lagring/test_preferansetolkning.py tester/api/test_avveining.py -q` fra `backend/`: **88 bestått**.
+- Frontend: `npm.cmd exec -- vitest run tester/komponenter/avveining.test.tsx` fra `frontend/`: **28 bestått**. Én kjøring, ingen parallelle frontendkjøringer. Vite varslet om fremtidig endring i konfigurasjonslasting; ingen testfeil.
+- Ingen nye tester eller mutasjoner er laget. Resultatene er nye kjøringer av eksisterende tester; påstander om hva bestemte tester vokter er forankret i tidligere dokumenterte mutasjoner. Ingen live-kall, ny nettleserkontroll eller full innleveringskontroll er utført.
+- BMADs uv-kjøringer og autentisert GitHub-lesing brukte godkjent eskalering. Fetch ble kjørt på nytt utenfor sandboxen etter tilgangsfeil på `.git/FETCH_HEAD`.
+- Dokumentkontrollen bekreftet fire nye avkryssinger, fire gjenværende åpne punkter og gyldig UTF-8. Tre gamle lenker i statusavsnittet fra 07.11 gikk én mappe for langt opp; de er rettet. Alle lokale lenkemål i issues.md finnes, og `git diff --check` bestod. Ingen endring av gammel statusprosa utover disse lenkene.
+
+### Åpne punkter
+
+Fire eksisterende avkryssinger videreføres i [issues.md](issues.md):
+
+- Delt låsing og atomisk samordning før eventuell flerprosessdrift; A–B–A er lukket.
+- Gruppa må vedta eller avvise generell videreføring av eksakte versjonslåser.
+- Avklar om det lokale behovsbeviset er tilstrekkelig innenfor prosjektets ambisjon, eller dokumenter mer før sterkere påstander om validert behov brukes. P-13 og positive regelkontroller er ferdige.
+- E-02 sluttkontrolleres på innleveringscommit; nøkkel- og leveringskontroller følger også eksisterende T6 og sjekklisten.
+
+Ingen nye punkter i Kims liste. Prosjektets øvrige restarbeid er allerede registrert hos Johannes og i sprintstatus/utsatt arbeid.
