@@ -139,17 +139,18 @@ Ingen nye punkter i Kims liste. Prosjektets øvrige restarbeid er allerede regis
 
 ### Oppgave
 
-Sammenhold de tre dokumentene `avklaringspunkter.md`, `avklaringsrunde-2026-11-22.md` og `prd-beslutningsgrunnlag-2026-11-07.md` med faktisk gjennomført arbeid og reelle åpne punkter. Dette er en statusundersøkelse, ikke en oppgave om å endre vedtak eller implementere restarbeidet.
+Sammenhold de tre dokumentene `avklaringspunkter.md`, `avklaringsrunde-2026-11-22.md` og `prd-beslutningsgrunnlag-2026-11-07.md` med faktisk gjennomført arbeid og reelle åpne punkter. Først var oppgaven en statusundersøkelse. Brukeren ba deretter om å oppdatere de tre dokumentene med bevart historikk og oppdaterte statuser og henvisninger. Ingen vedtak eller produktfunksjoner skulle endres.
 
 ### Plan
 
 - Les beslutningene og sensorveiledningen; sammenhold med sprintstatus, kode, eksisterende tester, spesifikasjoner, KI-logger, P-13-protokoll, E-02 og innleveringssjekklisten.
 - Kontroller lokal mergehistorikk og skill historiske utsagn fra gjeldende status. Bruk tidligere gjennomgang i denne filen som støtte, men les dagens bevis.
 - Kjør hele backendens eksisterende testsamling og frontendens bygg og tester. Logg funn og oppfølgingsbehov etter `sesjonslogg`.
+- Ved oppfølgingen: oppdater bare de tre beslutningsdokumentene, skill historikk fra nåstatus, og kontroller lenker, overskriftsankre og bevaring av historiske svar/vedtak.
 
 ### Resultat
 
-Grunnlaget er ren lokal `main` ved `e93468395a6a5db996687f50a96c30f232769289`. Ingen fetch eller ny GitHub-lesing er gjort i denne undersøkelsen. Status gjelder denne versjonen, ikke en fremtidig innleveringscommit. De tre undersøkte dokumentene og appkoden er ikke endret.
+Grunnlaget for undersøkelsen var ren lokal `main` ved `e93468395a6a5db996687f50a96c30f232769289`. Ingen fetch eller ny GitHub-lesing ble gjort. Status gjelder denne versjonen, ikke en fremtidig innleveringscommit. De tre undersøkte dokumentene og appkoden var uendret ved undersøkelsens avslutning. Senere dokumentendringer etter brukerens oppfølgingsbeskjed er beskrevet nedenfor.
 
 **Dokumentenes samsvar med nåsituasjonen:**
 
@@ -187,8 +188,18 @@ Grunnlaget er ren lokal `main` ved `e93468395a6a5db996687f50a96c30f232769289`. I
 
 **Kvalitetssikring:** Frontendbygget bestod; `npm.cmd run test` ga 52 beståtte modultester og 102 beståtte komponenttester på Node 24.19.0. Kun én frontendtestkjøring. Full backendkjøring på Python 3.14.7 ga 944 beståtte og én feilet kontroll på 151,93 sekunder: `test_ruff_finner_ingen_feil` fant ikke modulen `ruff` i det lokale miljøet. Installerte den allerede sporede avhengigheten med `uv pip install --no-cache --python .\backend\.venv\Scripts\python.exe ruff==0.17.6`, uten å endre requirements eller kode. Kjørte bare den feilede kontrollen på nytt: én bestått på 0,16 sekunder. Alle 945 testtilfellene har dermed bestått samlet over de to kjøringene; det er ikke en ny full kjøring etter installasjonen. Import-linter-kontrollen bestod i fullkjøringen. Ingen nye tester, mutasjoner, live-kall, nøkkellesing eller ny nettleser-/ren-klone-kontroll i denne økten. Dette er ikke en ny verifisering på minsteversjonene Python 3.12 og Node 22.12.
 
-Dokumentasjonen kontrolleres med `git diff --check`, lokal lenkemålskontroll og opptelling av fem åpne avkryssinger. Underveis kom det en separat endring i `960-2026-11-23-21-23-00-sensorvurdering-del-1.md`; den er ikke gjort av denne undersøkelsen og holdes utenfor loggcommiten. Bare denne sesjonsfila og `issues.md` committes, uten push.
+Dokumentasjonen ble kontrollert med `git diff --check`, lokal lenkemålskontroll og opptelling av fem åpne avkryssinger. Underveis kom det en separat endring i `960-2026-11-23-21-23-00-sensorvurdering-del-1.md`; den var ikke gjort av denne undersøkelsen og ble holdt utenfor loggcommiten `edf4ff9`. Bare sesjonsfila og `issues.md` ble committet, uten push.
+
+**Oppfølging 2026-11-29 kl. 16:08 — dokumentene oppdatert etter brukerens beskjed:**
+
+- Arbeidskopien var ren ved oppfølgingsstart, på `e0feee0`. Tidligere funn er brukt som grunnlag, og dagens sprintstatus, kontrollbevis og dokumentenes aktuelle tekst er lest før endring.
+- [Referatet](../../docs/beslutninger/avklaringspunkter.md) har oppdatert metadata og §2, daterte oppfølginger av K-04/K-05/K-06, tydelig historikkmerking i tidligere kontroll-/arbeidslister og oppdatert status for «Prøv igjen» i §13. Ny §14 samler gjennomført arbeid med konkrete bevis og reelle rester. Den opprinnelige §11 er beholdt, med ett nytt dokumentvedlikeholdspunkt 29.11.
+- [Avklaringsrunden](../../docs/beslutninger/avklaringsrunde-2026-11-22.md) har fått nåstatus øverst. Bare generell versjonslåsepolicy er fortsatt et åpent gruppevalg blant de fire opprinnelige valgene. Story 5.9 er levert, og nøkkelvalget følger AV-21 med leveringsoppgavene fortsatt åpne. Opprinnelig forslagstabell og Kims svar er bevart.
+- [PRD-beslutningsgrunnlaget](../../docs/beslutninger/prd-beslutningsgrunnlag-2026-11-07.md) har datert status for dokumentinnarbeidingen, P-01–P-13, E-01/E-02 og ÅB-8. Historiske arbeidslister og ferdigstillingskriterier er merket med tidsgrunnlag og lenker til referatets §14. Alternativer, medlemssvar og produktvedtak er beholdt.
+- K-05 står fortsatt som delvis kontrollert; K-06 har restarbeid i gjeldende PRD og vurderingsmatrise. Disse dokumentene er utenfor den avgrensede bestillingen om de tre beslutningsfilene og er ikke endret. E-02/T6, T4, S2/S3 og dokumenterte begrensninger er ikke lukket uten utført arbeid eller vedtak.
+- Kvalitetssikring: et midlertidig Python-skript kontrollerte **150 lokale lenker med overskriftsankre**, **87 historiske medlemssvar/vedtak**, hele den tidligere §11-loggen og opprinnelig forslag og svar i avklaringsrunden. Alle bestod. `git diff --check` for de tre filene bestod. Et nytt overskriftsanker i refleksjonsgrunnlaget og mellomrom på slutten av en ny metadatalinje ble rettet før sluttkontrollen. Ingen nye apptester, mutasjoner eller live-kontroller er kjørt for dokumentendringene; appkoden er uendret.
+- Under oppfølgingen kom en separat endring i `docs/emne/foreløpige intern sensorvurdering 23-11-26.md`. Den er ikke gjort her og holdes urørt. Dokumentendringene ligger i arbeidstreet. Bare sesjonsloggen og punktlisten committes lokalt etter skillen; ingen push.
 
 ### Åpne punkter
 
-De fire eksisterende punktene i Kims liste videreføres. Ett nytt samlet dokumentpunkt føres i `issues.md`: oppdater nåstatus i de tre undersøkte dokumentene, avstem gjeldende PRD/vurderingsmatrise og kvitter K-05-kontrollen når tilstrekkelig bevis er gjennomgått. Øvrig restarbeid (T4/T6, S2/S3 og fokusproblemet) er allerede registrert i sprintstatus, utsatt arbeid og Johannes' liste og dupliseres ikke hos Kim.
+De fire tidligere punktene i Kims liste videreføres. Det femte, samlede dokumentpunktet er delvis løst: de tre beslutningsdokumentene er oppdatert 29.11. Resten gjelder foreldet status i gjeldende PRD/vurderingsmatrise og samlet sluttkvittering for K-05. `issues.md` er oppdatert med denne avgrensningen. Øvrig restarbeid (T4/T6, S2/S3 og fokusproblemet) er allerede registrert i sprintstatus, utsatt arbeid og Johannes' liste og dupliseres ikke hos Kim.
