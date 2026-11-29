@@ -190,7 +190,7 @@ action_items:
       når avveiningens identitet ikke stemmer, i stedet for reservetekst. Vurder å
       sende vist merke til ruten, så den svarer endret_grunnlag uten KI-kall."
     owner: "gruppa"
-    status: open
+    status: in-progress # 2026-11-29 Johan valgte variant A (bare frontend: egen tilstand og knapp for å laste listen på nytt, ingen endring i API-kontrakten) og C (linje under Feilsøking i README, gjort på main). Variant B (vist merke til ruten, endret_grunnlag uten KI-kall) er valgt bort. A gjenstår med bmad-build i branch med PR.
     ref: "_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md"
   - id: "epic-5-retro-t5-refaktorer-tolkningsflyt"
     epic: 5
@@ -199,7 +199,7 @@ action_items:
       ut av main.py, generer_demoinnhold.py importerer _poeng og referanseregelen,
       og forklaringsnøkkel avgrenses og tar med en hash av prompten."
     owner: "gruppa"
-    status: open
+    status: done # 2026-11-29 avsluttet uten refaktorering: Johan valgte å føre A3, A4, A5 og R7 som kjent teknisk gjeld (refleksjonsrapport-stoffgrunnlag.md §6.1, deferred-work.md), fordi endringen ikke er synlig for brukeren og rører main.py rett før innlevering.
     ref: "_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md"
   - id: "epic-5-retro-t6-innlevering-5-8"
     epic: 5

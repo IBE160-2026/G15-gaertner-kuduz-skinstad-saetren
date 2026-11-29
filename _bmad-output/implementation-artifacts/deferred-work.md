@@ -171,3 +171,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-retro-5-t2-t3-feilhandtering.md`
   summary: "Gir «Prøv igjen» (POST) eller «Lagre» (PUT, story 5.9) 404, og den nye GET-en gir tomtilstanden (`ingen_gyldige_kandidater`) eller datafeil, finnes ikke statuslinjen lenger. `rp.ikkeGyldig` vises da ikke, og fokus går til `body`."
   evidence: Edge Case Hunter, bekreftet ved lesing av `Kandidatliste` i `frontend/src/komponenter/Kandidatflate.tsx`. Statuslinjen (`statusRef`) står bare i `kandidater-klar`. Tomtilstanden har sin egen `role="status"` med `t.ingenGyldige`, så skjermlesere får fortsatt beskjed. Det skjer bare når den siste gyldige kandidaten blir ugyldig mellom visning og trykk. Fokuset kan rettes ved å flytte det til overskriften i tomtilstanden og datafeilen, med én komponenttest for hver.
+
+## Deferred from: retrospektiv for epic 5, T5 (2026-11-29)
+
+- source_spec: `_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md`
+  summary: "Refaktoreringen i T5 gjøres ikke i v1: én funksjon for tolkningsflyten og én for «gyldig kandidat» i `main.py` (A3), svarmodellene ut av `main.py` (A5), `generer_demoinnhold.py` importerer `_poeng` og referanseregelen fra appen (A4), og `forklaringsnøkkel` avgrenses til det påstandene bygger på og tar med en hash av prompten (R7)."
+  evidence: Johan valgte 2026-11-29 å føre dette som kjent teknisk gjeld i stedet for å refaktorere før innlevering. Begrunnelse og konsekvenser står i `docs/emne/refleksjonsrapport-stoffgrunnlag.md` §6.1. Endres prompten i `adaptere/ki/avveining.py`, må `KONTRAKTSVERSJON` i `adaptere/forklaringsgrunnlag.py` økes, ellers merkes gamle svar fortsatt «Forhåndsgenerert».

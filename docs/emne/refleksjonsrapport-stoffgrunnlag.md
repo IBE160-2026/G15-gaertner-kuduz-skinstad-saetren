@@ -399,6 +399,24 @@ Gruppas egen konklusjon. Se også Bårds to refleksjonsspørsmål (§7 i tilbake
   [2026-11-15-rangering.md](../ki-logg/2026-11-15-rangering.md)).
 - **Feilsøking:** Rettelsen for transportfeil i 5.4
   ([2026-11-21-reservetekst-ved-ki-feil.md](../ki-logg/2026-11-21-reservetekst-ved-ki-feil.md)).
+- **Kjent teknisk gjeld (T5 i [retroen for epic 5](../../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md)),
+  ikke rettet før innlevering (Johan 2026-11-29):**
+  - Tolkningsflyten (lås, les, `ki.tolk`, `lagre_resultat`, status) står tre steder i
+    `backend/adaptere/api/main.py`: oppstart (5.1), «Prøv igjen» (5.1) og redigering
+    (5.9). Rettelsen av versjonen i 5.9 måtte inn i alle tre (A3).
+  - `scripts/generer_demoinnhold.py` kopierer poengregelen og referanseregelen fra
+    appen. Endres originalene, faller demo-modus stille tilbake til maltekst (A4).
+  - `main.py` vokste fra 475 til rundt 800 linjer i epic 5 (A5).
+  - Demonøkkelen hasher mer enn påstandene bygger på, men ikke prompten (R7).
+  - Hvorfor det skjedde: tre stories la hvert sitt inngangspunkt til samme flyt, og
+    ingen spesifikasjon spurte om den gjenbrukte eller dupliserte. Hver story var
+    gjennomgått for seg, så dupliseringen ble først synlig i retroen.
+  - Hvorfor det ikke ble rettet: brukeren ser ingen forskjell, og endringen rører filen
+    alle KI-flytene går gjennom, rett før innleveringscommiten.
+- **Kjente begrensninger i v1 fra samme retro:** en tekst som `venter`, tolkes først
+  ved neste oppstart (S2), og en reservetekst etter en forbigående feil prøves ikke på
+  nytt i samme visning (S3). Begge er tillatt etter AD-4 og dokumentert. Om de skal
+  endres, er ikke avgjort.
 
 ### 6.2 Standarder og beste praksis
 
