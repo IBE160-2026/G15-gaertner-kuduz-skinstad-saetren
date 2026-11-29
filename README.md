@@ -179,9 +179,13 @@ tolkninger som er lagret.
   .venv/bin/python -m uvicorn adaptere.api.main:app
   ```
 
-  Modellen er `openai/gpt-6-luna`. Ved oppstart tolkes preferansetekstene i bakgrunnen
-  med 19 betalte kall, og det tar 1–2 minutter. Fremdriften vises i terminalen, og appen
-  kan brukes imens. Live er aktiv når forklaringene merkes
+  Modellen er `openai/gpt-6-luna`. Ved oppstart tolker backend i bakgrunnen bare de
+  preferansetekstene som mangler en gyldig lagret tolkning. Rett etter
+  [steg 2](#2-last-testdata-og-velg-passord) gjelder det alle 19, altså 19 betalte kall
+  på 1–2 minutter. Senere oppstarter gjenbruker lagrede tolkninger, også de fra
+  demo-modus, og gjør bare kall for tekster som er endret eller feilet. Vil du se
+  tolkningen live, kjører du steg 2 på nytt før du starter backend. Fremdriften vises i
+  terminalen, og appen kan brukes imens. Live er aktiv når forklaringene merkes
   «KI-generert · openai/gpt-6-luna», appbaren ikke viser «Demo-modus», og terminalen ikke
   skriver demo-linjen fra steg 3. Står det «Demo-modus» likevel, eller viser forklaringene
   reservetekst, se [Feilsøking](#feilsøking).
