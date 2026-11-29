@@ -285,7 +285,11 @@ class KastendeForklarer:
         raise AssertionError("Avveiningsruten skal ikke tolke")
 
     def forklar(self, kandidat, referanse):
-        raise RuntimeError("uventet feil i forklaringsporten")
+        raise RuntimeError(f"uventet feil i forklaringsporten: {INNHOLD_I_UNNTAK}")
+
+
+# Står i unntaksteksten. Den kan ta med påstander eller modellsvar og skal ikke logges (AD-4).
+INNHOLD_I_UNNTAK = "PÅSTAND-SOM-IKKE-SKAL-LOGGES"
 
 
 def _identitet(klient: TestClient, ansatt_id: int = 6) -> dict:
@@ -306,7 +310,7 @@ def test_uten_forklaringsport_gir_kandidatbundet_reservesvar(engine, caplog, ki)
 
 
 def _kast(*_args, **_kwargs):
-    raise RuntimeError("uventet feil i forklaringsnøkkelen")
+    raise ValueError(f"uventet feil i forklaringsnøkkelen: {INNHOLD_I_UNNTAK}")
 
 
 @pytest.mark.parametrize("oppsett", ["forklar", "forklaringsnøkkel"])
@@ -327,9 +331,12 @@ def test_uventet_unntak_i_ki_delen_gir_reservesvar_og_én_feillinje(engine, monk
     assert svar.status_code == 200
     assert svar.json() == {"status": "avveining_feilet", **identitet}
     feil = [r for r in caplog.records if r.levelno >= logging.ERROR]
+    unntak = "RuntimeError" if oppsett == "forklar" else "ValueError"
     assert [(r.name, r.getMessage()) for r in feil] == [
-        ("adaptere.api.main", "Avveining for vakt 4127 og kandidat 6 feilet uventet.")]
-    assert feil[0].exc_info is not None
+        ("adaptere.api.main", f"Avveining for vakt 4127 og kandidat 6 feilet uventet ({unntak}).")]
+    # Bare unntakstypen: verken unntaksteksten eller tracebacken havner i loggen (AD-4).
+    assert feil[0].exc_info is None
+    assert INNHOLD_I_UNNTAK not in caplog.text
 
 
 def test_demo_uten_datafil_gir_mal_med_tom_modell(engine, tmp_path: Path) -> None:

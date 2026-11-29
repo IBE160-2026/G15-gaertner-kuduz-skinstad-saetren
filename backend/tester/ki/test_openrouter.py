@@ -538,7 +538,7 @@ def test_forklar_logger_feiltypen_uten_innhold(caplog: pytest.LogCaptureFixture,
 def test_forklar_uten_myk_faktor_logger_på_info_uten_kall(caplog: pytest.LogCaptureFixture) -> None:
     en, _ = _kandidatpar()
     lik = Fraction(50)
-    en = replace(en, eksakte_poeng=type(en.eksakte_poeng)(lik, lik, lik, lik, lik))
+    en = replace(en, eksakte_poeng=replace(en.eksakte_poeng, **{f: lik for f in openrouter.avveining.SCORENAVN}))
     transport = FalskTransport([status(500)])
     with caplog.at_level(logging.INFO, logger="adaptere.ki.openrouter"):
         assert adapter(FalskKlokke(), transport).forklar(en, None) is None

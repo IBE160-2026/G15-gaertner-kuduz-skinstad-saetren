@@ -642,7 +642,8 @@ def lag_app(
         # Slipp lesetransaksjonen før venting og nettverkskall.
         if isinstance(ki, Forklarer):
             # Et uventet unntak i KI-delen gir reservetekst, ikke 500 (retro 5, T3, R5).
-            # Loggen har bare ID-ene og unntaket, aldri påstander eller modellsvar (AD-4).
+            # Loggen har bare ID-ene og unntakstypen, ikke unntaksteksten eller tracebacken,
+            # som kan ta med påstander eller modellsvar (AD-4). Derfor ikke logger.exception.
             try:
                 if isinstance(ki, DemoOppslag):
                     nøkkel = forklaringsnøkkel(grunnlag.vakt, grunnlag.gyldige[ansatt_id], valgt, referanse)
@@ -655,8 +656,9 @@ def lag_app(
                 if paastander and kilde:
                     return AvveiningUt(**identitet, ki_kilde=kilde, modell=ki.modell, generert=generert,
                                        paastander=paastander)
-            except Exception:
-                logger.exception("Avveining for vakt %s og kandidat %s feilet uventet.", vaktnummer, ansatt_id)
+            except Exception as unntak:
+                logger.error("Avveining for vakt %s og kandidat %s feilet uventet (%s).",
+                             vaktnummer, ansatt_id, type(unntak).__name__)
         return AvveiningFeiletUt(**identitet)
 
     @app.post("/api/vakter/{vaktnummer}/kandidater/{ansatt_id}/preferanse", response_model=None)

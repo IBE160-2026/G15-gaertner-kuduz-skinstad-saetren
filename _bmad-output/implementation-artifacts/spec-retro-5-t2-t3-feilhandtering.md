@@ -2,7 +2,7 @@
 title: 'Retro 5, T2 og T3: forventede svar fra «Prøv igjen», feilvern i avveiningsruten og testhull'
 type: 'bugfix'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '5b546e026129382570004f541ace8759fa359985'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -73,12 +73,12 @@ context:
 **Execution:**
 - [x] `frontend/src/tekster.ts` -- de tre radtekstene fra Decisions -- i `kandidatflate`, nær `provPreferanse`.
 - [x] `frontend/src/komponenter/Kandidatflate.tsx` -- i `provPreferanseHandling`: `ApiFeil` med de fire kodene i matrisen gir statusmelding, radmelding og ny GET. Alt annet gir `tilstandFraFeil` som før.
-- [x] `frontend/tester/komponenter/kandidatflate.test.tsx` -- `test.each` over de fire kodene: tabellen står, meldingene vises, og `kallTil(GET) === 2`. For 409/503 er raden valgbar. Ved 404 er kandidaten borte fra den nye listen.
+- [x] `frontend/tester/komponenter/kandidatflate.test.tsx` -- `test.each` over de fire kodene: tabellen står, meldingene vises, og `kallTil(GET) === 2`. For 409/503 er raden valgbar. Ved `ikke_feilet` har raden ny status uten «Prøv igjen», men med radmeldingen. Ved 404 er kandidaten borte fra den nye listen. 500 med ukjent kode, 500 med en kode fra matrisen og en GET som feiler etter et forventet nei, gir feilpanelet (gjennomgangen).
 - [x] `frontend/tester/komponenter/avveining.test.tsx` -- en rad for `mal` med `modell: ""` i `test.each`.
 - [x] `frontend/tester/komponenter/app.test.tsx` -- 401 på POST og på PUT `…/preferanse` gir innloggingen med `sesjonUtlopt` (`test.each`).
-- [x] `backend/adaptere/api/main.py` -- `try/except Exception` rundt KI-delen av `avveining`. `logger.exception` med vakt og kandidat, og svaret er `AvveiningFeiletUt(**identitet)`.
+- [x] `backend/adaptere/api/main.py` -- `try/except Exception` rundt KI-delen av `avveining`. `logger.error` med vakt, kandidat og unntakstypen, uten unntakstekst og traceback (Always, AD-4; endret i gjennomgangen), og svaret er `AvveiningFeiletUt(**identitet)`.
 - [x] `backend/adaptere/ki/openrouter.py` -- én logglinje per `None`-vei i `forklar`, med kandidat-ID og feiltype.
-- [x] `backend/tester/api/test_avveining.py` -- `ki=None` og en ren `Tolker` gir `avveining_feilet`. En `Forklarer` som kaster, og en `forklaringsnøkkel` som kaster (monkeypatch), gir 200 `avveining_feilet` og en ERROR-post. Demo uten datafil gir `mal` med `modell == ""`.
+- [x] `backend/tester/api/test_avveining.py` -- `ki=None` og en ren `Tolker` gir `avveining_feilet`. En `Forklarer` som kaster, og en `forklaringsnøkkel` som kaster (monkeypatch), gir 200 `avveining_feilet` og en ERROR-post uten `exc_info` og uten unntaksteksten. Demo uten datafil gir `mal` med `modell == ""`.
 - [x] `backend/tester/ki/test_openrouter.py` -- `caplog` per `None`-vei: riktig nivå og feiltype, og ingen påstandstekst eller modellsvar i meldingen.
 - [x] `docs/testing.md`, `deferred-work.md`, `docs/ki-logg/2026-11-28-retro-5-t2-t3.md` -- testtabellen, punktet om 401 er løst, og KI-loggen med mutasjonene (T7).
 
@@ -92,12 +92,37 @@ context:
 - `forklar` logger `ubrukelig` når `les_jsoninnhold` gir `None`, og `faktakontroll` for alt `valider` avviser.
 - Eksisterende test endret: `test_direkte_sertifikatfeil_logger_årsaken_uten_feiltekst` forventer nå også oppsummeringslinjen fra `forklar` (`… ga reservetekst (nettverk).`). Endringen er tilsiktet.
 - Testen uten forklaringsport krever ingen ERROR-linje. Ellers ville feilvernet skjult at `isinstance(ki, Forklarer)` var fjernet (mutasjon B3).
-- Mutasjonene (M1–M6, B1–B9) og de røde meldingene står i `docs/ki-logg/2026-11-28-retro-5-t2-t3.md`.
+- Matrisens «én `logger.exception`-linje» (frosset) strider mot «Logglinjer har bare ID-er og feiltype» (frosset, AD-4): `logger.exception` skriver unntaksteksten og tracebacken. Koden følger «Always» med `logger.error` og unntakstypen. Matriseraden står urørt til Johan bekrefter den (se Spec Change Log).
+- Mutasjonene (M1–M11, B1–B13) og de røde meldingene står i `docs/ki-logg/2026-11-28-retro-5-t2-t3.md`.
 - Manuell kontroll i demo-modus er ikke kjørt. Se «Ikke gjort» i KI-loggen.
 
 ## Spec Change Log
 
+- 2026-11-29, etter gjennomgangen (iterasjon 0, ingen loopback). Utløser: Blind Hunter og Edge Case Hunter fant at `logger.exception` kan skrive påstander eller modellsvar til loggen gjennom unntaksteksten og tracebacken, for eksempel en `ValidationError` fra `AvveiningUt` med `input_value`. Endret: Tasks-punktet for `main.py` og testpunktet for `test_avveining.py` (ikke frosset) sier nå `logger.error` med unntakstypen. Unngått: et feilvern som bryter AD-4 i nettopp de uventede tilfellene. KEEP: feilvernet, identiteten i svaret, at testen uten forklaringsport krever null ERROR-linjer (B3), og alt i frontend. Matriseraden i den frosne delen har fortsatt `logger.exception`. Den må Johan bekrefte eller endre.
+- 2026-11-29: `main` med Mithads T2 (`01e07e9`) er merget inn i branchen. Koden for T2 er beholdt, og Mithads test er fjernet. Krysstestene står i KI-loggen.
+
 ## Review Triage Log
+
+Tre lag: Blind Hunter (BH), Edge Case Hunter (EC) og Verification Gap (VG), på diffen mot `origin/main` etter mergen.
+
+| # | Funn | Vurdering | Rute | Begrunnelse |
+|---|---|---|---|---|
+| VG1, BH4 | Ingen test for at en `ApiFeil` utenfor matrisen, eller en kode fra matrisen med feil status, gir feilpanelet | medium | patch | Bekreftet: bare nettverksfeilen (ikke `ApiFeil`) gikk til feilpanelet. Ny `test.each` med 500 `intern_feil` og 500 `tolkning_paagar`. M7 og M8 gir rødt. |
+| VG2 | Ingen test for at en GET som feiler etter et forventet nei, gir feilpanelet | low | patch | Matrisen krever det. Ny test, og M9 (egen `try` som beholder tabellen) gir rødt. |
+| BH1, EC3 | `logger.exception` kan logge innhold | medium | patch | Bekreftet: tracebacken og unntaksteksten følger med. Nå `logger.error` med unntakstypen. Testen krever `exc_info is None` og at markøren i unntaksteksten ikke står i loggen. B10 gir rødt. |
+| BH5 | Testdataene for `ikke_feilet` er urealistiske | low | patch | Bekreftet: den andre GET-en ga fortsatt `kunne_ikke_tolkes`. Nå `tolket`, uten «Prøv igjen» og med radmeldingen. M11 (radmelding bare ved `kunne_ikke_tolkes`) gir rødt. |
+| BH6 | Fokussjekken kan ikke feile | false | – | M10 (fjern `statusRef.current?.focus()` i `provPreferanseHandling`) gjør alle fire radene røde (`expected <button> to be <p role="status">`). |
+| BH7, EC6 | Mutasjonene for `ubrukelig`-veien og for at en godkjent forklaring ikke logges, er ikke prøvd | low | patch | B11 (logg rå `svar`), B12 (fjern linjen for `ubrukelig`) og B13 (INFO-linje ved godkjent forklaring) gir rødt. Står nå i KI-loggen. |
+| BH8 | `docs/teknisk-referanse.md` er ikke oppdatert | medium | patch | Bekreftet: avsnittet om avveiningen og logglinjene manglet de nye tilfellene. |
+| BH9 | Statusene er oppdatert før gjennomgangen | low | patch | T3 settes til `done` i `sprint-status.yaml` etter verifiseringen. `deferred-work.md` følger samme PR. |
+| BH10 | KI-loggen mangler rettelser og gjennomgang | low | patch | Avsnittet «Gjennomgang og rettelser» er lagt til. |
+| BH11 | `EksaktePoeng` bygges etter feltrekkefølge | low | patch | Nå `replace` med feltnavnene fra `SCORENAVN`. Importen fra `test_rangering` følger et mønster som finnes fra før (`tester/ki/test_avveining.py`). |
+| BH2 | R5-målet (andel som stryker) er ikke nådd uten logging av vellykkede forklaringer | false | – | Uvicorns tilgangslogg har én linje per `GET …/kandidater/{id}/avveining`, med vakt og kandidat i stien. Den gir nevneren. Å logge vellykkede forklaringer er et nytt valg, og testen forbyr det med vilje. |
+| BH3 | `faktakontroll` slår sammen alle avvisninger | low | avvist | Lite i daglig bruk, og rettingen gir nye grener. |
+| EC1, EC7 | 404 som fjerner den siste gyldige kandidaten, eller datafeil: statuslinjen forsvinner, `rp.ikkeGyldig` vises ikke, og fokus går til `body` | low | defer | Bekreftet ved lesing: tomtilstanden og datafeilen har ikke statuslinjen. Samme vei finnes for PUT fra 5.9, så det er ikke nytt i denne endringen. Ført i `deferred-work.md`. |
+| EC2 | «Prøv igjen» på en rad med åpent redigeringsfelt skjuler radmeldingen | low | avvist | Statuslinjen viser meldingen. Rettingen ville endret redigeringsflyten fra 5.9. |
+| EC4 | Demoveien uten myk faktor logger ikke | low | avvist | Intensjonen gjelder `forklar` i OpenRouter. Demo kaller aldri modellen. |
+| EC5 | `kilde` som er `None` i demo gir `avveining_feilet` uten logg | low | avvist | `siste_kilde` settes av alle veiene i `forklar_med_oppslag` som gir påstander. Ingen kjent vei når dit. |
 
 ## Verification
 

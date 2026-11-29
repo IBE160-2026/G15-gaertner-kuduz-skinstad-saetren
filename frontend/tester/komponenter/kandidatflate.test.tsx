@@ -658,8 +658,10 @@ test.each([
   const [first, second] = TO_GYLDIGE.kandidater;
   const failed = { ...first, tolkestatus: "kunne_ikke_tolkes" as const, preferansekategori: null };
   const sti = `${KANDIDATER_URL}/${first.id}/preferanse`;
-  // Ved 404 er kandidaten ikke lenger gyldig og er borte fra den nye listen.
-  const etter = status === 404 ? [{ ...second, plass: 1 }] : [failed, second];
+  // Ved 404 er kandidaten ikke lenger gyldig og er borte fra den nye listen. Ved
+  // `ikke_feilet` har preferansen fått ny status, så raden har ikke lenger «Prøv igjen».
+  const interpreted = { ...first, tolkestatus: "tolket" as const, preferansekategori: "onsker_flere", preferansepoeng: 100 };
+  const etter = status === 404 ? [{ ...second, plass: 1 }] : kode === "ikke_feilet" ? [interpreted, second] : [failed, second];
   const fetch = falskFetch({
     [VAKT_URL]: ok(VAKT_4127),
     [KANDIDATER_URL]: [ok({ ...TO_GYLDIGE, kandidater: [failed, second] }), ok({ ...TO_GYLDIGE, kandidater: etter })],
@@ -682,11 +684,56 @@ test.each([
     expect(navn).toEqual([first.navn, second.navn]);
     expect(screen.getByText(rad).closest("tr")?.textContent).toContain(first.navn);
     expect(screen.getByRole("button", { name: g.velgEtikett(first.navn) })).toHaveProperty("disabled", false);
-    expect(screen.getByRole("button", { name: t.provPreferanse(first.navn) })).toHaveProperty("disabled", false);
+    if (kode === "ikke_feilet") {
+      expect(screen.getByText(rad).closest("tr")?.textContent).toContain(t.preferansekategorier.onsker_flere);
+      expect(screen.queryByRole("button", { name: t.provPreferanse(first.navn) })).toBeNull();
+    } else {
+      expect(screen.getByRole("button", { name: t.provPreferanse(first.navn) })).toHaveProperty("disabled", false);
+    }
   } else {
     expect(navn).toEqual([second.navn]);
     for (const tekst of Object.values(t.provRad)) expect(screen.queryByText(tekst)).toBeNull();
   }
+});
+
+// Bare paret av status og kode i matrisen er et forventet nei. Andre svar gir feilpanelet
+// som før, uten ny GET (gjennomgangen av retro 5, T2).
+test.each([
+  [500, "intern_feil"],
+  [500, "tolkning_paagar"],
+] as const)("«Prøv igjen» med %i %s gir feilpanelet", async (status, kode) => {
+  const first = TO_GYLDIGE.kandidater[0];
+  const failed = { ...first, tolkestatus: "kunne_ikke_tolkes" as const, preferansekategori: null };
+  const sti = `${KANDIDATER_URL}/${first.id}/preferanse`;
+  const fetch = falskFetch({
+    [KANDIDATER_URL]: ok({ ...TO_GYLDIGE, kandidater: [failed] }),
+    [`POST ${sti}`]: feil(status, kode),
+  });
+  const bruker = userEvent.setup();
+  render(<Kandidatliste vaktnummer={4127} onVelg={vi.fn()} />);
+  await bruker.click(await screen.findByRole("button", { name: t.provPreferanse(first.navn) }));
+  expect(await screen.findByRole("button", { name: TEKSTER.provIgjen })).toBeTruthy();
+  expect(screen.queryByRole("region", { name: t.rangeringstabell })).toBeNull();
+  for (const tekst of Object.values(t.provRad)) expect(screen.queryByText(tekst)).toBeNull();
+  expect(kallTil(fetch, KANDIDATER_URL)).toBe(1);
+});
+
+// Spesifikasjonens matrise: feiler GET-en etter et forventet nei, vises feilpanelet som i dag.
+test("«Prøv igjen» med 409 og feil i ny GET gir feilpanelet uten radmelding", async () => {
+  const first = TO_GYLDIGE.kandidater[0];
+  const failed = { ...first, tolkestatus: "kunne_ikke_tolkes" as const, preferansekategori: null };
+  const sti = `${KANDIDATER_URL}/${first.id}/preferanse`;
+  const fetch = falskFetch({
+    [KANDIDATER_URL]: [ok({ ...TO_GYLDIGE, kandidater: [failed] }), feil(500, "intern_feil")],
+    [`POST ${sti}`]: feil(409, "tolkning_paagar"),
+  });
+  const bruker = userEvent.setup();
+  render(<Kandidatliste vaktnummer={4127} onVelg={vi.fn()} />);
+  await bruker.click(await screen.findByRole("button", { name: t.provPreferanse(first.navn) }));
+  expect(await screen.findByRole("button", { name: TEKSTER.provIgjen })).toBeTruthy();
+  expect(screen.queryByRole("region", { name: t.rangeringstabell })).toBeNull();
+  expect(screen.queryByText(t.provRad.tolkning_paagar)).toBeNull();
+  expect(kallTil(fetch, KANDIDATER_URL)).toBe(2);
 });
 
 

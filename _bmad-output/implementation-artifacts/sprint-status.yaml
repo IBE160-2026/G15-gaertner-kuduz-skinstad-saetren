@@ -182,7 +182,7 @@ action_items:
       uten KI, 401 på PUT/POST …/preferanse). Gi avveiningsruten feilvern (avveining_feilet
       + logger.exception), og logg feiltypen når forklar gir None."
     owner: "gruppa"
-    status: open
+    status: done # 2026-11-29 branch retro-5-t2-t3-feilhandtering, PR. logger.error med unntakstypen i stedet for logger.exception (AD-4). docs/ki-logg/2026-11-28-retro-5-t2-t3.md
     ref: "_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md"
   - id: "epic-5-retro-t4-ux-endret-grunnlag"
     epic: 5
