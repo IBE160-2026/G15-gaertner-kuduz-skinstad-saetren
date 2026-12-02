@@ -49,10 +49,16 @@ stoffgrunnlaget og vurderingsmatrisen (punkt 2 i anbefalingen).
 - Flyttet `tilbakemelding-product-brief.md` fra roten til `docs/emne/` i `d485126`
   (kriterium 7). Lenken i README og teksten i vurderingsmatrisen er oppdatert. Bare
   sesjonslogger nevner den gamle stien, og de er historikk og er ikke endret.
+- Lagt inn to skjermbilder i README (kriterium 4 og 6): `docs/figurer/kandidatliste-4127.png`
+  under beskrivelsen øverst og `docs/figurer/avveining-4127.png` i avsnittet om KI, begge
+  med alternativtekst. Appen ble startet i demo-modus mot en midlertidig database i
+  scratchpad (ikke `backend/turnushjelperen.db`), og Ragnhild tok bildene manuelt i
+  nettleseren. Et forsøk på å ta dem automatisk med Playwright ble avbrutt, fordi det har
+  feilet før. Det første bildet hadde lukket forklaring og ble supplert med et nytt der
+  avveiningen er åpen.
 
 ### Åpne punkter
 - Åpne punkter hos Mithad og Kim som ikke stemmer med sprintstatus. Ta det opp med dem.
 - PR #43 mangler registrert gjennomgang.
-- Valgfritt: skjermbilde i README.
 - Sjekklisten for live KI og refleksjonsrapporten står allerede som åpne punkter og er ikke
   ført på nytt.
