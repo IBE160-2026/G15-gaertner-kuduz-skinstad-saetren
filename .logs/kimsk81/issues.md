@@ -1,6 +1,6 @@
 # Åpne punkter
 
-- [ ] 2026-12-02 [Refleksjonsrapport – Kims bidrag](959-2026-12-02-19-22-44-refleksjonsrapport-kims-bidrag.md) — Vurder gruppeteksten i 2.2, 3.2, 4.1 og 5.2, og ta stilling til forslaget for egen 7.4 på omtrent 250 ord. Kim har bekreftet lite programmeringserfaring og læring særlig om krav, KI-styring og kvalitetssikring. Bruk korte erstatninger siden rapporten allerede overstiger malens lengde.
+- [x] 2026-12-02 [Refleksjonsrapport – Kims bidrag](959-2026-12-02-19-22-44-refleksjonsrapport-kims-bidrag.md) — Vurder gruppeteksten i 2.2, 3.2, 4.1 og 5.2, og ta stilling til forslaget for egen 7.4 på omtrent 250 ord. Kim har bekreftet lite programmeringserfaring og læring særlig om krav, KI-styring og kvalitetssikring. Bruk korte erstatninger siden rapporten allerede overstiger malens lengde. (løst 2026-12-02: Kim godkjente revidert vinkling mot forarbeidet; teksten er lagt til i alle fem punkter. Etter hans uttrykkelige beskjed er all eksisterende tekst beholdt, og nedkorting skjer senere.)
 
 **Status 2026-11-29.** Bred BMAD-kontroll lukket fire av åtte åpne avkryssinger. Fire står igjen: betinget flerprosessdrift, gruppas generelle versjonslåsevalg, videre problemvalidering og E-02 ved innlevering. A–B–A, P-13 og valget av sensornøkkel er avklart; dette må skilles fra restarbeidet. Historiske statusmerknader nedenfor er bevart. [Gjennomgang og bevis](979-2026-11-14-10-33-00-status-aapne-punkter.md#2026-11-29-kl-1253--kimsk81)
 

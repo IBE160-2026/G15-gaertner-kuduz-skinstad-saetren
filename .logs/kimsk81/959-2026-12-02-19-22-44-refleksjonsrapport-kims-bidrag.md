@@ -48,3 +48,25 @@ Nye forslag presenteres i samtalen. Den personlige teksten fremhever at Kim vill
 ### Åpne punkter
 
 - Samme oppfølgingspunkt som ovenfor: Kim tar stilling til de reviderte forslagene før de eventuelt innarbeides i rapporten.
+
+## 2026-12-02 kl. 19:37 — Kimsk81
+
+### Oppgave
+
+Kim godkjente de reviderte forslagene og ba om å legge dem til uten å fjerne noe andre allerede hadde skrevet. Rapporten kortes ned senere.
+
+### Plan
+
+- Kontroller at rapportfilen ikke har andre arbeidsendringer, og les innsettingspunktene.
+- Legg til de fire godkjente gruppeavsnittene og Kims personlige refleksjon uten å endre eksisterende tekst.
+- Kontroller diff og ordantall i personlig refleksjon, dokumenter KI-skrivehjelpen og lukk oppfølgingspunktet.
+
+### Resultat
+
+Godkjent tekst er lagt til i `docs/emne/refleksjonsrapport.md`: 2.2, 3.2, 4.1, 5.2 og Kims felt i 7.4. Ordlyden er bevart fra forslaget; bare linjebryting er tilpasset filen. Diffen viser 54 nye linjer og null slettede linjer. Eksisterende tekst, seksjonsstruktur og de andre medlemmenes refleksjoner er bevart. Kims personlige refleksjon er 250 ord etter enkel telling. `git diff --check` er uten feil. Ingen apptester er relevante for teksttilleggene.
+
+KI-skrivehjelpen, Kims presisering, godkjenningen og kontrollene er dokumentert i `docs/ki-logg/2026-12-02-refleksjonsrapport-kims-bidrag.md`. Den nye loggen presiserer at modellen formulerte tekst som Kim godkjente; tidligere KI-logger er bevart. Rapport og KI-logg er ikke committet i denne oppgaven. Oppfølgingspunktet fra denne rapportøkten er lukket i `issues.md`. Felles nedkorting følger gruppas videre arbeid, og eksisterende tekst er ikke ryddet nå.
+
+### Åpne punkter
+
+Ingen nye. Felles sluttredigering følger gruppeavtalen; Kims godkjente bidrag er lagt inn.
