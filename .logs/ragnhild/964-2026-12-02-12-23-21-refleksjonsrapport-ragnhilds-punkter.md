@@ -26,6 +26,14 @@ Ragnhild begynner på sine punkter i refleksjonsrapporten, etter forslaget til f
   - Merknaden «Til gruppa» i 4.2 og 5.3 ber medlemmene med programmeringsbakgrunn legge til sin erfaring.
   - Alle «Skrevet av Ragnhild Sætren» og alle 20 «Skrives av: ______» er fjernet. Stoffhenvisningene er beholdt, og kommentaren øverst er oppdatert.
 - `docs/emne/refleksjonsrapport.md` er fortsatt ikke committet.
+- Rapporten er committet i `0b31635` og pushet.
+- **Fire nye punkter i gruppetekst (vist i chat og godkjent før de ble lagt inn):**
+  - 2.2: samarbeid (Teams-møter og -chat, GitHub og brancher, sesjonslogg) og opplevelsen av arbeidsformen med KI-agenter.
+  - 3.2: flettekonflikter, avhengige stories (1.2 og 4.7), operativsystemer (`npm` i PowerShell) og justerte regler (AV-08).
+  - 4.1: effektivitet (30 stories og 1 144 tester på omtrent seks uker), læring og kvalitet, med innloggingseksempelet (25 funn, 13 rettet).
+  - 5.2: KI-logger, sesjonslogger, merking av commits og merkingen av KI-tekst i appen (`frontend/src/tekster.ts:166-174`).
+  - Agenten kontrollerte tallene: 945 + 52 + 147 tester, innlogging 25/13/1/11, vaktoversikt 10 mangler, 546 av 865 commits merket med Claude og 59 KI-logger.
+  - Disse endringene er ikke committet.
 - Observasjon: stoffgrunnlaget 5.5 sier fortsatt at ÅB-8 (sensornøkkelen) er åpen. Den ble avgjort med AV-21 (28.11).
 
 ### Åpne punkter
