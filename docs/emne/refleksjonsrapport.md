@@ -530,30 +530,37 @@ Bårds to refleksjonsspørsmål (fra tilbakemeldingen på PRD-en, se
 [FYLL INN – Johannes]
 
 **Mithad Kuduz:**
-Det viktigste jeg lærte er at KI-en bare blir så god som instruksene og konteksten
-den får. Da jeg ga den storyen, akseptansekriteriene og de relevante filene, ble
-koden mye bedre enn med korte og generelle prompts. Jeg lærte også at små,
-avgrensede oppgaver fungerer best, og at jeg selv må forstå koden før den merges.
+Det viktigste jeg har lært av å jobbe med KI gjennom disse ti PR-ene, er at
+kvaliteten på det agenten leverer, avhenger direkte av instruksjonene og
+konteksten den får. Når jeg ga den storyen, akseptansekriteriene og de relevante
+filene, ble resultatet merkbart bedre enn når jeg brukte korte og generelle
+prompter. Jeg har også lært at små, godt avgrensede oppgaver fungerer best, og at
+jeg selv må forstå koden fullt ut før den merges — uavhengig av hvor god agentens
+egen gjennomgang ser ut til å være.
 
-Jeg stolte nok for mye på agenten, særlig mot slutten. Når koden så ryddig ut og
-agenten sa at alt var i orden, gikk jeg videre uten å teste grundig selv. Det
-føltes effektivt, men tryggheten var falsk.
+Samtidig stolte jeg nok for mye på agenten, særlig mot slutten av prosjektet. Når
+koden så ryddig ut og agenten rapporterte at alt var i orden, gikk jeg videre uten
+å teste grundig nok selv. Det føltes effektivt der og da, men tryggheten viste seg
+å være falsk.
 
-Det var litt flaut da Kim fant to reelle feil i mitt eget arbeid på story 5.7
-(AD-6-bruddet i identitetsnøkkelen og den manglende kildemerkingen), siden jeg
-hadde godkjent arbeidet via agentgjennomgangen og trodde det var ferdig. Jeg leste
-gjennom funnene og måtte si meg enig: begge var reelle feil. Jeg skjønte at
-agenten i praksis vurderte sin egen kode, og at den ikke sjekket arbeidet opp mot
-arkitekturbeslutningene våre. Etter dette begynte jeg å sammenligne endringene med
-arkitekturdokumentet og akseptansekriteriene før jeg godkjente noe. Nå ser jeg på
-agentgjennomgangen som en første sjekk, ikke en endelig godkjenning.
+Dette ble tydelig da Kim fant to reelle feil i mitt eget arbeid på story 5.7: et
+brudd på arkitekturbeslutningen AD-6 i identitetsnøkkelen, og manglende
+kildemerking i grensesnittet. Jeg hadde selv godkjent leveransen etter
+agentgjennomgangen og trodde den var ferdig, men da jeg gikk gjennom Kims funn,
+måtte jeg erkjenne at begge var reelle. Episoden viste meg at agenten i praksis
+vurderte sin egen kode, uten å kontrollere arbeidet opp mot gruppas egne
+arkitekturbeslutninger. Etter dette begynte jeg konsekvent å sammenligne
+endringene mot arkitekturdokumentet og akseptansekriteriene før jeg godkjente noe
+selv. I dag betrakter jeg agentgjennomgangen som et første filter, ikke en
+endelig godkjenning.
 
-Hvis jeg skulle gjort noe annerledes, ville jeg vært mer kritisk fra starten og
-hatt en fast rutine for manuell testing før hver PR. Jeg ville også brukt mer tid
-på å forstå koden agenten skrev, i stedet for å bare prøve å bli ferdig raskt, og
-fått gruppa med på review tidligere, siden et menneske som ser på koden for første
-gang kan finne feil agenten ikke ser. Nå er jeg ekstra varsom på alt jeg gjør, og
-ber om dobbeltkontroll når noe er utført.
+I ettertid ville jeg vært mer kritisk fra starten av og hatt en fast rutine for
+manuell testing før hver PR ble sendt til gjennomgang. Jeg ville også brukt mer
+tid på selv å forstå koden agenten skrev, i stedet for å prioritere å bli ferdig
+raskt, og trukket resten av gruppa inn i gjennomgangen tidligere — et menneske
+som ser koden for første gang, fanger ofte opp feil agenten ikke gjør. Denne
+erfaringen har gjort meg mer varsom i alt jeg leverer nå, og jeg ber rutinemessig
+om dobbeltkontroll før noe regnes som ferdig.
 
 **Kim O Skinstad:**
 [FYLL INN – Kim]
