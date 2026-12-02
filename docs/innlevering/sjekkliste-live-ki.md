@@ -42,7 +42,9 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
   andre finner commits som legger til eller fjerner en nøkkel i en fil, i alle brancher,
   også i merge-commits og binærfiler. Den tredje finner en nøkkel i commit-meldingene.
   Ingen utskrift betyr ingen treff. De falske nøklene i testene (`sk-or-v1-fake-…`) gir
-  ikke treff. Noter resultatet her: dato ______, commit ______, resultat ______.
+  ikke treff. Kommandoene er bare prøvd i bash (story 5.8). Kjør dem i PowerShell på
+  Windows hvis mulig, og noter om sitatene virket der. Noter resultatet her: dato ______,
+  commit ______, operativsystem og skall ______, resultat ______.
 
   Gir en av kommandoene treff, er nøkkelen lekket selv om den er slettet senere. Bytt den i
   OpenRouter med en gang, og si fra til gruppa før noe annet.
@@ -70,6 +72,11 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
     (AV-17). Lar det seg ikke gjenskape, noter det her. Komponenttestene i
     `avveining.test.tsx` dekker frontenddelen
     ([spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-retro-5-t4-endret-grunnlag.md)).
+  - Redigering av preferansetekst (story 5.9, OP-16): åpne #4127, trykk «Endre» på en
+    kandidat og kontroller farger og fokusramme etter punkt 2 og 3 i «Manuell sjekkliste
+    for nye flater» i [testing.md](../testing.md). Kontroller også at «Prøv igjen» står
+    riktig i en rad med «kunne ikke tolkes». Tastatur, smalt vindu, live og demo-modus er
+    testet på macOS 2026-11-26. «Endret grunnlag» med to faner dekkes av punktet over.
   - Noter dato, operativsystem, commit og avvik fra README her: ______
 
 ## I innleveringsteksten
