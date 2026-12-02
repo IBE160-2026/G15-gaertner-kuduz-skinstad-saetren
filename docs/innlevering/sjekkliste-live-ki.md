@@ -29,7 +29,7 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
     sensur.
   - Utfall 2, en egen sensornøkkel: lag den i OpenRouter med kredittgrense.
   - Før valget inn i [avklaringspunktene](../beslutninger/avklaringspunkter.md).
-- [ ] **Sjekk git-historikken for nøkler.** Ansvarlig: ______ Kjør fra roten av
+- [x] **Sjekk git-historikken for nøkler.** Ansvarlig: Mithad Kuduz Kjør fra roten av
   repoet, på innleveringscommiten. Kommandoene er like i PowerShell og bash:
 
   ```
@@ -46,8 +46,16 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
 
   Gir en av kommandoene treff, er nøkkelen lekket selv om den er slettet senere. Bytt den i
   OpenRouter med en gang, og si fra til gruppa før noe annet.
-- [ ] **Sjekk at ingen `.env` er sporet.** `git ls-files` skal ikke vise noen fil som
-  heter `.env`. `.env.example` er ment å være sporet. Ansvarlig: ______
+
+  **Resultat (interim, ikke innleveringscommiten):** dato 2026-12-02, commit `4830213`
+  (`main`), resultat: ingen treff i noen av de tre kommandoene, inkludert hentede PR-brancher
+  (`refs/remotes/origin/pr/*`, PR 5–9 hentet, ingen nyere åpne). Gjenta denne sjekken på selve
+  innleveringscommiten rett før fristen, siden historikken kan endre seg fram til da.
+- [x] **Sjekk at ingen `.env` er sporet.** `git ls-files` skal ikke vise noen fil som
+  heter `.env`. `.env.example` er ment å være sporet. Ansvarlig: Mithad Kuduz
+
+  **Resultat:** 2026-12-02, commit `4830213`: `git ls-files | grep -i "\.env"` viser bare
+  `.env.example`. Ingen `.env` sporet.
 - [ ] **Test fra en ren klone, bare etter README.** Én person kloner repoet til en ny
   mappe og følger README fra steg 1 uten annen hjelp. Bruk Windows med PowerShell hvis
   mulig, fordi sensor ikke har Mac (OP-05). Ansvarlig: ______
