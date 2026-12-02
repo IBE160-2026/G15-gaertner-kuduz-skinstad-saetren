@@ -203,3 +203,45 @@ Dokumentasjonen ble kontrollert med `git diff --check`, lokal lenkemålskontroll
 ### Åpne punkter
 
 De fire tidligere punktene i Kims liste videreføres. Det femte, samlede dokumentpunktet er delvis løst: de tre beslutningsdokumentene er oppdatert 29.11. Resten gjelder foreldet status i gjeldende PRD/vurderingsmatrise og samlet sluttkvittering for K-05. `issues.md` er oppdatert med denne avgrensningen. Øvrig restarbeid (T4/T6, S2/S3 og fokusproblemet) er allerede registrert i sprintstatus, utsatt arbeid og Johannes' liste og dupliseres ikke hos Kim.
+
+## 2026-12-02 kl. 19:40 — Kimsk81
+
+### Oppgave
+
+Brukeren ba om en bred BMAD-kontroll av om de åpne punktene i egen `issues.md` er avklart og kan lukkes.
+
+### Plan
+
+- Bruk `bmad-help` og `bmad-sprint-planning` med handling `status`, og les sensorveiledningen før vurderingen.
+- Kontroller alle seks åpne avkryssinger ved oppstart, også underpunktet om versjonslåser, mot beslutninger, PRD, sprintstatus, utsatt arbeid, vurderingsmatrise, rapport, KI-logger, P-13, E-02 og innleveringssjekkliste.
+- Oppdater origin-referansene, følg samtidig arbeid uten å endre det, og skill utført arbeid fra avklart omfang og fremtidig levering. Bevar historikk og dokumenter presise lukkevilkår.
+
+### Resultat
+
+BMADs konfigurasjon og statusverktøy ble kjørt med godkjent eskalering etter at uv ikke fikk tilgang til sin cache i sandboxen. Statusverktøyet rapporterte **30 ferdige stories, fem ferdige epics, én ferdig og fire valgfrie retrospektiver**, uten risiko-, format- eller tolkningsvarsler. Bare generell versjonslåsepolicy og T6 står åpne i tiltakene. T4 er nå `done`; den avtalte manuelle kontrollen står fortsatt i innleveringssjekklisten. Et valgfritt retrospektiv er BMAD-verktøyets neste forslag, men erstatter ikke de konkrete leveringsoppgavene.
+
+`git fetch origin` ble utført uten å flette noe inn. Ingen commits foran lokal HEAD ble vist. Arbeidet startet på `719e384`; den parallelle rapportøkten opprettet senere `d648c56` og `1649d10`. Rapporten og dens nye KI-logg tilhører den økten og er ikke endret eller inkludert i denne loggcommiten.
+
+| Punkt ved oppstart | Vurdering og dokumentert grunnlag |
+| --- | --- |
+| Kims rapportbidrag | Lukket av den parallelle rapportøkten i `1649d10`, ikke av denne undersøkelsen. Den oppdaterte rapportloggen dokumenterer Kims godkjenning og innsetting i 2.2, 3.2, 4.1, 5.2 og 7.4. Tekstene finnes i arbeidskopien; all eksisterende tekst er beholdt etter hans beskjed, og senere nedkorting er skilt fra dette punktet. |
+| Videre oppfølging av 5.1 | Avsluttet her i den aktive v1-listen som **avklart omfang**, ikke som løst flerprosessproblem. Review Triage Log i `spec-5-1-prov-igjen.md` og teknisk referanse avgrenser til én worker. `deferred-work.md` bevarer kravet om atomisk samordning før flere workers støttes. Koden bruker fortsatt prosesslokale `threading.Lock`; 5.9s vedvarende `preferanseversjon` og tidligere mutasjonsbevis håndterer A–B–A. Det er ingen ny beslutning om å implementere flerprosessdrift. |
+| Dokumentstatus og K-05 | Delvis løst. PRD §8/§8.1 er oppdatert 02.12; vurderingsmatrisens innledning og nåstatustabell skiller historiske milepæler fra dagens leveranse. Disse delene trenger ikke gjentas. Referatets K-06/§14.2 omtaler fortsatt foreldet matrisestatus, og T4-raden sier fortsatt at variant A gjenstår, selv om sprintstatus og matrisen viser levert PR #44. Samlet, avgrenset K-05-kvittering gjenstår. ÅB-3-loggen bevarer prompt, rettinger, review og regnegrunnlag for tak 300. Rapporten og innleveringssjekklisten oppgir fortsatt manglende ordrette septemberprompter. Stikkprøvene av 1.1, 5.1 og 5.9 viser tilgjengelige prompt-/rettings-/kontrollspor, men er ikke en full revisjon av alle KI-logger. Ingen manglende originalprompter er rekonstruert. |
+| Generelle versjonslåser | Åpent gruppevalg. Avklaringsrunden 22.11, referatet §14.2 og sprintstatus sier fortsatt åpent; ingen nyere avgjørelse funnet i de kontrollerte kildene. Forslaget om kontrollerte oppdateringer av eksakte låser kan vedtas eller avvises av gruppa. Dagens låser er ikke et slikt vedtak. |
+| Nyttebevis/problemvalidering | Delvis løst fra før: P-13 og positive regelkontroller er ferdige, og MJ har relevant turnuserfaring. Protokollen 25.11 dokumenterer konkret manuelt arbeidsforløp og antatt nytte, men avgrenser dette til ett lokalt signal uten målt tidsbruk. Ingen nyere behovsundersøkelse eller gruppeaksept av dette som tilstrekkelig bevisomfang funnet. Punktet krever uttrykkelig aksept av avgrensningen eller mer behovsbevis, ikke en ny P-13-test. |
+| E-02/T6 | Fortsatt åpent på innleveringsversjonen. E-02-filen mangler endelig commit-ID, rent miljø, faktisk flyt og endelig avviksvurdering. Sjekklisten dokumenterer nå mellomkontroller av nøkkelhistorikk og sporede `.env` på `4830213` den 02.12; dette er fremgang og skal ikke omtales som helt ugjort. Historikksjekken skal gjentas på innleveringscommiten. Ren klone med demo/live, manuelle sluttkontroller og nøkkellevering gjenstår. Ny presisering av AV-21 sier at faglærer henter repoet: ingen egen prosjektinnsending eller innleveringstekst; Johannes sender nøkkelen separat. |
+
+Punktlisten har dermed **fire åpne avkryssinger**, mot seks ved oppstart: én lukket i denne økten, én lukket i den parallelle rapportøkten. De fire er presisert med bevis og konkrete lukkevilkår. Ingen andre brukeres logger, styringsdokumenter, appkode, avhengigheter eller data er endret. Eksisterende underpunkter og historiske daterte merknader er bevart.
+
+Kvalitetssikring: BMADs lesende statuskontroll, kildekontroll av prosesslokale låser og versjonssammenligning, kontroll av nye lokale lenker og ankre, UTF-8, antall åpne punkter og `git diff --check`. Ingen nye apptester, mutasjoner, nettleserprøver, live-kall eller hemmelighetskontroller er kjørt. Tidligere testresultater og mellomkontroller er kilder, ikke nye kjøringer her. Bare denne sesjonsfila og `issues.md` committes lokalt etter `sesjonslogg`; ingen push.
+
+### Åpne punkter
+
+Fire eksisterende punkter videreføres og er ført i [issues.md](issues.md):
+
+- Dokumentstatus: avstem referatets K-06/T4-restomtaler og dokumenter omfang, tilgjengelige spor og kjente hull før K-05 sluttkvitteres.
+- Gruppa vedtar eller avviser generell videreføring av eksakte versjonslåser.
+- Gruppa aksepterer det avgrensede lokale behovsbeviset, eller samler ytterligere dokumentasjon før sterkere valideringspåstander brukes.
+- E-02 kontrolleres på siste `main`-commit før fristen 15.12; T6 og de manuelle kontrollene følger innleveringssjekklisten. Nøkkelbytte etter sensur er fortsatt en senere oppgave.
+
+Ingen nye avkryssinger. Fremtidig flerprosessdrift er bevart i utsatt arbeid og gjenåpnes som implementasjonsoppgave dersom driftsomfanget utvides.
