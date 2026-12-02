@@ -415,8 +415,13 @@ Gruppas egen konklusjon. Se også Bårds to refleksjonsspørsmål (§7 i tilbake
     alle KI-flytene går gjennom, rett før innleveringscommiten.
 - **Kjente begrensninger i v1 fra samme retro:** en tekst som `venter`, tolkes først
   ved neste oppstart (S2), og en reservetekst etter en forbigående feil prøves ikke på
-  nytt i samme visning (S3). Begge er tillatt etter AD-4 og dokumentert. Om de skal
-  endres, er ikke avgjort.
+  nytt i samme visning (S3). Begge er tillatt etter AD-4 og dokumentert. Johan avgjorde
+  2026-12-02 at de ikke endres i v1.
+- **Lagret tolkning er ikke bundet til modellen** (kjent begrensning, Johan
+  2026-12-02): story 5.1 lagrer `tolket_modell`, men en lagret tolkning gjelder fortsatt
+  etter bytte av `OPENROUTER_MODEL`. Den er bundet til ansatt, preferansetekst og
+  `preferanseversjon`. Modellen byttes ikke før sensur, så det har ingen virkning i v1.
+  Se [gjennomgangen av PR #21](../../.logs/johagartnerhimolde/982-2026-11-15-12-57-45-gjennomgang-pr-21.md).
 
 ### 6.2 Standarder og beste praksis
 
@@ -456,7 +461,8 @@ Bare kilder. Lærdommene og vurderingene skriver gruppa selv.
 
 - **Bårds to refleksjonsspørsmål**, §7 i
   [tilbakemelding-prd.md](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md).
-  Johannes har et åpent punkt om at gruppa skal svare på dem.
+  Svares i refleksjonsrapporten (punktet om rapporten i
+  [sjekklisten for innlevering](../innlevering/sjekkliste-live-ki.md), Johan 2026-12-02).
   1. Hvordan kontrollerte dere at regneeksemplene og skriptet bak taket på 300
      Ulempepoeng stemte? (Se K-01 og
      [2026-11-02-ab-3-ulempebelastning.md](../ki-logg/2026-11-02-ab-3-ulempebelastning.md).)

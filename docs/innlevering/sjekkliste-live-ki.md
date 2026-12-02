@@ -10,8 +10,14 @@
 > nøkkelen settes i terminalen (AV-20 i
 > [avklaringspunktene](../beslutninger/avklaringspunkter.md)).
 
-Skriv navn i «Ansvarlig» når noen tar et punkt, og kryss av når det er gjort. Ingen
-nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i denne filen.
+Det er ingen innsending av prosjektet. Faglærer har tilgang til repoet og henter hele
+prosjektet selv, og sensor vurderer siste commit før fristen 2026-12-15. «Innleveringscommiten»
+under er derfor siste commit på `main` før fristen. Bare API-nøkkelen leveres utenom
+repoet, av Johannes (presisert 2026-12-02, AV-21).
+
+Punktene har ingen fast ansvarlig, bortsett fra nøkkelen. Den som har tid, tar et punkt,
+krysser av og noterer resultatet. Ingen nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller
+kredittbeløp skal inn i denne filen.
 
 ## Før innlevering
 
@@ -19,8 +25,9 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
   aktivitetsoversikt. Ansvarlig: Johannes W. Gaertner, på vegne av gruppa.
   - **Avgjort 2026-11-28 (AV-21): utfall 1.** Sensor får den felles utviklingsnøkkelen,
     som har egen kredittgrense. Gruppa hadde brukt omtrent USD 0,2 så langt. Johannes
-    eier nøkkelen og sender den til sensor på e-post og i direktemelding i Teams, i
-    tillegg til innleveringsteksten. Utviklingsbruken på nøkkelen stopper ved innlevering.
+    eier nøkkelen og sender den til sensor på e-post og i direktemelding i Teams.
+    Utviklingsbruken på nøkkelen stopper ved innlevering. Presisert 2026-12-02: det
+    finnes ingen innleveringstekst, så e-post og Teams er den eneste leveransen.
   - Grunnlag: én kjøring hos sensor gir opptil 19 tolkekall hver gang backend startes
     med nøkkel (alle 19 etter at testdataene er lastet), og ett kall per forklaring som
     åpnes. Kostnaden per kall leses i aktivitetsoversikten.
@@ -29,8 +36,8 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
     sensur.
   - Utfall 2, en egen sensornøkkel: lag den i OpenRouter med kredittgrense.
   - Før valget inn i [avklaringspunktene](../beslutninger/avklaringspunkter.md).
-- [ ] **Sjekk git-historikken for nøkler.** Ansvarlig: ______ Kjør fra roten av
-  repoet, på innleveringscommiten. Kommandoene er like i PowerShell og bash:
+- [ ] **Sjekk git-historikken for nøkler.** Kjør fra roten av repoet, på
+  innleveringscommiten. Kommandoene er like i PowerShell og bash:
 
   ```
   git fetch origin "+refs/pull/*/head:refs/remotes/origin/pr/*"
@@ -49,10 +56,10 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
   Gir en av kommandoene treff, er nøkkelen lekket selv om den er slettet senere. Bytt den i
   OpenRouter med en gang, og si fra til gruppa før noe annet.
 - [ ] **Sjekk at ingen `.env` er sporet.** `git ls-files` skal ikke vise noen fil som
-  heter `.env`. `.env.example` er ment å være sporet. Ansvarlig: ______
+  heter `.env`. `.env.example` er ment å være sporet.
 - [ ] **Test fra en ren klone, bare etter README.** Én person kloner repoet til en ny
   mappe og følger README fra steg 1 uten annen hjelp. Bruk Windows med PowerShell hvis
-  mulig, fordi sensor ikke har Mac (OP-05). Ansvarlig: ______
+  mulig, fordi sensor ikke har Mac (OP-05).
   - Demo-modus: start backend uten nøkkel. Appbaren viser «Demo-modus», og #4127 viser
     forklaringer merket «Forhåndsgenerert KI-forklaring».
   - Live: sett sensornøkkelen etter README og start backend i samme terminal. Appbaren
@@ -89,35 +96,34 @@ har felles ansvar for før innlevering, står ett sted.
 - [ ] **Skriv refleksjonsrapporten** fra
   [stoffgrunnlaget](../emne/refleksjonsrapport-stoffgrunnlag.md), etter
   [malen](../emne/refleksjonsrapport-mal.md) (3000–5000 ord). Malen har plass til tre
-  medlemmer, men vi er fire. Ansvarlig: ______
+  medlemmer, men vi er fire. Nøkkeltallene i stoffgrunnlaget er fra 23.11 (for
+  eksempel 842 backendtester, mot 945 per 29.11) og bør oppdateres før de brukes.
+  Svar også på Bårds to refleksjonsspørsmål i rapporten (§7 i
+  [tilbakemeldingen på PRD-en](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md),
+  gjengitt i stoffgrunnlaget §7).
 - [ ] **Fyll inn det som ikke finnes i repoet** («Det som mangler i repoet» i stoffgrunnlaget): promptene fra
   planleggingen av brief, PRD og UX i september, før KI-loggene startet 15.10, og hvilke
-  samarbeidsverktøy vi brukte utenom GitHub (chat, møter). Ansvarlig: ______
+  samarbeidsverktøy vi brukte utenom GitHub (chat, møter).
 - [ ] **Skjult inntasting i Git Bash.** På Windows: åpne Git Bash og kjør linjen for
   passord fra README steg 2 (bash og zsh). Det du skriver, skal ikke vises. Linjene ble
   endret 2026-11-26 (`cc84eb4`) og er bare prøvd interaktivt i zsh på macOS. Gjelder også
-  linjen for nøkkelen, som bruker samme `read -rs`. Ansvarlig: ______
+  linjen for nøkkelen, som bruker samme `read -rs`.
 
-## I innleveringsteksten
+## Nøkkelen til sensor
 
-- [ ] **Lim inn teksten under, med nøkkelen.** Nøkkelen står i innleveringsteksten og
-  sendes i tillegg til sensor på e-post og i direktemelding i Teams, aldri i repoet
-  (AV-21). Ansvarlig: Johannes W. Gaertner
-- [ ] **Navngi den som bytter nøkkelen etter sensur**, i teksten under. Det er Johannes
-  W. Gaertner (AV-21). Ansvarlig: Johannes W. Gaertner
+Ansvarlig: Johannes W. Gaertner (AV-21). Nøkkelen står aldri i repoet.
 
-> **Kjøring og innlogging.** Start appen etter [README: Kom i gang](../../README.md#kom-i-gang).
-> Logg inn som `kari.vestby`. Passordet velger du selv i steg 2, variant A. Det står
-> ikke noe passord i repoet.
->
-> **Live KI.** Appen kan kjøres uten nøkkel i demo-modus. For live KI mot OpenRouter
-> bruker du denne nøkkelen: `<nøkkel settes inn ved innlevering>`. Den er også sendt
-> deg på e-post og i Teams. Sett den som
-> `OPENROUTER_API_KEY` i samme terminal som du starter backend fra, slik
-> [README](../../README.md#ki-demo-modus-eller-live) viser. Backend leser ikke `.env`.
-> Live er aktiv når appbaren ikke viser «Demo-modus», og forklaringene merkes
-> «KI-generert · openai/gpt-6-luna». Er kreditten brukt opp, viser appen
-> reservetekst i stedet for KI-forklaringer, og resten virker som før. Nøkkelen byttes
+- [ ] **Send nøkkelen til sensor på e-post og i direktemelding i Teams.** Teksten under
+  kan brukes i meldingen. Lenker virker ikke i e-post, så den viser til README med navn.
+- [ ] **Stopp utviklingsbruken av nøkkelen** fra fristen, slik at kreditten er til sensor.
+
+> **Live KI i Turnushjelperen.** Appen kjører uten nøkkel i demo-modus. For live KI mot
+> OpenRouter bruker du denne nøkkelen: `<nøkkel>`. Sett den som `OPENROUTER_API_KEY` i
+> samme terminal som du starter backend fra, slik README viser under «KI: demo-modus
+> eller live». Backend leser ikke `.env`. Live er aktiv når appbaren ikke viser
+> «Demo-modus», og forklaringene merkes «KI-generert · openai/gpt-6-luna». Er kreditten
+> brukt opp, viser appen reservetekst i stedet for KI-forklaringer, og resten virker
+> som før. Innlogging og oppstart står i README under «Kom i gang». Nøkkelen byttes
 > etter sensur. Ansvarlig for det: Johannes W. Gaertner.
 
 ## Etter sensur

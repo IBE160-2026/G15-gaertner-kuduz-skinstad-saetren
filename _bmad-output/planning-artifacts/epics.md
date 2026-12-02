@@ -1217,7 +1217,7 @@ So that jeg kan vurdere Turnushjelperen uten gruppens tjenester (NFR14, SM-9).
 
 > Lagt til 2026-10-14 (sprint-change-proposal-2026-10-14.md). Bygger på story 5.7. Delen om levering av nøkkel avhenger av ÅB-8.
 
-> **ÅB-8 avgjort 2026-11-28 (AV-21):** Sensor får den felles utviklingsnøkkelen, som har egen kredittgrense. Den står i innleveringsteksten og sendes i tillegg på e-post og i Teams. Johannes W. Gaertner eier nøkkelen og bytter den etter sensur. Kriteriene under er ikke endret. Oppgavene for innlevering og sensur gjenstår ([sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md)).
+> **ÅB-8 avgjort 2026-11-28 (AV-21):** Sensor får den felles utviklingsnøkkelen, som har egen kredittgrense. Den står i innleveringsteksten og sendes i tillegg på e-post og i Teams. Johannes W. Gaertner eier nøkkelen og bytter den etter sensur. Kriteriene under er ikke endret. Presisert 2026-12-02: det finnes ingen innleveringstekst, fordi faglærer henter prosjektet fra repoet. «Innleveringsteksten» og «innleveringen» i kriteriene leses som meldingen med nøkkelen på e-post og i Teams (§11 i avklaringspunktene). Oppgavene for innlevering og sensur gjenstår ([sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md)).
 
 > **Delvis levert, delt ut etter AV-22 (2026-11-28):** Storyen står som `done`, men kriteriene om nøkkelleveranse, nøkkelsjekk av git-historikken, test fra ren klone og bytte av nøkkelen etter sensur er ikke oppfylt. De er delt ut til `deferred-work.md` fordi de hører til innleveringen og sensuren.
 

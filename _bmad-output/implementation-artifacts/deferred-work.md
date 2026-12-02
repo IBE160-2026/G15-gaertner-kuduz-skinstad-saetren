@@ -150,11 +150,11 @@
 - source_spec: none
   summary: "Story 5.8, innlevering: lever nøkkelen til sensor i innleveringsteksten etter at ÅB-8 er avgjort (felles utviklingsnøkkel eller egen sensornøkkel med kredittgrense), kjør nøkkelsjekken av git-historikken og noter resultatet, og la én person installere fra en ren klone bare etter README og kjøre flyten både med sensornøkkelen og i demo-modus."
   evidence: Delt ut av story 5.8 2026-11-23 (Ragnhild valgte «Del opp» i bmad-build). Oppgavene kan bare gjøres nær innleveringsfristen, og nøkkelleveransen venter på ÅB-8 (epics.md). Byggøkten for 5.8 lager README-veiledningen, kommandoen for nøkkelsjekken og sjekklisten disse oppgavene følger.
-  status: Delvis 2026-11-28. ÅB-8 er avgjort (AV-21): sensor får den felles utviklingsnøkkelen, som har egen kredittgrense. Nøkkelen står i innleveringsteksten og sendes i tillegg på e-post og i Teams av Johannes W. Gaertner, som eier den. Nøkkelsjekken av git-historikken, testen fra ren klone og selve leveransen gjenstår ([sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md)).
+  status: Delvis 2026-11-28. ÅB-8 er avgjort (AV-21): sensor får den felles utviklingsnøkkelen, som har egen kredittgrense. Nøkkelen sendes på e-post og i Teams av Johannes W. Gaertner, som eier den. Presisert 2026-12-02: det finnes ingen innleveringstekst, fordi faglærer henter prosjektet fra repoet. Nøkkelsjekken av git-historikken, testen fra ren klone og selve leveransen gjenstår ([sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md)).
 - source_spec: none
   summary: "Story 5.8, etter sensur: slett eller bytt nøkkelen sensor fikk i OpenRouter, og navngi den ansvarlige personen i innleveringen."
   evidence: Delt ut av story 5.8 2026-11-23 (Ragnhild valgte «Del opp» i bmad-build). Kan først gjøres etter at sensuren er ferdig (epics.md, story 5.8, siste akseptkriterium).
-  status: Ansvarlig avklart 2026-11-28 (AV-21). Johannes W. Gaertner bytter utviklingsnøkkelen etter sensur. Selve byttet gjenstår.
+  status: Ansvarlig avklart 2026-11-28 (AV-21). Johannes W. Gaertner bytter utviklingsnøkkelen etter sensur, og navnet står i meldingen med nøkkelen (det finnes ingen innleveringstekst, presisert 2026-12-02). Selve byttet gjenstår.
 - source_spec: `_bmad-output/implementation-artifacts/spec-5-9-redigere-preferansetekst.md`
   summary: "[LØST 2026-11-26, PR #42] AGENTS.md sa fortsatt at 5.8 og 5.9 står i backlog, og nevner bare story 5.1 som grunn til å slette en eldre database (5.9 la til `preferanseversjon`)."
   evidence: Funnet av Blind Hunter i gjennomgangen av story 5.9 2026-11-26. Løst 2026-11-26: Ragnhild valgte å rette AGENTS.md i PR #42, så statusen blir riktig når PR-en merges.
@@ -177,3 +177,10 @@
 - source_spec: `_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md`
   summary: "Refaktoreringen i T5 gjøres ikke i v1: én funksjon for tolkningsflyten og én for «gyldig kandidat» i `main.py` (A3), svarmodellene ut av `main.py` (A5), `generer_demoinnhold.py` importerer `_poeng` og referanseregelen fra appen (A4), og `forklaringsnøkkel` avgrenses til det påstandene bygger på og tar med en hash av prompten (R7)."
   evidence: Johan valgte 2026-11-29 å føre dette som kjent teknisk gjeld i stedet for å refaktorere før innlevering. Begrunnelse og konsekvenser står i `docs/emne/refleksjonsrapport-stoffgrunnlag.md` §6.1. Endres prompten i `adaptere/ki/avveining.py`, må `KONTRAKTSVERSJON` i `adaptere/forklaringsgrunnlag.py` økes, ellers merkes gamle svar fortsatt «Forhåndsgenerert».
+
+## Deferred from: gjennomgang av åpne punkter (2026-12-02)
+
+- source_spec: none
+  summary: "Etikettene i `frontend/src/tekster.ts` (`preferansekategorier`) er ikke bundet til `PREFERANSEPOENG` i `backend/domene/regelmotor/rangering.py` av noen test. Endres eller legges det til en nøkkel i backend, viser frontend den rå nøkkelen, og ingen test feiler."
+  evidence: Funnet 2026-11-19 ([status-og-lukking-av-punkter](../../.logs/johagartnerhimolde/975-2026-11-19-19-40-30-status-og-lukking-av-punkter.md)). En test må gå på tvers av frontend og backend, for eksempel ved å lese begge filene fra en backendtest.
+  status: Kjent teknisk gjeld, ikke rettet i v1 (Johan 2026-12-02). Nøklene endres ikke før sensur.
