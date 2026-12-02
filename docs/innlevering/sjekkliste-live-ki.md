@@ -1,4 +1,4 @@
-# Sjekkliste: live KI for sensor (story 5.8)
+# Sjekkliste for innlevering: live KI for sensor (story 5.8) og andre oppgaver
 
 > **Status:** utkast 2026-11-23, skrevet av Claude Code for Ragnhild Sætren. Oppgavene er
 > utsatt til nær innleveringsfristen
@@ -57,7 +57,9 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
     forklaringer merket «Forhåndsgenerert KI-forklaring».
   - Live: sett sensornøkkelen etter README og start backend i samme terminal. Appbaren
     viser ikke «Demo-modus», og forklaringene merkes «KI-generert · openai/gpt-6-luna».
-    Begge deler må stemme: uten KI i det hele tatt mangler også demomerket.
+    Begge deler må stemme: uten KI i det hele tatt mangler også demomerket. Kontroller
+    også at terminalen viser fremdriften fra preferansetolkningen ved oppstart (INFO-linjer
+    fra loggoppsettet, 2026-11-23). Det er ikke prøvd live, bare dekket av tester.
   - «Prøv igjen» mot ekte backend (retro 5, T2, utsatt hit av Johan 2026-11-29): «Prøv
     igjen» mens oppstartstolkningen pågår, skal gi «tolkes allerede» uten at tabellen
     forsvinner. I demo-modus er tolkningen ferdig nesten med en gang, så det kan være
@@ -78,6 +80,23 @@ nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller kredittbeløp skal inn i den
     riktig i en rad med «kunne ikke tolkes». Tastatur, smalt vindu, live og demo-modus er
     testet på macOS 2026-11-26. «Endret grunnlag» med to faner dekkes av punktet over.
   - Noter dato, operativsystem, commit og avvik fra README her: ______
+
+## Andre oppgaver før innlevering
+
+Samlet her 2026-12-02 fra åpne punkter i `.logs/ragnhild/issues.md`, slik at alt gruppa
+har felles ansvar for før innlevering, står ett sted.
+
+- [ ] **Skriv refleksjonsrapporten** fra
+  [stoffgrunnlaget](../emne/refleksjonsrapport-stoffgrunnlag.md), etter
+  [malen](../emne/refleksjonsrapport-mal.md) (3000–5000 ord). Malen har plass til tre
+  medlemmer, men vi er fire. Ansvarlig: ______
+- [ ] **Fyll inn det som ikke finnes i repoet** («Det som mangler i repoet» i stoffgrunnlaget): promptene fra
+  planleggingen av brief, PRD og UX i september, før KI-loggene startet 15.10, og hvilke
+  samarbeidsverktøy vi brukte utenom GitHub (chat, møter). Ansvarlig: ______
+- [ ] **Skjult inntasting i Git Bash.** På Windows: åpne Git Bash og kjør linjen for
+  passord fra README steg 2 (bash og zsh). Det du skriver, skal ikke vises. Linjene ble
+  endret 2026-11-26 (`cc84eb4`) og er bare prøvd interaktivt i zsh på macOS. Gjelder også
+  linjen for nøkkelen, som bruker samme `read -rs`. Ansvarlig: ______
 
 ## I innleveringsteksten
 
