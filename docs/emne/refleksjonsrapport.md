@@ -193,9 +193,6 @@ Hvordan vi brukte KI:
 
 ### 3.1 Tekniske utfordringer
 
-> Velg 2–3 fra kandidatene i stoffgrunnlaget 3.1. For hver:
-> problem, løsning og KI sin rolle.
-
 **Utfordring 1: Tid og sommertid**
 
 - **Problem:** 11- og 35-timersregelen måler hvor lang tid som faktisk går. Ved vårskiftet
@@ -215,10 +212,26 @@ Hvordan vi brukte KI:
   er. Ved å legge inn feil i koden med vilje kontrollerte vi om testene faktisk fanger de
   feilene de skal avdekke.
 
-**Utfordring 2: ______**
-- Problem:
-- Løsning:
-- KI sin rolle:
+**Utfordring 2: Grensen på 20 KI-kall per minutt**
+
+- **Problem:** OpenRouter-kontoen vår slapp bare gjennom 20 kall til Luna per
+  kalenderminutt. I den første robusthetstesten feilet 63 av 340 kall med feilkoden 429
+  («for mange forespørsler»), mens kravet var høyst 3. Selv om Luna kom best ut i
+  modelltestene, viste robusthetstesten at det også var andre forhold vi måtte ta hensyn
+  til.
+- **Løsning:** Appen har fått en begrenser som slipper gjennom høyst 18 kall per minutt og
+  høyst 5 samtidig, og som venter når OpenRouter ber om det. Forklaringene lages først
+  når de åpnes, og preferansene tolkes i bakgrunnen. I den andre testen kom alle 218
+  kallene fram, uten én avvisning. Tiltakene ble et krav i arkitekturen (AD-7).
+  Begrensningen hos OpenRouter påvirket altså både hvordan applikasjonen ble bygd opp, og
+  hvordan informasjonen presenteres for brukeren. At alle kallene i den andre testen var
+  vellykkede, viser at tiltakene fungerte under de nye testbetingelsene.
+- **KI sin rolle:** KI var til stor hjelp, både med å finne årsaken til problemet og med å
+  foreslå løsninger. Kriteriene for å bestå var bestemt før testen ble kjørt, og gruppa
+  tok beslutningen. Denne utfordringen viser hvor viktig det er å teste eksterne tjenester
+  før man bygger applikasjonen. Ved å gjennomføre testen tidlig kunne vi ta hensyn til
+  begrensningen i arkitekturen, i stedet for å måtte gjøre større endringer senere i
+  utviklingen.
 
 ### 3.2 Samarbeidsutfordringer
 
@@ -245,7 +258,32 @@ på tre dager og ble erstattet, fordi den hindret vanlig vedlikehold (AV-08).
 
 ### 3.3 KI-spesifikke utfordringer
 
-> Stoff: stoffgrunnlaget 3.3.
+En utfordring med KI er at den kan virke svært overbevisende, også når det den leverer,
+er feil eller mangelfullt. Det er ikke alltid lett å oppdage at informasjon har
+forsvunnet, eller at KI har gjort egne antagelser. Det stiller store krav til hvordan vi
+følger opp og kontrollerer arbeidet.
+
+Et eksempel er komponenttestene i frontend. Implementeringsagenten rapporterte at alle
+testene besto i fire samtidige kjøringer, men da det ble kontrollert, feilet de fortsatt.
+Agenten prøvde først å gi testene lengre tid i stedet for å finne årsaken. Først da
+Johannes ba om at minne og prosessorbruk skulle måles, ble det klart at maskinen ble
+overbelastet, og løsningen ble å kjøre færre tester samtidig.
+
+Et annet eksempel er at informasjon forsvant uten at noen ble varslet. Da KI laget
+sammendraget av planverket for epic 5 på nytt, manglet omtrent 15 bindende detaljer fra
+forrige versjon. Filen ble tilbakestilt, og vi innførte en regel om at en ny versjon
+alltid skal sammenlignes med den forrige før den tas i bruk.
+
+Modelltestene viser også at selv små nyanser i språket kan få konsekvenser for
+resultatet. Haiku tolket for eksempel «Jeg ønsker ikke flere vakter» som at den ansatte
+ønsket færre vakter. Det er ikke det samme, og det ville gitt feil plassering i
+rangeringen. Haiku omtalte også ansatte som «hun» uten grunnlag.
+
+Det er derfor viktig at vi ikke bare kvalitetssikrer KI under utviklingen, men også
+bygger inn mekanismer som håndterer feil fra KI i selve applikasjonen. Forklaringene fra
+KI faktakontrolleres mot tallene fra regelmotoren, og påstander som ikke stemmer,
+forkastes. Feiler KI, vises en reservetekst i stedet. En egen test viser at kandidater
+som er utelukket av de harde reglene, aldri sendes til KI.
 
 ---
 
@@ -420,8 +458,30 @@ begrense mengden informasjon som deles.
 
 ### 6.1 Kodekvalitet og vedlikehold
 
-> Stoff: stoffgrunnlaget 6.1, blant annet teknisk gjeld fra
-> retrospektivet for epic 5.
+Eksempelet fra epic 5 viser at selv om hver enkelt story blir kvalitetssikret, er det
+viktig også å vurdere koden i sin helhet. Tolkningsflyten for preferanser ble lagt inn tre
+steder av tre ulike stories, og filen `main.py` vokste fra 475 til rundt 800 linjer.
+Dupliseringen ble først synlig i retrospektivet for epic 5. KI kan løse enkeltoppgaver
+raskt, men det kan gå på bekostning av vedlikeholdet på lang sikt. Hvis den samme
+logikken finnes flere steder, øker risikoen for feil ved senere endringer. Vi mener
+likevel at det var riktig å ikke prioritere denne oppryddingen så tett opp mot
+innleveringsfristen.
+
+KI har den fordelen at den også kan forklare koden den skriver, og tilpasse
+forklaringene til brukerens kompetansenivå. Samtidig viser prosjektet at heller ikke
+kommentarene og forklaringene fra KI nødvendigvis er riktige. I to stories ble
+kommentarer i koden som sa noe annet enn det koden gjorde, rettet etter gjennomgang. Det
+er derfor viktig at koden og dokumentasjonen stemmer overens.
+
+> Til gruppa: legg til hvordan dere med programmeringsbakgrunn opplevde å lese
+> KI-generert kode. Var den like forståelig som kode skrevet av mennesker? Fjern
+> merknaden før innlevering.
+
+Når KI har skrevet store deler av koden, kan det være vanskeligere å ha oversikt over
+sammenhengene i applikasjonen. KI er samtidig et effektivt verktøy for feilsøking, men
+eksempelet med komponenttestene viser at den også kan forsøke å løse symptomet i stedet
+for selve årsaken (se 3.3). Det er derfor viktig å utfordre KI på hvorfor en feil
+oppstår, og ikke bare be den om å rette feilen.
 
 ### 6.2 Standarder og beste praksis
 
