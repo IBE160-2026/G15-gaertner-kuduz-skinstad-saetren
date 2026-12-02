@@ -46,10 +46,13 @@ stoffgrunnlaget og vurderingsmatrisen (punkt 2 i anbefalingen).
 - Lukket GitHub-issue #26 (Ragnhilds forslag om klikkbar brødsmulesti eller knapp tilbake
   til vaktoversikten) som «not planned», med kommentar om at det er utsatt til v2. Sjekket
   først at `Brodsmulesti.tsx` ikke har lenker, så forslaget er ikke gjort.
+- Flyttet `tilbakemelding-product-brief.md` fra roten til `docs/emne/` i `d485126`
+  (kriterium 7). Lenken i README og teksten i vurderingsmatrisen er oppdatert. Bare
+  sesjonslogger nevner den gamle stien, og de er historikk og er ikke endret.
 
 ### Åpne punkter
 - Åpne punkter hos Mithad og Kim som ikke stemmer med sprintstatus. Ta det opp med dem.
 - PR #43 mangler registrert gjennomgang.
-- Valgfritt: skjermbilde i README og flytte filen i roten.
+- Valgfritt: skjermbilde i README.
 - Sjekklisten for live KI og refleksjonsrapporten står allerede som åpne punkter og er ikke
   ført på nytt.
