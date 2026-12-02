@@ -35,5 +35,20 @@ ansvarlig.
   innleveringen.
 - Dokumentendringene er ikke committet i denne økten, bare loggfilene.
 
+**Oppfølging samme økt:** Johan godkjente anbefalingene for de åtte gjenstående
+punktene. Ført inn slik:
+- Bårds to refleksjonsspørsmål besvares i refleksjonsrapporten: lagt inn i punktet om
+  rapporten i sjekklisten, og stoffgrunnlaget §7 viser dit.
+- At en lagret tolkning gjelder etter bytte av modell, er ny kjent begrensning i
+  stoffgrunnlaget §6.1.
+- At etikettene i `tekster.ts` ikke er testbundet til `PREFERANSEPOENG`, er ny kjent
+  gjeld i `deferred-work.md`.
+- S2 og S3 er besvart («ikke endret i v1») i retroen for epic 5, §14 i referatet og
+  stoffgrunnlaget §6.1.
+- Lukket uten dokumentendring: modellanbefalingen (bortfalt), nøkkelen for 5.9 i
+  sprintstatus (bortfalt), Kims ettergjennomgang av PR #37 og fokus etter 404 (står
+  allerede i `deferred-work.md`).
+- Etter dette står ett punkt åpent: at Kim og Mithad krysser av sine løste punkter.
+
 ### Åpne punkter
 Ingen nye. Åpne punkter fra tidligere økter står i `issues.md`.
