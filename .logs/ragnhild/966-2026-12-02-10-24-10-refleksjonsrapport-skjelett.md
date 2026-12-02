@@ -25,7 +25,8 @@ Refleksjonene skal skrives av gruppa, ikke av KI.
   - Det var fire modelltester, ikke tre. Feilen sto også i stoffgrunnlaget.
   - Bare brief, PRD, UX og arkitektur har memlog. Skillen `bmad-create-epics-and-stories` fører ikke memlog. Rapporten viser nå til sporet for epics: `stepsCompleted` i `epics.md`, `9e810ba` og PR #1.
   - PR #40–#44 er lagt til i PR-tabellen.
-- **Sjekklisten for innlevering:** punktet om refleksjonsrapporten peker nå på fila.
+- **Sjekklisten for innlevering:** punktet om refleksjonsrapporten peker nå på fila. Ved push ble det konflikt med Johannes' omskriving av sjekklisten samme dag. Begge versjonene er tatt med: hans tillegg om Bårds spørsmål og de gamle tallene, og henvisningen til rapportfila.
+- **Ny seksjon 7.5 i rapporten:** «Svar på faglærers refleksjonsspørsmål». Den har Bårds to spørsmål ordrett, et felt for hvem som skriver, og kilder: K-01, KI-loggen for ÅB-3, `scripts/ulempe_regneeksempler.py` og PR #18. Den er lagt etter 7.4, slik at nummereringen i malen er uendret.
 - **KI-logg:** `docs/ki-logg/2026-12-02-refleksjonsrapport-skjelett.md`.
 
 ### Åpne punkter
