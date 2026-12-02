@@ -23,7 +23,7 @@ Refleksjonene skal skrives av gruppa, ikke av KI.
 - **Kontroll mot repoet:** fire påstander ble rettet. Detaljene står i [KI-loggen](../../docs/ki-logg/2026-12-02-refleksjonsrapport-skjelett.md).
   - 12 av 43 PR-er er merget uten formell gjennomgang på GitHub.
   - Det var fire modelltester, ikke tre. Feilen sto også i stoffgrunnlaget.
-  - Bare brief, PRD, UX og arkitektur har memlog.
+  - Bare brief, PRD, UX og arkitektur har memlog. Skillen `bmad-create-epics-and-stories` fører ikke memlog. Rapporten viser nå til sporet for epics: `stepsCompleted` i `epics.md`, `9e810ba` og PR #1.
   - PR #40–#44 er lagt til i PR-tabellen.
 - **Sjekklisten for innlevering:** punktet om refleksjonsrapporten peker nå på fila.
 - **KI-logg:** `docs/ki-logg/2026-12-02-refleksjonsrapport-skjelett.md`.
