@@ -129,8 +129,10 @@ Hvordan vi brukte KI:
 - Brief, PRD, UX og arkitektur ble laget i samtaler med en BMAD-agent i «coaching
   path». KI stilte spørsmål, og gruppemedlemmet tok valgene.
 - Stegene og beslutningene i samtalene står i `.memlog.md` i mappen til hvert av disse
-  dokumentene: hva som ble bestemt, hva som ble antatt, og hva som ble endret. Epics og
-  stories har ingen tilsvarende logg.
+  dokumentene: hva som ble bestemt, hva som ble antatt, og hva som ble endret.
+- Epics og stories ble laget med en annen BMAD-skill, som arbeider i faste steg og ikke
+  fører memlog. Der står sporet i toppen av `epics.md` (fullførte steg og
+  grunnlagsdokumenter), i commit-meldingen (`9e810ba`) og i PR #1.
 - De ordrette promptene fra september ble ikke lagret. Fra 23.09 innførte vi en rutine
   for KI-dokumentasjon, og fra 15.10 har alt KI-arbeid en KI-logg med prompten.
 
