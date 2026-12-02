@@ -38,11 +38,17 @@ stoffgrunnlaget og vurderingsmatrisen (punkt 2 i anbefalingen).
   - `vurderingsmatrise.md`: T4 merget i PR #44 (`f5a83f4`) i tabellen og under
     «Gjenstår», og testtallene fra 2026-12-02 lagt til.
 - Lukket punktet om «tre modelltester» i `issues.md`.
+- Slettet `docs/emne/foreløpige intern sensorvurdering 23-11-26.md` i `d426333`. Ragnhild
+  bestemte at sensor ikke skal se en egenvurdering med karakter (4,80, A). Filen er skrevet
+  av Kim. Funnene og rettelsene står allerede i vurderingsmatrisen, og ingen dokumenter
+  lenket til den. Vurderingsmatrisen sier nå «den interne gjennomgangen 23.11». Filen
+  finnes fortsatt i historikken (`7642ff5`, `4830213`).
 
 ### Åpne punkter
+- Gi Kim beskjed om at den interne sensorvurderingen er slettet.
 - Åpne punkter hos Mithad og Kim som ikke stemmer med sprintstatus. Ta det opp med dem.
 - PR #43 mangler registrert gjennomgang.
 - Issue #26 er åpen.
-- Valgfritt: skjermbilde i README, flytte filen i roten og gi den interne vurderingen nytt navn.
+- Valgfritt: skjermbilde i README og flytte filen i roten.
 - Sjekklisten for live KI og refleksjonsrapporten står allerede som åpne punkter og er ikke
   ført på nytt.
