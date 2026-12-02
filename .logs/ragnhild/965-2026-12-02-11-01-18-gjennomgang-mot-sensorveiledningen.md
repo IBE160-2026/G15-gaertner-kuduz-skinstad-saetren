@@ -45,7 +45,6 @@ stoffgrunnlaget og vurderingsmatrisen (punkt 2 i anbefalingen).
   finnes fortsatt i historikken (`7642ff5`, `4830213`).
 
 ### Åpne punkter
-- Gi Kim beskjed om at den interne sensorvurderingen er slettet.
 - Åpne punkter hos Mithad og Kim som ikke stemmer med sprintstatus. Ta det opp med dem.
 - PR #43 mangler registrert gjennomgang.
 - Issue #26 er åpen.
