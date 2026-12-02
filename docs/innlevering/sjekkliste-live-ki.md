@@ -95,10 +95,12 @@ har felles ansvar for før innlevering, står ett sted.
 
 - [ ] **Skriv refleksjonsrapporten** fra
   [stoffgrunnlaget](../emne/refleksjonsrapport-stoffgrunnlag.md), etter
-  [malen](../emne/refleksjonsrapport-mal.md) (3000–5000 ord). Malen har plass til tre
-  medlemmer, men vi er fire. Nøkkeltallene i stoffgrunnlaget er fra 23.11 (for
-  eksempel 842 backendtester, mot 945 per 29.11) og bør oppdateres før de brukes.
-  Svar også på Bårds to refleksjonsspørsmål i rapporten (§7 i
+  [malen](../emne/refleksjonsrapport-mal.md) (3000–5000 ord). Rapporten skrives i
+  [refleksjonsrapport.md](../emne/refleksjonsrapport.md). Faktadelene er utkast fra
+  2026-12-02 med oppdaterte tall, og hver seksjon gruppa skal skrive, har et felt for hvem
+  som skriver den. Seksjon 7.4 har plass til alle fire. Nøkkeltallene i stoffgrunnlaget er
+  fra 23.11 (for eksempel 842 backendtester, mot 945 per 29.11) og bør oppdateres før de
+  brukes. Svar også på Bårds to refleksjonsspørsmål i rapporten (§7 i
   [tilbakemeldingen på PRD-en](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md),
   gjengitt i stoffgrunnlaget §7).
 - [ ] **Fyll inn det som ikke finnes i repoet** («Det som mangler i repoet» i stoffgrunnlaget): promptene fra
