@@ -43,11 +43,13 @@ stoffgrunnlaget og vurderingsmatrisen (punkt 2 i anbefalingen).
   av Kim. Funnene og rettelsene står allerede i vurderingsmatrisen, og ingen dokumenter
   lenket til den. Vurderingsmatrisen sier nå «den interne gjennomgangen 23.11». Filen
   finnes fortsatt i historikken (`7642ff5`, `4830213`).
+- Lukket GitHub-issue #26 (Ragnhilds forslag om klikkbar brødsmulesti eller knapp tilbake
+  til vaktoversikten) som «not planned», med kommentar om at det er utsatt til v2. Sjekket
+  først at `Brodsmulesti.tsx` ikke har lenker, så forslaget er ikke gjort.
 
 ### Åpne punkter
 - Åpne punkter hos Mithad og Kim som ikke stemmer med sprintstatus. Ta det opp med dem.
 - PR #43 mangler registrert gjennomgang.
-- Issue #26 er åpen.
 - Valgfritt: skjermbilde i README og flytte filen i roten.
 - Sjekklisten for live KI og refleksjonsrapporten står allerede som åpne punkter og er ikke
   ført på nytt.
