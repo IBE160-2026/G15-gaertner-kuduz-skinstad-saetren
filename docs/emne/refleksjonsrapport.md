@@ -11,7 +11,7 @@ Fjern denne kommentaren før innlevering.
 
 ## 1. Gruppeinformasjon
 
-**Gruppenavn:** G15 – Turnushjelperen
+**Gruppenavn:** G15 – Prompt Patrol
 
 **Gruppemedlemmer:**
 - Johannes W. Gaertner – ______
