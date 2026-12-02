@@ -103,7 +103,7 @@ Det må gruppa fylle inn selv.
 | Frontend | React og TypeScript med Vite, testet med node:test, Vitest, Testing Library og jsdom | AGENTS.md, PR #20 |
 | Backend | Python 3.12+ med FastAPI | AGENTS.md |
 | Database | SQLite via SQLAlchemy, med fiktive testdata | AGENTS.md, story 1.2 |
-| KI i produktet | OpenRouter med `openai/gpt-6-luna`, valgt 16.10 etter tre modelltester. Haiku 5.5 var valgt før det. | [2026-10-16-robusthet-luna.md](../ki-logg/2026-10-16-robusthet-luna.md) |
+| KI i produktet | OpenRouter med `openai/gpt-6-luna`, valgt 16.10 etter fire modelltester. Haiku 5.5 var valgt før det. | [2026-10-16-robusthet-luna.md](../ki-logg/2026-10-16-robusthet-luna.md) |
 | KI i utviklingen | Claude Code (Opus 5.5), Codex | KI-loggene |
 | Andre verktøy | BMAD v6.12.0, VS Code, GitHub Actions, import-linter, nettleserkontroll med skript og skjermbilder | `git log`, [docs/testing.md](../testing.md) |
 
@@ -117,7 +117,7 @@ Det må gruppa fylle inn selv.
   ([2026-10-26-productbrief-review-research.md](../ki-logg/2026-10-26-productbrief-review-research.md)).
 - Endringsforslaget 14.10 ([sprint-change-proposal-2026-10-14.md](../../_bmad-output/planning-artifacts/sprint-change-proposal-2026-10-14.md))
   la til demo-modus, sensornøkkel og story 5.7–5.8 (BMAD «correct course»).
-- Modellvalget ble gjort med tre tester (15.–16.10), med beslutningsregler som var
+- Modellvalget ble gjort med fire tester (15.–16.10), med beslutningsregler som var
   bestemt før kjøringen:
   1. Haiku alene ([2026-10-15-modelltest-haiku.md](../ki-logg/2026-10-15-modelltest-haiku.md))
   2. Sammenligning av Haiku, Luna, Mistral og Gemma ([2026-10-15-modellsammenligning.md](../ki-logg/2026-10-15-modellsammenligning.md))

@@ -90,7 +90,7 @@ GitHub (PR-er, gjennomgang og Actions), git og sesjonsloggene.
   implementerer, og tre egne agenter går gjennom koden uten å ha sett implementeringen.
   Gruppa vedtok dette i OP-04 (04.11).
 - **Menneskelig kontroll:** PR-ene skulle gjennomgås av et annet gruppemedlem. Ikke
-  alle har en formell gjennomgang registrert på GitHub. 12 av 43 merget uten, blant annet
+  alle har en formell gjennomgang registrert på GitHub. 13 av 44 merget uten, blant annet
   de tidligste.
 
 > Skrives av: ______. Hvordan opplevde dere denne arbeidsformen? Stoff: stoffgrunnlaget 2.2.
@@ -158,7 +158,7 @@ Hvordan vi brukte KI:
 | Status ved utgangen av november | Tall |
 |---|---|
 | Stories ferdige | 30 av 30 |
-| PR-er merget | 43 |
+| PR-er merget | 44 |
 | Commits på `main` | over 800 |
 | KI-logger | 59 |
 | Tester bestått 29.11 (PR #44) | 945 backendtester, 52 modultester og 147 komponenttester i frontend |
