@@ -2,7 +2,7 @@
 title: "PRD: Turnushjelperen"
 status: final
 created: 2026-09-26
-updated: 2026-11-13
+updated: 2026-12-02
 ---
 
 # PRD: Turnushjelperen
@@ -454,22 +454,22 @@ Alle FR-ene i §4 er Kjerne.
 
 ## 8. Åpne spørsmål
 
-Disse spørsmålene er ikke avgjort. Hvert har eier og frist.
+Per 2026-12-02 er det ingen åpne produktspørsmål. Spørsmålene som sto her, er avgjort:
 
-| Spørsmål | Eier | Frist |
-|---|---|---|
-| Hvilken OpenRouter-nøkkel får sensor, hvem betaler, og hvor mye kreditt får den? Den felles utviklingsnøkkelen eller en egen sensornøkkel. | Hele gruppa (AV-16) | Før innlevering, ut fra faktisk forbruk |
-| Hvilke ventetrinn, hvor mange nye forsøk, hvilket tidsbudsjett og startpunkt for målingen, samt hvilken sluttstatus skal preferansetolkning ha ved nettverks-/serverfeil og 429? P-05 krever avgrensede forsøk og egen status; AD-7s 2/4/8 sekunder, 90 sekunder og `avveining_feilet` beskriver Avveining. **Avklart 2026-11-16 (AV-19):** 3 nye forsøk etter 2, 4 og 8 s ved 5xx/nettverksfeil, 429 teller ikke som forsøk, 90 s per tekst og sluttstatus `kunne_ikke_tolkes` med feiltype. | Hele gruppa | Avklart 2026-11-16 |
+| Spørsmål | Avgjort |
+|---|---|
+| Hvilken OpenRouter-nøkkel får sensor, hvem betaler, og hvor mye kreditt får den? | 2026-11-28 (AV-21): Sensor bruker den felles utviklingsnøkkelen, som har egen kredittgrense. Johannes sender den på e-post og i Teams og bytter den etter sensur. |
+| Feilregler for preferansetolkning ved nettverks- og serverfeil og 429 (P-05) | 2026-11-16 (AV-19): 3 nye forsøk etter 2, 4 og 8 s ved 5xx og nettverksfeil, 429 teller ikke som forsøk, 90 s per tekst og sluttstatus `kunne_ikke_tolkes` med feiltype. |
 
 ### 8.1 Gjennomføring og kontroll (ikke krav)
 
-Produktkravene i §4 og suksessmålene i §7 er vedtatt. Spørsmålene i tabellen over er fortsatt åpne. Kontrollene under er arbeid som gjenstår i stories og tester, ikke åpne spørsmål. Status står i `sprint-status.yaml` og epics.
+Produktkravene i §4 og suksessmålene i §7 er vedtatt. **Status 2026-12-02:** Alle 30 stories er ferdige (`sprint-status.yaml`). Punkt 1–5 er gjennomført og står som historikk. Punkt 6 gjenstår ved innlevering.
 
 1. P-01–P-04: Implementer og test merkostnad per berørt uke, ukeskifte/sommertid, detaljert kostnadsvisning og 32:23/32:24-grensen. Ingrid beholdes på 32 timer. Forventningen i spesifikasjonen for story 1.2 er rettet 2026-11-10, og fasiten for #4127 er uendret.
 2. P-05–P-07: Fastsett KI-kontrakten i stories/arkitektur og test ventende/feilet tolkning, nye forsøk, faktakontroll og referanseregelen mot falsk OpenRouter. Manuell kontroll av norsk og mening kommer i tillegg.
-3. P-08/P-09/P-11: Datafeil ved periodekanten, også for #4261–#4265, er bygd og testet i story 2.1–2.4. Gjenstår: gammelt svar og endret beslutningsgrunnlag (Epic 3), og tydelig forskjell mellom Datafeil og null gyldige (story 2.6).
-4. P-10B: Story 5.9 er planlagt i backlog; prioriter implementasjon først etter fungerende kjerneflyt. Hvis tiden ikke rekker, før den som utsatt. P-12B krever først senere valg og er ikke v1-krav.
-5. P-13/OP-02: Mobil og nettbrett er v2, og v1 skal fungere godt i smale nettleservinduer på en datamaskin (AV-17, 2026-11-14; story 4.6). Planlagt arbeidsmål (ikke eget fristvedtak): etter fungerende kandidatvisning og før story 4.6 ferdigstilles, gjennomfør og dokumenter en liten oppgavebasert forståelsestest: forklar nr. 1 uten hint, finn en annen gyldig Kandidat, skill datafeil fra null gyldige. Én testperson og ett operativsystem og én skjermflate holder. Akseptmål: alle tre oppgavene løses uten hint. Ellers rettes og noteres det som skapte misforståelsen. Testen er besluttet, ikke utført.
+3. P-08/P-09/P-11: Datafeil ved periodekanten, også for #4261–#4265, er bygd og testet i story 2.1–2.4. Gammelt svar og endret beslutningsgrunnlag er levert i Epic 3, og forskjellen mellom Datafeil og null gyldige i story 2.6.
+4. P-10B: Story 5.9 er ferdig (PR #42). P-12B krever først senere valg og er ikke v1-krav.
+5. P-13/OP-02: Mobil og nettbrett er v2, og v1 skal fungere godt i smale nettleservinduer på en datamaskin (AV-17, 2026-11-14; story 4.6). Planlagt arbeidsmål (ikke eget fristvedtak): etter fungerende kandidatvisning og før story 4.6 ferdigstilles, gjennomfør og dokumenter en liten oppgavebasert forståelsestest: forklar nr. 1 uten hint, finn en annen gyldig Kandidat, skill datafeil fra null gyldige. Én testperson og ett operativsystem og én skjermflate holder. Akseptmål: alle tre oppgavene løses uten hint. Ellers rettes og noteres det som skapte misforståelsen. Testen ble gjennomført og godkjent 2026-11-25.
 6. E-02: Kontroller levert funksjonalitet mot den godkjente proposalen i `ee6d798` ved innlevering, og forklar planavvik. E-01 er lukket: KI i produktet er et valgt produktscope, ikke et formelt emnekrav ifølge Johannes' gjengivelse av faglærers muntlige utsagn; forelesningsdato er ukjent.
 
 ### 8.2 Løste spørsmål (historikk)
