@@ -16,8 +16,9 @@ Ragnhild begynner på sine punkter i refleksjonsrapporten, etter forslaget til f
 - AV-07 kontrollert: fasiten skal være «forhåndsberegnet» og ikke kopieres fra programresultatet. Det stemmer med Ragnhilds tekst.
 - 7.5 spm. 1 i `docs/emne/refleksjonsrapport.md` er fylt ut med Ragnhilds tekst («Skrevet av Ragnhild Sætren»). Agenten foreslo endringene og Ragnhild godkjente dem: flyttet én setning, la til AV-07, skrev «Ulempepoeng» og satte inn regnestykket 151/136. Rapportendringen er ikke committet.
 - 3.1 utfordring 1 (tid og sommertid) er fylt ut. Fakta kommer fra KI-loggene for 1.2, 2.2, 2.3 og 2.4 (03.11 og 11.11). Refleksjonen er Ragnhilds. Agenten skrev setningene om problem og løsning og de to første setningene under «KI sin rolle», med kilde, og Ragnhild godkjente dem. Rapportendringen er ikke committet.
+- 6.2 er fylt ut. Agenten kontrollerte de seks eksemplene i stoffgrunnlaget 6.2 mot KI-loggene, og alle stemmer. At Ragnhild testet fra en ren klone, er bekreftet i hennes logg 991 og OP-05. Teksten er Ragnhilds. Agenten la til Node-eksempelet (alfaversjon i CI, `2026-11-08-ci-backend-tester.md`) og «der alle testene ble bestått», og Ragnhild godkjente det.
 - Observasjon til 5.5: stoffgrunnlaget sier at ÅB-8 (sensornøkkelen) er åpen, men den ble avgjort med AV-21 (28.11).
 
 ### Åpne punkter
-- Ragnhilds resterende punkter i refleksjonsrapporten: 4.2, 5.3, 5.5 og 6.2. Husk at ÅB-8 er avgjort (AV-21) når 5.5 skrives.
+- Ragnhilds resterende punkter i refleksjonsrapporten: 4.2, 5.3 og 5.5. Husk at ÅB-8 er avgjort (AV-21) når 5.5 skrives.
 - Valgfritt, og gruppa avgjør: en test som viser at domenekoden gir samme Ulempepoeng som regneeksemplene, for eksempel at profil E gir 182 p.
