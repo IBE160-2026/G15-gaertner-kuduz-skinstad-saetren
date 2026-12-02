@@ -1,0 +1,38 @@
+# Status og lukking av punkter
+
+## 2026-12-02 kl. 09:46 — Ragnhild
+
+### Oppgave
+Ragnhild ville vite hva som gjenstår i prosjektet etter pullen 2026-12-02. Deretter ba hun om å få lukket punktene i sin egen `issues.md` som er dokumentert løst. Johan hadde bedt om det samme i [sluttspurt-rydding](../johagartnerhimolde/964-2026-11-29-10-50-57-sluttspurt-rydding.md).
+
+### Plan
+- Lese ikke-ferdige punkter i `sprint-status.yaml`, de åpne punktene i alle fire `issues.md` og de siste punktene i `deferred-work.md`.
+- Kontrollere hvert av de 12 åpne punktene i egen `issues.md` mot sprintstatus, beslutningsreferatet, GitHub-PR-er, git-historikken, `ARCHITECTURE-SPINE.md`, `docs/testing.md` og sjekklisten for live KI.
+- Lukke bare punkter med en kilde som kan etterprøves.
+
+### Resultat
+Status per 2026-12-02: alle stories er ferdige (5.8 og 5.9 er `done`). Det som gjenstår:
+- refleksjonsrapporten
+- T6 (innlevering med sensornøkkel, nøkkelsjekk og test fra ren klone)
+- E-02-sammenligningen med proposalen
+- den samlede manuelle kontrollen før innlevering etter `docs/innlevering/sjekkliste-live-ki.md`
+
+Den foreslåtte fristen er 2026-12-15 (Johannes).
+
+Lukket i `issues.md` (4 av 12):
+- **Spinen om runtime-logging:** løst av T1 i retroen for epic 5 (`done` 2026-11-28, `ARCHITECTURE-SPINE.md` Deferred og Consistency Conventions).
+- **Ta opp sensornøkkelen (ÅB-8):** løst ved AV-21 2026-11-28.
+- **PR for 5.8 ikke åpnet:** løst, PR #41 er godkjent av Mithad og merget 2026-11-23.
+- **Brutt lenke i `til-sensor-innlogging.md`:** bortfalt, filen er slettet i `b664432`.
+
+Står fortsatt åpne, fordi det ikke finnes noen kilde for at de er løst:
+- Beskjed til Kim om INFO-meldingen for demo. Det er ikke dokumentert at beskjeden er gitt. PR #38 er merget.
+- Valgfri live-kontroll av terminalfremdriften.
+- Refleksjonsrapporten og septemberpromptene.
+- Innleveringsoppgavene for 5.8, som nå følges opp som T6.
+- Nøkkelsjekk i PowerShell.
+- Manuell kontroll av 5.9. Delen om endret grunnlag i to faner står nå også i sjekklisten (T4).
+- Git Bash-testen av `read -rs`.
+
+### Åpne punkter
+Ingen nye. Åpne punkter fra tidligere økter står i `issues.md`.
