@@ -39,6 +39,7 @@ Ragnhild begynner på sine punkter i refleksjonsrapporten, etter forslaget til f
 - 7.5 spm. 2 (KI-forslag i PRD-en, med ordtallet 6 500 → 7 300), 5.1 (ansvar og eierskap; repoet har ingen lisensfil) og 5.4 (arbeidsmarkedet) er lagt inn som gruppetekst etter godkjenning i chat. Ikke committet.
 - 3.1 utfordring 2 (grensen på 20 kall per minutt), 3.3 (KI-spesifikke utfordringer, der D fra stoffgrunnlaget 3.1 brukes) og 6.1 (kodekvalitet og vedlikehold, med en merknad til gruppa) er lagt inn etter godkjenning i chat. Merknaden «Velg 2–3» i 3.1 er fjernet. Ragnhild valgte å holde 3.1 på to utfordringer. Tallene er kontrollert: 63/340 og 218/218 i robusthetstesten, `main.py` er nå 802 linjer, og Haiku tolket «ønsker ikke flere» som `faerre`.
 - 2.4 fase 2: «Hvordan vi brukte KI» er erstattet med arbeidsflyten i sju steg (branch, spesifikasjon, implementering, tre gjennomgangsagenter, mutasjon, PR-gjennomgang av et gruppemedlem, KI-logg og sesjonslogg) og Johannes' første prompt til gjennomgangen av PR #34, ordrett, med resultatet. Merknaden er fjernet. Opplevelsen står i 2.2. Ikke committet.
+- 4.3, 4.4, 6.3 og 7.1–7.3 er lagt inn som gruppetekst etter godkjenning i chat. 7.1 har lærdommene 1, 2, 4, 7 og 11 fra kandidatlisten, med henvisninger. 6.3 viser til 5.4 for ferdigheter, for å unngå gjentakelse. Committet og pushet sammen med 2.4 fase 2.
 - Observasjon: stoffgrunnlaget 5.5 sier fortsatt at ÅB-8 (sensornøkkelen) er åpen. Den ble avgjort med AV-21 (28.11).
 
 ### Åpne punkter
