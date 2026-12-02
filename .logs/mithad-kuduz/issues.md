@@ -1,5 +1,7 @@
 # Åpne punkter
 
+- [ ] 2026-12-02 [sjekkliste-live-ki-git-nokler](973-2026-12-02-17-24-13-sjekkliste-live-ki-git-nokler.md) — Gjenta git-nøkkel- og `.env`-sjekken på selve innleveringscommiten rett før 2026-12-15 (denne økten sjekket bare dagens `main`, commit `4830213`)
+- [ ] 2026-12-02 [sjekkliste-live-ki-git-nokler](973-2026-12-02-17-24-13-sjekkliste-live-ki-git-nokler.md) — Resten av sjekklisten (ren klone-test på Windows/PowerShell, nøkkelsjekkene kjørt i PowerShell spesifikt, innleveringstekst med nøkkel, nøkkelbytte etter sensur) gjenstår, ansvarlig Johannes W. Gaertner
 - [ ] 2026-11-23 [gjennomgang-pr-39-og-synk-etter-pr-38](976-2026-11-23-17-05-00-gjennomgang-pr-39-og-synk-etter-pr-38.md) — Les Ragnhilds `loggoppsett-backend`-leveranse og refleksjonsrapporten i detalj (bare observert at de kom inn med pullen 2026-11-23, ikke gjennomgått)
 - [x] 2026-11-23 [gjennomgang-pr-39-og-synk-etter-pr-38](976-2026-11-23-17-05-00-gjennomgang-pr-39-og-synk-etter-pr-38.md) — Epic 5: story 5-8 (sensor kan kjøre live KI) og 5-9 (redigere preferansetekst) gjenstår, begge `backlog` (løst 2026-11-23: 5-8 godkjent og merget (PR #41), 5-9 gjenstår fortsatt)
 - [x] 2026-11-23 [gjennomgang-pr-41-og-pr-40](975-2026-11-23-20-31-00-gjennomgang-pr-41-og-pr-40.md) — Fullfør gjennomgangen av PR #40 (linter/ruff): README/AGENTS.md/vurderingsmatrise, ki-loggen og testrettingene er ikke lest, og ingen egen build/test-verifisering er kjørt (løst 2026-11-23: gjennomgått, ett funn rettet (mellomrom-regresjon), godkjent og merget PR #40, 15c669c)
