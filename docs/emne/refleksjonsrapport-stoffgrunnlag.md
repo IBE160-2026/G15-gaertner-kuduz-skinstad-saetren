@@ -103,7 +103,7 @@ Det må gruppa fylle inn selv.
 | Frontend | React og TypeScript med Vite, testet med node:test, Vitest, Testing Library og jsdom | AGENTS.md, PR #20 |
 | Backend | Python 3.12+ med FastAPI | AGENTS.md |
 | Database | SQLite via SQLAlchemy, med fiktive testdata | AGENTS.md, story 1.2 |
-| KI i produktet | OpenRouter med `openai/gpt-6-luna`, valgt 16.10 etter tre modelltester. Haiku 5.5 var valgt før det. | [2026-10-16-robusthet-luna.md](../ki-logg/2026-10-16-robusthet-luna.md) |
+| KI i produktet | OpenRouter med `openai/gpt-6-luna`, valgt 16.10 etter fire modelltester. Haiku 5.5 var valgt før det. | [2026-10-16-robusthet-luna.md](../ki-logg/2026-10-16-robusthet-luna.md) |
 | KI i utviklingen | Claude Code (Opus 5.5), Codex | KI-loggene |
 | Andre verktøy | BMAD v6.12.0, VS Code, GitHub Actions, import-linter, nettleserkontroll med skript og skjermbilder | `git log`, [docs/testing.md](../testing.md) |
 
@@ -117,7 +117,7 @@ Det må gruppa fylle inn selv.
   ([2026-10-26-productbrief-review-research.md](../ki-logg/2026-10-26-productbrief-review-research.md)).
 - Endringsforslaget 14.10 ([sprint-change-proposal-2026-10-14.md](../../_bmad-output/planning-artifacts/sprint-change-proposal-2026-10-14.md))
   la til demo-modus, sensornøkkel og story 5.7–5.8 (BMAD «correct course»).
-- Modellvalget ble gjort med tre tester (15.–16.10), med beslutningsregler som var
+- Modellvalget ble gjort med fire tester (15.–16.10), med beslutningsregler som var
   bestemt før kjøringen:
   1. Haiku alene ([2026-10-15-modelltest-haiku.md](../ki-logg/2026-10-15-modelltest-haiku.md))
   2. Sammenligning av Haiku, Luna, Mistral og Gemma ([2026-10-15-modellsammenligning.md](../ki-logg/2026-10-15-modellsammenligning.md))
@@ -415,8 +415,13 @@ Gruppas egen konklusjon. Se også Bårds to refleksjonsspørsmål (§7 i tilbake
     alle KI-flytene går gjennom, rett før innleveringscommiten.
 - **Kjente begrensninger i v1 fra samme retro:** en tekst som `venter`, tolkes først
   ved neste oppstart (S2), og en reservetekst etter en forbigående feil prøves ikke på
-  nytt i samme visning (S3). Begge er tillatt etter AD-4 og dokumentert. Om de skal
-  endres, er ikke avgjort.
+  nytt i samme visning (S3). Begge er tillatt etter AD-4 og dokumentert. Johan avgjorde
+  2026-12-02 at de ikke endres i v1.
+- **Lagret tolkning er ikke bundet til modellen** (kjent begrensning, Johan
+  2026-12-02): story 5.1 lagrer `tolket_modell`, men en lagret tolkning gjelder fortsatt
+  etter bytte av `OPENROUTER_MODEL`. Den er bundet til ansatt, preferansetekst og
+  `preferanseversjon`. Modellen byttes ikke før sensur, så det har ingen virkning i v1.
+  Se [gjennomgangen av PR #21](../../.logs/johagartnerhimolde/982-2026-11-15-12-57-45-gjennomgang-pr-21.md).
 
 ### 6.2 Standarder og beste praksis
 
@@ -456,7 +461,8 @@ Bare kilder. Lærdommene og vurderingene skriver gruppa selv.
 
 - **Bårds to refleksjonsspørsmål**, §7 i
   [tilbakemelding-prd.md](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md).
-  Johannes har et åpent punkt om at gruppa skal svare på dem.
+  Svares i refleksjonsrapporten (punktet om rapporten i
+  [sjekklisten for innlevering](../innlevering/sjekkliste-live-ki.md), Johan 2026-12-02).
   1. Hvordan kontrollerte dere at regneeksemplene og skriptet bak taket på 300
      Ulempepoeng stemte? (Se K-01 og
      [2026-11-02-ab-3-ulempebelastning.md](../ki-logg/2026-11-02-ab-3-ulempebelastning.md).)

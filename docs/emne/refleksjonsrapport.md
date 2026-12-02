@@ -1,33 +1,25 @@
-# Refleksjonsrapport - Programmering med KI
+<!--
+Utkast startet 2026-12-02 av Ragnhild med Claude Code. Faktadelene (1, 2.1, 2.2 fordeling og
+regler, 2.3 og 2.4) er satt sammen fra repoet med kilder. Alt som er vurdering, refleksjon
+eller mening skrives av gruppa selv. Sitatblokker (>) med stoffhenvisninger viser hva som gjenstår.
+Stoff og kilder: docs/emne/refleksjonsrapport-stoffgrunnlag.md. Mal: refleksjonsrapport-mal.md.
+KI-logg: docs/ki-logg/2026-12-02-refleksjonsrapport-skjelett.md.
+Fjern denne kommentaren før innlevering.
+-->
 
-> **Status: utkast**, satt sammen av Claude Code 2026-12-02 fra
-> [refleksjonsrapport-stoffgrunnlag.md](refleksjonsrapport-stoffgrunnlag.md) (fakta,
-> eksempler og kildehenvisninger) ut fra [malen](refleksjonsrapport-mal.md). Tallene er
-> oppdatert til 2026-12-02 (commit `eb63a42`, `main`), nyere enn stoffgrunnlagets
-> 2026-11-23.
->
-> Alle avsnitt merket **[FYLL INN – gruppa]** er bevisst ikke skrevet av agenten.
-> Refleksjonsrapporten teller 30 % av karakteren, og skal vise *deres* vurderinger av
-> KI-bruken — ikke en KI-generert oppsummering av den. Det gjelder særlig seksjon 4, 5,
-> 6.3, 7 og den individuelle refleksjonen i 7.4, som er skrevet med spørsmålene fra
-> malen og eksemplene fra stoffgrunnlaget liggende under som grunnlag, men uten noen
-> konklusjon eller mening lagt inn. De rent faktiske seksjonene (2, 3.1–3.3, 6.1–6.2,
-> 8) er fylt ut direkte fra stoffgrunnlaget og kildene i repoet — les gjennom og rett
-> det som er feil eller ufullstendig før innlevering.
+# Refleksjonsrapport – Programmering med KI
 
 ## 1. Gruppeinformasjon
 
-**Gruppenavn:** G15
+**Gruppenavn:** G15 – Prompt Patrol
 
 **Gruppemedlemmer:**
-- Johannes W Gaertner — [Student-ID/E-post — **FYLL INN**]
-- Mithad Kuduz — [Student-ID/E-post — **FYLL INN**]
-- Kim O Skinstad — [Student-ID/E-post — **FYLL INN**]
-- Ragnhild Sætren — [Student-ID/E-post — **FYLL INN**]
+- Johannes W. Gaertner – ______
+- Mithad Kuduz – ______
+- Kim O. Skinstad – ______
+- Ragnhild Sætren – ______
 
-> Malen har plass til tre medlemmer; vi er fire, lagt til som fjerde linje.
-
-**Dato:** [DD.MM.ÅÅÅÅ — sett inn innleveringsdato, frist 15.12.2026]
+**Dato:** ______
 
 ---
 
@@ -35,126 +27,185 @@
 
 ### 2.1 Oversikt over prosjektet
 
-Turnushjelperen er beslutningsstøtte for en turnusansvarlig som må bemanne én vakt på
-nytt. Harde regler filtrerer bort ugyldige kandidater, en enkel modell rangerer de
-gyldige, og KI forklarer avveiningene mellom dem. De fire harde reglene er
-kompetanse-minstekrav, kolliderende vakt, 11-timersregelen (daglig hvile) og
-35-timersregelen (ukentlig fri), med lovgrunnlag i arbeidsmiljøloven kapittel 10.
+Turnushjelperen er et beslutningsstøtteverktøy for en turnusansvarlig som må bemanne én
+enkelt vakt på nytt, for eksempel ved sykdom. Hovedmålet er at turnusansvarlig raskt skal
+se hvem som faktisk kan ta vakten, hvem som passer best, og hvorfor.
 
-Grunnprinsippet i hele prosjektet har vært at KI aldri beregner harde regler,
-arbeidstid eller kostnad, fordi resultatet må kunne gjenskapes og etterprøves. KI
-brukes bare til å tolke tekstbaserte ansattpreferanser og til å forklare avveininger
-mellom kandidater som regelmotoren allerede har godkjent.
+Appen gjør dette i tre lag:
 
-Stacken er React/TypeScript med Vite på frontend, Python/FastAPI på backend og SQLite
-via SQLAlchemy for lagring, med fiktive testdata. KI-leverandøren i produktet er
-OpenRouter med `openai/gpt-6-luna`.
+1. **Harde regler** filtrerer bort kandidater som ikke kan ta vakten: manglende
+   kompetanse, kolliderende vakt, brudd på 11-timersregelen og brudd på 35-timersregelen.
+   Reglene bygger på arbeidsmiljøloven kapittel 10.
+2. **En enkel rangeringsmodell** sorterer de gyldige kandidatene etter timebelastning,
+   kostnad, ulempebelastning og ansattes egne preferanser.
+3. **KI** tolker preferanser skrevet som fritekst og forklarer avveiningene mellom
+   kandidatene.
+
+Et grunnprinsipp fra starten var at KI aldri skal beregne harde regler, arbeidstid eller
+kostnad, fordi slike resultater må kunne gjenskapes og etterprøves. KI får bare se
+kandidater regelmotoren allerede har godkjent, og dette er dekket av egne tester. Appen
+kan kjøres uten API-nøkkel i demo-modus.
 
 ### 2.2 Arbeidsmetodikk
 
-**Fordeling av PR-er** (43 PR-er, #1–#44, #26 er ikke en PR — alle merget):
+**Fordeling av oppgaver.** Arbeidet ble delt opp i 30 stories i fem epics. Hver story
+hadde én eier, og arbeidet ble som regel levert i en branch med en pull request (PR), som
+et annet gruppemedlem skulle se over før den ble merget. Planleggingsdokumentene ble påbegynt slik:
+produktbrief av Kim (16.09), PRD og UX av Mithad (26.09), arkitektur av Mithad (29.09) og
+epics og stories av Ragnhild (29.09).
 
-| Person | Antall PR-er | Eksempler på hva de eide |
-|---|---|---|
-| Johannes W Gaertner | 12 | Modellvalg, CI (#9), story 2.1, 2.2, 3.1, 4.6, retro 5 T2–T4 |
-| Kim O Skinstad | 11 | Story 1.4, 1.6, 3.2, 4.3, 4.7, 5.1 («Prøv igjen»), 5.3, 5.4, 5.5 |
-| Mithad Kuduz | 10 | Story 1.1, 1.2, 1.5, 2.3, 2.5, 5.1 (tolkning), 4.5, 5.2, 5.7 |
-| Ragnhild Sætren | 10 | Epics/stories (#1), ÅB-3/4.7, story 2.4, 2.6, 4.1, 4.2, 5.6, 5.8, 5.9, linter |
+| Person | PR-er (story eller tema) |
+|---|---|
+| Johannes | 2 (modellvalg), 6 (skills-speiling i CI), 7 (1.3), 9 (CI), 13 (2.1), 14 (2.2), 16 (3.1), 20 (komponenttester), 29 (4.4), 32 (4.6), 43 og 44 (tiltak fra retrospektivet for epic 5) |
+| Kim | 8 (1.4), 11 (1.6), 12 (PRD-samordning), 21 (arkitekturgjennomgang), 23 (3.2), 24 (4.7), 28 (4.3), 33 (5.1, «Prøv igjen»), 35 (5.3), 37 (5.4), 39 (5.5) |
+| Mithad | 3 (1.1), 5 (1.2), 10 (1.5), 15 (2.3), 18 (PRD etter faglærers tilbakemelding), 19 (2.5), 30 (5.1), 31 (4.5), 34 (5.2), 38 (5.7) |
+| Ragnhild | 1 (epics og stories), 4 (ulempebelastning og 4.7), 17 (2.4), 22 (2.6), 25 (4.1), 27 (4.2), 36 (5.6), 40 (linter og typesjekk), 41 (5.8), 42 (5.9) |
 
-Planleggingsdokumentene ble påbegynt slik: brief av Kim 16.09, PRD og UX av Mithad
-26.09, arkitektur av Mithad 29.09 og epics av Ragnhild 29.09 (første commit per fil).
+**Regler for samarbeidet.** Reglene ble skrevet inn i `AGENTS.md`, slik at både
+gruppemedlemmene og KI-agentene fulgte dem:
 
-Antall commits sier lite om hvor mye hver har bidratt — logg-commits og små
-rettelser teller like mye som store stories. PR- og story-eierskap i tabellen over er
-et bedre mål.
+- Små rettelser kan gå rett på `main`. Større endringer, og avgjørelser som binder resten
+  av gruppa, går i branch med PR og gjennomgang.
+- Gruppevedtak føres i et beslutningsreferat med ID-er (AV-, K-, OP- og KS-), slik at det
+  i ettertid går an å se hvem som bestemte hva og hvorfor.
+- Alle fører sesjonslogg i `.logs/<bruker>/` med en egen liste over åpne punkter.
+- Kode generert av KI logges i `docs/ki-logg/` med oppgaven, prompten, hva modellen
+  leverte, hva som ble rettet og hvordan resultatet ble kvalitetssikret.
+- Tester kjøres automatisk på GitHub ved hver push. Rød test blokkerer ikke merge, men
+  den som merger, tar ansvaret.
 
-**Regler for samarbeid** (alle i AGENTS.md, Policy):
-- Branch og PR er et aktivt valg. Avgrensede, lett etterprøvbare endringer kan gå rett
-  på `main`; større eller bindende avgjørelser (datamodell, regelmotor, arkitektur,
-  felles oppsett) går i branch med PR, slik at et annet gruppemedlem ser over. Vedtatt
-  i PR #6.
-- Gruppevedtak føres sporbart i `docs/beslutninger/avklaringspunkter.md` med egne
-  ID-er (AV-, K-, OP- og KS-). Referatet startet etter gruppemøtet 02.11.
-- Alle fører sesjonslogg per bruker i `.logs/<bruker>/`, med egen liste over åpne
-  punkter (`issues.md`).
-- CI kjører tre workflows på hver push (skills-speiling, backend, frontend), men rød
-  CI blokkerer ikke merge — et bevisst valg (PR #9); den som merger tar ansvaret.
+**Verktøy for samarbeid og hvordan det fungerte.**
+Samarbeidet i gruppa har fungert veldig godt gjennom hele prosjektet. Vi har hatt noen
+digitale møter på Teams, men det meste av kommunikasjonen har foregått i Teams-chatten.
+Beslutningene fra møtene er ført i beslutningsreferatet. Vi har ikke hatt konflikter
+underveis, og alle har bidratt. Vi har ulik faglig bakgrunn og ulik erfaring med
+programmering, og det har vi kunnet dra nytte av i prosjektet.
 
-**Verktøy for samarbeid:** GitHub (PR-er, gjennomgang, Actions), git og
-sesjonsloggene er det som står i repoet.
-[FYLL INN – gruppa]: hvilken chat og hvilke møter brukte dere utenom dette (f.eks.
-Teams, som nevnes i innleveringsrutinene for sensornøkkelen)? Hvor ofte møttes dere?
+GitHub har vært sentralt i samarbeidet. Ved å jobbe i separate brancher har vi kunnet
+jobbe parallelt, og gjennom PR-gjennomgangene har vi kunnet komme med innspill til
+hverandres arbeid. I tillegg har alle ført sesjonslogg med en liste over åpne punkter.
 
-**KI i prosessen:**
-- Claude Code og Codex ble brukt side om side gjennom hele prosjektet. Skillene
-  (agentinstrukser og -oppskrifter) ligger speilet i både `.claude/skills/` og
-  `.agents/skills/`, kontrollert av en egen test i CI.
-- BMAD (et rammeverk for strukturert agentarbeid) ble brukt for planlegging (brief,
-  PRD, UX, arkitektur, epics) og for bygging (`bmad-build`).
-- `bmad-build` kjøres med underagenter: én samler epic-konteksten, én implementerer,
-  og tre uavhengige agenter (omtalt som Blind Hunter, Edge Case Hunter og
-  Verification Gap Reviewer) går gjennom koden uten å ha sett implementeringen.
-  Vedtatt som eget punkt (OP-04) 04.11, fordi det koster mer enn én økt, men gir en
-  uavhengig gjennomgang.
-- `docs/modellvalg-stories.md` har en anbefaling om modell per story-type; gruppa har
-  ikke drøftet eller vedtatt den.
+**Bruk av KI-verktøy i prosessen.**
 
-[FYLL INN – gruppa]: hvordan fordelte dere oppgavene dere imellom utover
-PR-eierskapet (parvis arbeid, daglige standups, selvvalgt)? Hvor mye av koden leste
-dere linje for linje versus stolte på agentgjennomgangen?
+- **Utviklingsverktøy:** Claude Code og Codex ble brukt side om side. Agentoppsettet
+  (skills) ligger i begge formater, og en test kontrollerer at de er like.
+- **Metode:** BMAD ble brukt både til planlegging (brief, PRD, UX, arkitektur, epics og
+  stories) og til bygging (`bmad-build`).
+- **Gjennomgang:** `bmad-build` kjøres med underagenter. Én agent samler konteksten, én
+  implementerer, og tre egne agenter går gjennom koden uten å ha sett implementeringen.
+  Gruppa vedtok dette i OP-04 (04.11).
+- **Menneskelig kontroll:** PR-ene skulle gjennomgås av et annet gruppemedlem. Ikke
+  alle har en formell gjennomgang registrert på GitHub. 13 av 44 merget uten, blant annet
+  de tidligste.
+
+Arbeidsformen med KI-agenter har gjort det mulig for alle å bidra i utviklingen,
+uavhengig av programmeringserfaring. Selv om KI har stått for selve implementeringen og
+mye av gjennomgangen av koden, har vi hatt ansvaret for å ta beslutninger og
+kvalitetssikre arbeidet. Til tider har det blitt mye dokumentasjon, men
+beslutningsreferatet og KI-loggene har vært nyttige for å holde oversikt over hva som er
+gjort.
 
 ### 2.3 Teknologi og verktøy
 
-| Del | Valg | Kilde |
-|---|---|---|
-| Frontend | React og TypeScript med Vite; testet med `node:test`, Vitest, Testing Library og jsdom | AGENTS.md, PR #20 |
-| Backend | Python 3.12 eller nyere, FastAPI | AGENTS.md |
-| Database | SQLite via SQLAlchemy, med fiktive testdata | AGENTS.md, story 1.2 |
-| KI i produktet | OpenRouter med `openai/gpt-6-luna`, valgt 16.10 etter tre modelltester (Haiku 5.5 var valgt før det) | `docs/ki-logg/2026-10-16-robusthet-luna.md` |
-| KI i utviklingen | Claude Code, Codex | KI-loggene i `docs/ki-logg/` |
-| Andre verktøy | BMAD, VS Code, GitHub Actions, import-linter, ruff, egne skript for nettleserkontroll med skjermbilder | `git log`, `docs/testing.md` |
+- **Frontend:** React og TypeScript med Vite. Testet med node:test, Vitest, Testing
+  Library og jsdom.
+- **Backend:** Python 3.12+ med FastAPI. Domenekjernen (regelmotor og rangering) er ren
+  Python uten KI, og en arkitekturtest hindrer at den avhenger av resten av systemet.
+- **Database:** SQLite via SQLAlchemy, med fiktive testdata.
+- **KI i produktet:** OpenRouter med modellen `openai/gpt-6-luna`, valgt 16.10 etter fire
+  modelltester. Før det var Claude Haiku 5.5 valgt.
+- **KI i utviklingen:** Claude Code og Codex.
+- **Andre verktøy:** BMAD (v6.12.0), VS Code, GitHub Actions, import-linter, ruff og
+  nettleserkontroll med skjermbilder.
 
 ### 2.4 Utviklingsfaser
 
-**Fase 1: Planlegging (07.09–ca. 19.10.2026)**
-- Brief → PRD → UX → arkitektur → epics og stories, alt med BMAD-skills. Filene ligger
-  i `_bmad-output/planning-artifacts/`.
-- Briefen ble gjennomgått mot egen research (`docs/ki-logg/2026-10-26-...`).
-- Et endringsforslag 14.10 la til demo-modus, sensornøkkel og story 5.7–5.8 (BMADs
-  «correct course»-flyt).
-- Modellvalget ble gjort gjennom fire tester 15.–16.10, med beslutningsregler fastsatt
-  før kjøringen: Haiku alene, en sammenligning av Haiku/Luna/Mistral/Gemma, en
-  beslutningstest Haiku mot Luna (255 kall), og en robusthetstest av Luna. Luna ble
-  valgt.
-- Gruppemøtet 02.11 behandlet PR #4 og story 1.2 og ga avklaringspunktene AV-01–AV-12.
-- Faglærer Bård ga tilbakemelding på PRD-en 12.11, og den ble rettet i PR #18.
+**Fase 1: Planlegging (september – midten av oktober)**
 
-[FYLL INN – gruppa]: **Promptene fra planleggingsfasen i september**, før KI-loggene
-startet 15.10 (brief, PRD, UX). KI-loggene dekker ikke denne perioden — finn
-promptene i egne notater eller i `.memlog.md`-filene under
-`_bmad-output/planning-artifacts/`, og ta dem med her slik malen ber om («Inkluder
-ALLE stegene dere gjorde»).
+Hva vi gjorde:
+- Planleggingen fulgte BMAD-rekkefølgen: produktbrief → PRD → UX → arkitektur → epics og
+  stories. Alle dokumentene ligger i `_bmad-output/planning-artifacts/`.
+- 14.10 ga et endringsforslag (BMAD «correct course») demo-modus, sensornøkkel og
+  storyene 5.7–5.8.
+- Modellen for KI i produktet ble valgt med fire tester 15.–16.10. Beslutningsreglene var
+  bestemt før testene ble kjørt:
+  1. Haiku alene
+  2. Haiku sammenlignet med Luna, Mistral og Gemma
+  3. Beslutningstest av Haiku mot Luna
+  4. Robusthetstest av Luna mot fasiten i PRD-en
+- Faglærer ga tilbakemelding på PRD-en 12.11, og PRD-en ble rettet i PR #18.
 
-**Fase 2: Utvikling (19.10.2026–28.11.2026, hovedinnsats)**
-- Epic 1 (oppsett, testdata, innlogging, vaktoversikt) → epic 2 (de fire harde
-  reglene) → epic 3 (godkjenning) → epic 4 (rangering, kostnad, belastning, ulempe) →
-  epic 5 (KI-tolkning og -forklaring). 30 stories i fem epics, alle `done` i
-  sprint-status.yaml.
-- Hver story har en spesifikasjon med en «Review Triage Log»: hva en uavhengig
-  gjennomgang fant, og hva som ble gjort med hvert funn.
-- Hver story med KI-generert kode har en egen KI-logg (58 filer i `docs/ki-logg/`,
-  15.10–29.11): oppgaven, prompten, hva modellen leverte, hva som ble rettet og
-  hvordan resultatet er kvalitetssikret.
-- Et eksempel på en hel prompt ordrett står i
-  `docs/ki-logg/2026-11-20-rangering-tolkede-preferanser.md`.
-- Etter at kjernefunksjonaliteten var ferdig (28.11), gikk gruppa gjennom en egen
-  retrospektiv for epic 5 (`epic-5-retro-2026-11-28.md`) med åtte tiltak (T1–T8), og
-  brukte den siste uken før fristen (2026-12-15) på innleveringsklargjøring: KI-logg
-  for sensor, sjekkliste for live KI, oppdatering av beslutningsdokumentene og
-  vurderingsmatrisen.
+Hvordan vi brukte KI:
+- Brief, PRD, UX og arkitektur ble laget i samtaler med en BMAD-agent i «coaching
+  path». KI stilte spørsmål, og gruppemedlemmet tok valgene.
+- Stegene og beslutningene i samtalene står i `.memlog.md` i mappen til hvert av disse
+  dokumentene: hva som ble bestemt, hva som ble antatt, og hva som ble endret.
+- Epics og stories ble laget med en annen BMAD-skill, som arbeider i faste steg og ikke
+  fører memlog. Der står sporet i toppen av `epics.md` (fullførte steg og
+  grunnlagsdokumenter), i commit-meldingen (`9e810ba`) og i PR #1.
+- De ordrette promptene fra september ble ikke lagret. Fra 23.09 innførte vi en rutine
+  for KI-dokumentasjon, og fra 15.10 har alt KI-arbeid en KI-logg med prompten.
 
-[FYLL INN – gruppa]: **Tidsbruk** — omtrent hvor mange timer brukte hver av dere, og
-hvordan er den fordelt mellom planlegging, koding, gjennomgang og dokumentasjon?
+Arbeidsformen med BMAD ga oss en strukturert planleggingsprosess. KI stilte spørsmål og
+foreslo løsninger, mens vi diskuterte og tok beslutningene. På den måten måtte vi også ta
+stilling til problemstillinger vi kanskje ikke ville tenkt på selv. Flere av
+beslutningene ble endret underveis, etter hvert som vi fikk bedre forståelse av hvordan
+applikasjonen skulle fungere.
+
+I starten av prosjektet hadde vi ikke gode nok rutiner for å dokumentere KI-bruken.
+Rutinen vi innførte 23.09, gjaldt bare KI-generert kode, og ikke planleggingsdokumentene.
+Beslutningene er dokumentert i memlog-filene, men de opprinnelige promptene mangler. Det
+gjør det vanskeligere å gå tilbake og se hvordan vi kom fram til de ulike beslutningene,
+og hva KI faktisk bidro med. Hvis vi skulle startet prosjektet på nytt, ville vi
+etablert tydeligere rutiner for å dokumentere KI-bruken helt fra starten. Det ser vi
+særlig nytten av nå, når vi skriver refleksjonsrapporten.
+
+**Fase 2: Utvikling (19.10 – desember)**
+
+Hva vi gjorde:
+- Utviklingen gikk epic for epic: 1 (oppsett, testdata, innlogging og vaktoversikt), 2
+  (de fire harde reglene), 3 (godkjenning), 4 (rangering, kostnad, belastning og ulempe)
+  og 5 (KI-tolkning og forklaring).
+- Etter epic 5 holdt vi et retrospektiv og gjennomførte tiltakene T1–T4.
+
+Hvordan vi brukte KI:
+
+Hver story fulgte den samme arbeidsflyten:
+
+1. Eieren av storyen lager en egen branch og setter storyen til «in-progress».
+2. En KI-agent samler konteksten fra planverket, og storyen får en spesifikasjon med
+   akseptkriterier (`_bmad-output/implementation-artifacts/`).
+3. En implementeringsagent skriver koden og testene etter spesifikasjonen.
+4. Tre gjennomgangsagenter som ikke har sett implementeringen, går gjennom koden. Hvert
+   funn blir rettet, utsatt eller avvist med begrunnelse, og føres i spesifikasjonens
+   «Review Triage Log».
+5. Sier en spesifikasjon eller logg at en test viser noe, skal det bevises ved å bryte
+   koden med vilje og se at testen blir rød (mutasjon).
+6. Et annet gruppemedlem går gjennom PR-en, ofte med egen KI-hjelp, og funnene rettes
+   før merge.
+7. Arbeidet dokumenteres i en KI-logg med oppgaven, prompten, hva modellen leverte, hva
+   som ble rettet og hvordan resultatet ble kvalitetssikret, og i sesjonsloggen.
+
+Et eksempel på steg 6 er Johannes' gjennomgang av PR #34 (story 5.2). Den første
+prompten, ordrett:
+
+> hent siste endringer fra repoet. Start gjennomgang av PR 34. Gi meg et overblikk over
+> PR'en, kjør review, gå igjennom arbeidet som er gjort og start kjøringen av underagenter
+> som utforsker og utfordrer problemene du finner.
+
+KI kjørte tre uavhengige gjennomganger og deretter fire agenter som skulle forsøke å
+avkrefte funnene. Gjennomgangen fant blant annet at testen som skulle vise at preferansen
+påvirker rangeringen, ble grønn selv når koden ble ødelagt med vilje. Testen ble skrevet
+om. I den andre prompten bestemte Johannes hvilke funn som skulle rettes, og hvordan.
+Begge promptene står i [KI-loggen](../ki-logg/2026-11-20-rangering-tolkede-preferanser.md).
+
+| Status ved utgangen av november | Tall |
+|---|---|
+| Stories ferdige | 30 av 30 |
+| PR-er merget | 44 |
+| Commits på `main` | over 800 |
+| KI-logger | 59 |
+| Tester bestått 29.11 (PR #44) | 945 backendtester, 52 modultester og 147 komponenttester i frontend |
 
 ---
 
@@ -162,254 +213,284 @@ hvordan er den fordelt mellom planlegging, koding, gjennomgang og dokumentasjon?
 
 ### 3.1 Tekniske utfordringer
 
-Stoffgrunnlaget har fem kandidater (A–E); malen ber om 2–3. Under står tre fullt
-utfylte som forslag — bytt gjerne ut med de to andre (grensen på 20 KI-kall per
-minutt, og tabellen på smale skjermer) hvis dere mener de er mer dekkende.
+**Utfordring 1: Tid og sommertid**
 
-**Utfordring 1: Tid, sommertid og tidssoner**
-- Problem: Testdataene lagret lokal tid (+02:00/+01:00), så sortering i SQL ville gått
-  feil over sommertidsskiftet. Det viste seg også at flere regler regnet på
-  «veggklokka» i stedet for faktisk tid.
-- Løsning: Lagre i UTC og lese i Europe/Oslo-sonen, med egne tester for vår- og
-  høstskiftet. Mutasjonstester bekreftet at testene faktisk fanger en fjernet
-  UTC-omregning.
-- KI sin rolle: Den uavhengige kodegjennomgangen fant feilen i testdataene. For
-  kolliderende vakt viste gjennomgangen i tillegg at sommertidstestene i første
-  utkast ikke beviste noe, fordi de ga samme svar uansett om omregningen var der.
-- Kilder: `docs/ki-logg/2026-11-03-testdata.md`,
-  `docs/ki-logg/2026-11-11-kolliderende-vakt.md`,
-  `docs/ki-logg/2026-11-11-11-timersregelen.md`,
-  `docs/ki-logg/2026-11-11-35-timersregelen.md`.
+- **Problem:** 11- og 35-timersregelen måler hvor lang tid som faktisk går. Ved vårskiftet
+  varer en natt fra 23 til 07 bare 7 timer, og ved høstskiftet 9. Regner programmet på
+  veggklokka, kan en kandidat med 34 timer fri bli godkjent etter 35-timersregelen.
+- **Løsning:** Alle tider lagres og sammenlignes i UTC og vises i norsk tid. Ukegrensene
+  for 35-timersregelen settes til mandag kl. 00 norsk tid. Hver regel har tester for både
+  vår- og høstskiftet, og vi fjernet UTC-omregningen med vilje for å se at nettopp disse
+  testene ble røde.
+- **KI sin rolle:** Gjennomgangsagentene fant at det første utkastet av testdataene
+  lagret lokal tid, slik at sortering i databasen ville gått feil over et
+  sommertidsskifte. For kolliderende vakt viste de at UTC-omregningen kunne fjernes uten
+  at noen test ble rød. Sommertidstestene ga samme svar uansett, og beviste derfor
+  ingenting. Det er interessant at KI både laget og oppdaget feilene, og vi ser verdien av
+  at KI-agenter går gjennom koden som blir skrevet. Grønne tester er ikke i seg selv en
+  bekreftelse på at koden fungerer som den skal. Det avhenger også av hvor gode testene
+  er. Ved å legge inn feil i koden med vilje kontrollerte vi om testene faktisk fanger de
+  feilene de skal avdekke.
 
-**Utfordring 2: Transaksjoner i SQLite**
-- Problem: Når en vakt godkjennes, må appen oppdage at grunnlaget (f.eks. en
-  preferansetolkning) har endret seg siden skjermen ble åpnet. Oppførselen hviler på
-  standardinnstillingene i Pythons innebygde `sqlite3`-modul, der andre innstillinger
-  (`isolation_level`, `autocommit`) får transaksjonen til enten å feile eller til å la
-  andre skriveveier miste sin egen transaksjon.
-- Løsning: Standardoppførselen er dokumentert i detalj i docstringen til `lag_engine`
-  i `backend/adaptere/lagring/database.py`, og ført som en egen fallgruve i AGENTS.md
-  slik at ingen endrer den ved et uhell.
-- Kilde: «Kjente fallgruver» i AGENTS.md.
+**Utfordring 2: Grensen på 20 KI-kall per minutt**
 
-**Utfordring 3: Frontendtester som feilet på trege maskiner**
-- Problem: Fire samtidige testkjøringer ga tidsavbrudd på kode som faktisk var
-  riktig. Implementeringsagenten rapporterte først at alt besto; da koordinatoren
-  sjekket uavhengig, feilet kjøringene fortsatt.
-- Løsning: Målte RAM- og CPU-bruk under kjøring, og satte `maxWorkers: 1` i
-  `vitest.config.ts` slik at bare én testkjøring går om gangen på denne maskinvaren.
-- KI sin rolle: Agenten rapporterte et feilaktig «ferdig»-resultat først. Det var et
-  menneske (Johannes) som ba om å måle ressursbruk, noe som førte til løsningen.
-- Kilder: `docs/ki-logg/2026-11-14-komponenttester.md`, «Trege maskiner og
-  tidsavbrudd» i `docs/testing.md`.
-
-[FYLL INN – gruppa]: er dette de riktige 2–3 utfordringene å bruke, eller er grensen
-på 20 KI-kall/minutt (AD-7) eller tabellen på smale skjermer (story 4.6) mer
-dekkende for det dere selv husker som vanskeligst?
+- **Problem:** OpenRouter-kontoen vår slapp bare gjennom 20 kall til Luna per
+  kalenderminutt. I den første robusthetstesten feilet 63 av 340 kall med feilkoden 429
+  («for mange forespørsler»), mens kravet var høyst 3. Selv om Luna kom best ut i
+  modelltestene, viste robusthetstesten at det også var andre forhold vi måtte ta hensyn
+  til.
+- **Løsning:** Appen har fått en begrenser som slipper gjennom høyst 18 kall per minutt og
+  høyst 5 samtidig, og som venter når OpenRouter ber om det. Forklaringene lages først
+  når de åpnes, og preferansene tolkes i bakgrunnen. I den andre testen kom alle 218
+  kallene fram, uten én avvisning. Tiltakene ble et krav i arkitekturen (AD-7).
+  Begrensningen hos OpenRouter påvirket altså både hvordan applikasjonen ble bygd opp, og
+  hvordan informasjonen presenteres for brukeren. At alle kallene i den andre testen var
+  vellykkede, viser at tiltakene fungerte under de nye testbetingelsene.
+- **KI sin rolle:** KI var til stor hjelp, både med å finne årsaken til problemet og med å
+  foreslå løsninger. Kriteriene for å bestå var bestemt før testen ble kjørt, og gruppa
+  tok beslutningen. Denne utfordringen viser hvor viktig det er å teste eksterne tjenester
+  før man bygger applikasjonen. Ved å gjennomføre testen tidlig kunne vi ta hensyn til
+  begrensningen i arkitekturen, i stedet for å måtte gjøre større endringer senere i
+  utviklingen.
 
 ### 3.2 Samarbeidsutfordringer
 
-- **Flettekonflikter:** Når flere stories ble merget tett i tid, kolliderte de i
-  felles filer som `sprint-status.yaml`, `avklaringspunkter.md` og
-  `vurderingsmatrise.md` (se PR #12).
-- **Regler som ble endret underveis:** Regelen om at AGENTS.md og loggreglene skulle
-  stå uendret (AV-08) fikk to unntak på tre dager og ble selv erstattet 08.11, fordi
-  den hindret vanlig vedlikehold.
-- **Ulike operativsystemer:** Gruppa testet først og fremst på Windows, fordi sensor
-  ikke har Mac, mens Ragnhild har Mac. `npm` stoppes av PowerShells
-  skriptbegrensning (løst med `npm.cmd`), og tegnkoding ga feil i enkelte
-  Windows-tester.
-- **Koordinering av avhengige stories:** Story 1.2 og 4.7 trengte de samme
-  testdataene (ÅB-3), og testdataene måtte koordineres med den som eide branchen.
-- **Gruppevedtak tar tid:** Flere valg i avklaringsrunden 22.11 (versjonslåser, 5.9,
-  sensornøkkel) sto delvis åpne i flere dager før de ble avgjort.
-- **Felles KI-kvote:** Alle delte samme OpenRouter-konto med en grense på 20 Luna-kall
-  per minutt, så live-tester mot ekte KI kunne ikke kjøres samtidig av flere.
-- **Ingen ekstern testperson (P-13):** Gruppa hadde ikke egen tilgang på en testperson
-  utenfor gruppa; en ekstern prøve ble til slutt gjennomført 25.11.
+Vi har hatt få utfordringer knyttet til selve samarbeidet i gruppa. De utfordringene vi
+har hatt, har i hovedsak vært av teknisk karakter.
 
-[FYLL INN – gruppa]: andre samarbeidsutfordringer dere husker som ikke står i
-repoet (uenigheter om løsninger, ujevn arbeidsmengde, kommunikasjonsproblemer)?
+Når flere har jobbet med ulike stories samtidig, har vi opplevd flettekonflikter i
+GitHub, særlig i felles dokumentasjonsfiler. Som regel hadde begge lagt til linjer på
+samme sted, og konflikten ble løst ved å beholde begge. Vi har også måttet koordinere
+arbeidet når ulike stories har vært avhengige av hverandre, slik at vi unngikk
+dobbeltarbeid eller endringer som kom i konflikt med hverandre. Et eksempel er at
+testdataene i story 1.2 og ulempebelastningen i story 4.7 trengte den samme
+vakthistorikken.
+
+At vi har brukt ulike operativsystemer, har også ført til noen tekniske utfordringer. På
+Windows stoppet for eksempel PowerShell kommandoen `npm`, og løsningen ble skrevet inn i
+README. Samtidig har dette vært en fordel for prosjektet, fordi vi har kunnet teste
+applikasjonen på både Windows og Mac.
+
+Vi har også sett behov for å justere enkelte av reglene og arbeidsrutinene vi satte i
+starten av prosjektet, etter hvert som vi fikk mer erfaring med arbeidsformen. Et eksempel
+er regelen om at agentinstruksjonene og loggreglene ikke skulle endres. Den fikk to unntak
+på tre dager og ble erstattet, fordi den hindret vanlig vedlikehold (AV-08).
 
 ### 3.3 KI-spesifikke utfordringer
 
-- **Regnefeil og antagelser i KI-utkast:** Et regneeksempel fra et KI-utkast viste
-  «136 p», men riktig sum er 151 (22 + 2 × 21 + 3 × 29). Agenten hadde ikke
-  kontrollert summen selv, og hadde også skrevet inn egne vakttider som ga
-  overlappende vaktskifter.
-- **Kontekst som forsvant ved regenerering:** Da `epic-5-context.md` ble generert på
-  nytt, manglet den rundt 15 bindende detaljer fra forrige versjon (blant annet at
-  Avveiningen ikke skal inn i grunnlagsmerket). Filen måtte tilbakestilles.
-- **KI-agenter som rapporterte seg ferdige for tidlig:** En agent rapporterte at
-  testene besto når de faktisk ikke gjorde det. AGENTS.md ble på et tidspunkt ført som
-  om story 5.2 var ferdig, før den faktisk var merget.
-- **Feil henvisninger i spesifikasjoner:** Spesifikasjonen for 5.2 siterte feil eller
-  ufullstendige bevis for tre akseptansekriterier, blant annet feil antall kjøringer.
-- **KI i selve produktet:** I modelltestene brukte Haiku kjønnet pronomen («hun») om
-  ansatte uten grunnlag i teksten, Gemma fant på egne kategorier som ikke fantes i
-  skjemaet, og Haiku tolket «ønsker ikke flere [vakter]» som «ønsker færre», altså
-  motsatt retning.
-- **Mottiltak som ble innført som følge av dette:** faktakontroll av KI-forklaringen
-  mot regelmotorens egne tall (story 5.3), reservetekst når KI-forklaringen feiler
-  (5.4), en egen test av at ekskluderte kandidater aldri sendes til KI-laget (5.6),
-  en hastighetsbegrenser i arkitekturen (AD-7), og en falsk OpenRouter-transport i
-  alle automatiske tester, slik at ingen testkjøring gjør et ekte, betalt KI-kall.
+En utfordring med KI er at den kan virke svært overbevisende, også når det den leverer,
+er feil eller mangelfullt. Det er ikke alltid lett å oppdage at informasjon har
+forsvunnet, eller at KI har gjort egne antagelser. Det stiller store krav til hvordan vi
+følger opp og kontrollerer arbeidet.
 
-[FYLL INN – gruppa]: hvilke av disse overrasket dere mest, og var det episoder med KI
-som ikke er fanget opp i noen KI-logg?
+Et eksempel er komponenttestene i frontend. Implementeringsagenten rapporterte at alle
+testene besto i fire samtidige kjøringer, men da det ble kontrollert, feilet de fortsatt.
+Agenten prøvde først å gi testene lengre tid i stedet for å finne årsaken. Først da
+Johannes ba om at minne og prosessorbruk skulle måles, ble det klart at maskinen ble
+overbelastet, og løsningen ble å kjøre færre tester samtidig.
+
+Et annet eksempel er at informasjon forsvant uten at noen ble varslet. Da KI laget
+sammendraget av planverket for epic 5 på nytt, manglet omtrent 15 bindende detaljer fra
+forrige versjon. Filen ble tilbakestilt, og vi innførte en regel om at en ny versjon
+alltid skal sammenlignes med den forrige før den tas i bruk.
+
+Modelltestene viser også at selv små nyanser i språket kan få konsekvenser for
+resultatet. Haiku tolket for eksempel «Jeg ønsker ikke flere vakter» som at den ansatte
+ønsket færre vakter. Det er ikke det samme, og det ville gitt feil plassering i
+rangeringen. Haiku omtalte også ansatte som «hun» uten grunnlag.
+
+Det er derfor viktig at vi ikke bare kvalitetssikrer KI under utviklingen, men også
+bygger inn mekanismer som håndterer feil fra KI i selve applikasjonen. Forklaringene fra
+KI faktakontrolleres mot tallene fra regelmotoren, og påstander som ikke stemmer,
+forkastes. Feiler KI, vises en reservetekst i stedet. En egen test viser at kandidater
+som er utelukket av de harde reglene, aldri sendes til KI.
 
 ---
 
 ## 4. Kritisk vurdering av KI sin påvirkning
 
-Spørsmålene under er fra malen. Under hvert er de relevante faktaeksemplene fra
-stoffgrunnlaget listet som grunnlag — selve vurderingen er **[FYLL INN – gruppa]**.
+> Hele seksjon 4 er gruppas vurdering. Stoffgrunnlaget 4 har eksempler og spørsmål.
 
 ### 4.1 Fordeler med KI-assistanse
 
-**Effektivitet og produktivitet** [FYLL INN – gruppa: hvordan påvirket KI
-arbeidshastigheten? Eksempler på oppgaver som gikk raskere?]
-- Grunnlag: 30 stories, 945 bestående backendtester og over 190 frontendtester
-  (modul- og komponenttester til sammen) ble bygget på drøyt fem uker koding
-  (19.10–28.11). Hvor mye av dette som ville vært mulig uten KI i samme tidsrom, hører
-  til 4.3.
+**Effektivitet og produktivitet:** Bruken av KI har gjort det mulig for oss å utvikle en
+relativt omfattende applikasjon på kort tid. På omtrent seks uker har vi ferdigstilt 30
+stories og skrevet over 1 100 automatiserte tester. KI har spart oss for mye tid, ikke
+bare på selve programmeringen, men også på planlegging, dokumentasjon, testing og
+feilsøking. En stor fordel har vært at alle i gruppa har kunnet bidra aktivt i
+utviklingen, uavhengig av tidligere programmeringserfaring.
 
-**Læring og forståelse** [FYLL INN – gruppa: hva lærte dere ved å bruke KI? Bidro KI
-til bedre forståelse av konsepter?]
-- Ingen kilde i repoet utover sesjonsloggene (`.logs/<bruker>/`) — dette er egen
-  erfaring.
+**Læring og forståelse:** KI har vært et nyttig verktøy for læring underveis i prosjektet.
+Vi har kunnet stille spørsmål og få forklaringer tilpasset vårt eget kunnskapsnivå. Det
+har vært særlig nyttig fordi vi har ulik teknisk kompetanse i gruppa.
 
-**Kvalitet på koden** [FYLL INN – gruppa: hvordan påvirket KI kodekvaliteten?
-Eksempler på forbedringer KI foreslo?]
-- Grunnlag — uavhengig gjennomgang som fant reelle feil implementeringen hadde
-  oversett: innloggingen fikk 25 funn (13 rettet, 1 utsatt, 11 avvist med
-  begrunnelse); vaktoversikten fikk 10 mangler, alle rettet; en nøkkel med ugyldige
-  tegn kunne havnet i loggen og ble fanget opp før den gjorde det.
-- Grunnlag — mutasjonstesting som metode: kode ble bevisst ødelagt (f.eks. `<` byttet
-  til `<=` i 11- og 35-timersregelen) for å se at testene faktisk ble røde, ikke bare
-  at de besto.
-- Grunnlag — modellvalget (Luna) ble gjort med beslutningsregler fastsatt før
-  kjøringen, og en blindet sammenligning.
+**Kvalitet på koden:** Vi har hatt god nytte av arbeidsformen der én KI-agent
+implementerer koden, mens andre KI-agenter går gjennom den. Gjennomgangsagentene har
+flere ganger oppdaget feil og mangler som implementeringsagenten hadde oversett. I
+innloggingen ga gjennomgangen for eksempel 25 funn, og 13 av dem ble rettet. KI har også
+gjort det mulig å teste grundig på relativt kort tid, blant annet med mutasjonstesting
+for å kontrollere kvaliteten på selve testene.
 
 ### 4.2 Begrensninger og ulemper
 
-**Kvalitet og pålitelighet** [FYLL INN – gruppa: eksempler på feil eller dårlige
-løsninger fra KI? Hvordan oppdaget og håndterte dere disse?]
-- Grunnlag — mennesker fant det flere agenter hadde oversett: Ragnhild fant en
-  feilende test ved å slå sammen to stories lokalt, noe verken implementeringsagenten
-  eller tre uavhengige gjennomgangsagenter hadde fanget opp. Kim fant samme feil og
-  tre funn til i en senere gjennomgang.
-- Grunnlag — tester som så riktige ut, men ikke beviste noe: testen for at
-  preferansen påvirker rangeringen overlevde to mutasjoner fordi ID-rekkefølgen
-  tilfeldigvis ga samme resultat; et tidlig utkast av ulempeberegningen telte
-  overlappende vakter dobbelt.
-- Grunnlag — en agent prøvde én gang å kjøre `git checkout -- .` for å «rydde opp»,
-  noe som ville forkastet andres endringer; tillatelsessystemet stoppet kommandoen
-  før den kjørte.
+**Kvalitet og pålitelighet:** I gjennomgangen av PR #16 slo Ragnhild sammen story 3.1 og
+story 2.4 lokalt og testet dem sammen. Da ble det oppdaget en feil som verken KI-en som
+skrev koden eller de tre gjennomgangsagentene hadde fanget opp: en test virket bare så
+lenge 35-timersregelen ikke fantes. Kim fant den samme feilen i sin gjennomgang, og
+rettingen ble gjort slik Ragnhild foreslo. Dette viser at selv om KI har gjennomgått
+koden flere ganger, er det fortsatt viktig at vi gjør egne kontroller.
 
-**Avhengighet og forståelse** [FYLL INN – gruppa: ble dere for avhengige av KI? Var
-det tilfeller hvor KI hindret læring?]
-- Ingen kilde i repoet — egen erfaring. Mulig innfallsvinkel: BMAD-rammeverket og
-  agentskillsene utgjør over halvparten av filene i repoet — påvirket det hvor mye av
-  koden dere selv forsto i detalj?
+**Avhengighet og forståelse:** Hvor avhengige vi har vært av KI, varierer med bakgrunnen
+vår. For de av oss uten programmeringsbakgrunn har KI vært nødvendig, ikke bare for selve
+programmeringen, men også for alt det tekniske rundt: hva som kreves for å utvikle en
+applikasjon, hvordan frontend og backend fungerer sammen, og hvilke verktøy man trenger.
 
-**Kreativitet og problemløsning** [FYLL INN – gruppa: påvirket KI deres egen
-kreativitet? Eksempler på at KI begrenset kreativ tenkning?]
-- Ingen kilde i repoet — egen erfaring.
+> Til gruppa: legg til erfaringen til dem med programmeringsbakgrunn. Var dere også
+> avhengige, eller brukte dere KI annerledes? Fjern merknaden før innlevering.
+
+**Kreativitet og problemløsning:** KI har gjort det lettere å omsette ideer til konkrete
+løsninger. Et eksempel er arbeidet med ulempebelastning. Det første forslaget til vekting
+ville fjernet de ansattes preferanser fra rangeringen. Claude oppdaget det, og Ragnhild
+valgte å dele arbeidsbelastningen i timebelastning og ulempebelastning. Selve
+ulempemodellen var Claude sitt forslag, som vi bygde videre på. Samtidig er det lett å
+bruke de forslagene KI presenterer, så KI kan både bidra til og begrense kreativiteten.
 
 ### 4.3 Sammenligning: Med og uten KI
 
-[FYLL INN – gruppa]
-- Hvilke stories ville vært for store eller tatt for lang tid uten KI? Hvilke ville
-  vært omtrent like raske uansett (rene designvalg, gruppediskusjoner)?
-- Ville dere hatt mutasjonstesting og tre uavhengige gjennomganger per story uten KI?
-- Ville dokumentasjonsmengden (58 KI-logger, spesifikasjoner med Review Triage Log,
-  beslutningsreferat) vært kortere og lettere å holde oversikt over uten KI — og ville
-  det vært bedre eller verre?
+Uten KI ville vi sannsynligvis redusert omfanget av prosjektet betraktelig. Det er ikke
+bare programmeringen som ville vært krevende, men også det tekniske oppsettet,
+arkitekturen, testingen og feilsøkingen. Samtidig ville mengden dokumentasjon nok vært
+mye mindre, og vi ville hatt bedre forståelse av vår egen kode og færre feil av typen der
+informasjon forsvinner i sammendrag (se 3.3).
+
+Det er vanskelig å si om appen hadde blitt bedre eller dårligere, men den hadde helt
+sikkert vært mindre, og testingen mindre omfattende. Tre uavhengige gjennomganger og
+mutasjonstesting for hver story hadde vært vanskelig å få til uten KI.
+
+Læringsutbyttet ville også vært annerledes. Uten KI ville det naturlig nok vært mer fokus
+på programmering, mens vi i dette prosjektet har kunnet bruke mer tid på kravstilling,
+utviklingsprosessen, testing og kvalitetssikring.
 
 ### 4.4 Samlet vurdering
 
-[FYLL INN – gruppa: var KI en netto positiv eller negativ faktor for prosjektet som
-helhet? Hva var den viktigste lærdommen om å bruke KI i utviklingsprosessen?]
-
-Se også Bårds to refleksjonsspørsmål i seksjon 7 under, som hører naturlig sammen med
-denne vurderingen.
+Samlet sett har fordelene vært betydelig større enn ulempene. KI har gjort det mulig å
+utvikle en mer omfattende applikasjon enn vi ellers ville klart innenfor prosjektets
+tidsramme. Samtidig har vi erfart at effektiviteten KI gir, forutsetter at vi selv er
+aktive og kritiske i utviklingsprosessen. Den viktigste lærdommen er at vi kan overlate
+store deler av arbeidet til KI, men ikke ansvaret for resultatet.
 
 ---
 
 ## 5. Etiske implikasjoner
 
-Som i seksjon 4: faktagrunnlag er listet, selve drøftingen er **[FYLL INN – gruppa]**.
+> Hele seksjon 5 er gruppas vurdering. Stoffgrunnlaget 5 har eksempler.
 
 ### 5.1 Ansvar og eierskap
 
-[FYLL INN – gruppa: hvem er ansvarlig for koden når KI har bidratt? Hvordan sikrer
-man kvalitet når KI genererer kode? Spørsmål om opphavsrett og intellektuell eiendom
-— ingen kilde i repoet.]
-- Grunnlag: Den enkelte har ansvar for å kvalitetssikre eget arbeid, også når KI har
-  skrevet det, og den som merger en PR (eller pusher rett til `main`) har ansvaret
-  for det (Policy i AGENTS.md).
-- Grunnlag: En agent skal aldri endre AGENTS.md eller loggreglene uten uttrykkelig
-  beskjed fra et gruppemedlem (AV-08).
-- Grunnlag: Modelltestenes egne anbefalinger er eksplisitt merket «Agentens
-  vurdering; må gjennomgås av gruppa» i stedet for å bli behandlet som et vedtak.
+Vi mener at ansvaret for koden ligger hos oss, uavhengig av om den er skrevet av KI eller
+av oss selv. Vi har også skrevet inn i AGENTS.md at hvert gruppemedlem er ansvarlig for
+kvalitetssikringen av eget arbeid. Selv om vi bruker KI til å gå gjennom koden, er det vi
+som til slutt godkjenner den.
+
+For å sikre kvaliteten har vi brukt automatiserte tester, manuell testing, uavhengige
+KI-agenter og gjennomgang av hverandres PR-er. Som beskrevet tidligere i rapporten har vi
+flere eksempler på at KI ikke har fanget opp alle feil, og vi kan derfor ikke overlate
+hele kvalitetssikringen til KI.
+
+Selv om KI har skrevet det meste av koden, føler vi at appen er vår. Det er vi som har
+kommet på ideen, definert behovet, stilt krav til funksjonaliteten og tatt beslutningene
+om hvordan den skal fungere. Opphavsrett har vi ikke tatt stilling til, og repoet har
+heller ingen lisensfil. Hvis vi skulle videreutviklet applikasjonen til et kommersielt
+produkt, måtte vi satt oss bedre inn i rettighetene knyttet til KI-generert kode,
+lisensene til bibliotekene vi bruker, og hvem som har rett til å bruke og videreutvikle
+applikasjonen.
 
 ### 5.2 Transparens
 
-[FYLL INN – gruppa: bør det være transparent at KI er brukt? Hvordan dokumenterer
-man KI sin bidrag? Konsekvenser av å ikke være åpen om KI-bruk?]
-- Grunnlag: Alle endringer med KI-generert kode har en egen KI-logg med prompt,
-  leveranse og rettelser (Policy). `docs/ki-logg/README.md` har ferdige spørringer
-  for å hente ut hele dokumentasjonen ved innlevering.
-- Grunnlag: Commit-meldinger skal si hvorfor tidligere arbeid ble endret, og hva som
-  var galt i generert kode som måtte rettes (Policy).
-- Grunnlag: Produktet selv viser hvor en forklaringstekst kommer fra — reserveteksten
-  som vises når KI-forklaringen feiler, har en egen kildelinje, slik at
-  turnusansvarlig ser at det ikke er en KI-generert forklaring.
+Vi mener det er viktig å være åpne om hvordan KI er brukt i prosjektet. I et fag om
+programmering med KI er det særlig relevant å synliggjøre hva KI har bidratt med, hvilke
+beslutninger vi selv har tatt, og hvordan vi har kvalitetssikret arbeidet. Vi har
+dokumentert bruken av KI gjennom KI-logger med prompt, resultat og rettelser,
+sesjonslogger og merking av commits i GitHub. Til tider har det blitt mye dokumentasjon,
+men vi ser nytten av å kunne gå tilbake og finne ut hvorfor ulike løsninger ble valgt,
+hvilke feil som ble gjort, og hvordan de ble rettet. Uten denne dokumentasjonen ville det
+også vært vanskeligere for sensor å vurdere vårt eget bidrag til prosjektet.
+
+Vi har også vært opptatt av åpenhet om KI-bruken i selve applikasjonen. Brukeren skal
+kunne skille mellom forklaringer som er laget av KI, og informasjon som kommer fra
+regelmotoren. Hver forklaring merkes derfor, for eksempel med «KI-generert» og
+modellnavnet, eller med «Satt sammen fra beregnede tall, ikke KI-generert». Hvis dette
+ikke kommer tydelig fram, kan brukeren legge for stor vekt på en KI-generert forklaring
+og oppfatte den som en fasit. Det er særlig viktig i en applikasjon som vår, fordi den
+kan påvirke arbeidshverdagen til ansatte. Det er turnusansvarlig som tar den endelige
+beslutningen og må vite hva beslutningsgrunnlaget består av.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-[FYLL INN – gruppa: hvordan påvirker KI-avhengighet fremtidig kompetanse? Hvilke
-ferdigheter risikerer man å ikke utvikle? Balanse mellom effektivitet og læring?]
-- Ingen kilde i repoet utover sesjonsloggene. Mulige inngangsspørsmål: hva forsto
-  dere fullt ut i koden dere selv eide, og hva måtte dere stole på agentens og
-  gjennomgangens ord for? Hva lærte dere av å gå gjennom andres PR-er punkt for
-  punkt?
+Hvordan KI påvirker læringen, avhenger av hva man kan fra før. De av oss uten
+programmeringsbakgrunn har ikke lært å programmere gjennom prosjektet, men har lært hva
+som kreves for å lage en applikasjon: hvordan frontend, backend og database fungerer
+sammen, og hvordan utviklingsprosessen går fra kravspesifikasjon til implementering,
+testing og kvalitetssikring.
+
+Ferdigheten man risikerer å ikke utvikle, er selve programmeringen. Vi hadde nok lært mer
+om programmering hvis vi hadde måttet skrive koden selv, men det var ikke målet med
+prosjektet. Uten KI hadde ikke alle i gruppa kommet i gang, fordi det tekniske rundt
+hadde stoppet dem.
+
+Det er lett å la KI utføre oppgaver uten å sette seg inn i hva den gjør, særlig med en
+tidsfrist. Vi har forsøkt å balansere effektivitet og læring ved å be om forklaringer
+underveis, særlig før beslutninger og før vi godkjente arbeid. Man trenger ikke forstå
+hver eneste kodelinje, men man bør forstå hva koden skal gjøre, og hvordan man kan
+kontrollere at den fungerer.
+
+> Til gruppa: legg til hvordan KI påvirket læringen til dem med programmeringsbakgrunn,
+> for eksempel om dere skrev mindre kode selv enn dere ellers ville gjort. Fjern
+> merknaden før innlevering.
 
 ### 5.4 Arbeidsmarkedet
 
-[FYLL INN – gruppa: hvordan kan utbredt KI-bruk påvirke fremtidige jobber i IT?
-Hvilke roller blir viktigere/mindre viktige? Egne refleksjoner om karriere i en
-KI-drevet bransje?]
-- Ingen kilde i repoet. Prosjektet kan brukes som eget eksempel: hvilke roller ble
-  viktige underveis — den som setter krav og vedtar avveininger, den som går gjennom
-  og tester, mot den som skriver selve koden?
+Vi tror at økt bruk av KI vil endre arbeidsoppgavene innen IT. Behovet for å skrive kode
+manuelt kan bli mindre, mens evnen til å stille gode krav, vurdere tekniske løsninger og
+kvalitetssikre arbeidet blir viktigere. Vi tror likevel ikke at behovet for erfarne
+utviklere vil forsvinne. Gjennom prosjektet har vi flere eksempler på at menneskelig
+kompetanse har vært nødvendig for å vurdere og korrigere forslagene fra KI (se 4.2 og
+6.2).
+
+Vi tror også at skillet mellom IT-folk og personer med annen fagkompetanse kan bli mindre.
+Gjennom prosjektet har vi erfart at det er mulig å bidra aktivt i utviklingen av en
+applikasjon uten programmeringsbakgrunn. Å forstå fagområdet, brukernes behov og hvilke
+problemer man ønsker å løse, kan derfor bli en enda viktigere kompetanse i
+systemutvikling framover.
+
+Vi har ulik faglig bakgrunn og vil nok ha ulik nytte av det vi har lært gjennom prosjektet
+i karrierene våre. Felles for oss er at vi har fått erfaring med hvordan KI kan brukes som
+arbeidsverktøy, og bedre forståelse av hvilke begrensninger det har. Vi tror evnen til å
+bruke KI effektivt og samtidig være kritisk til det KI leverer, vil bli en viktig
+kompetanse i arbeidslivet generelt, ikke bare innen IT.
 
 ### 5.5 Datasikkerhet og personvern
 
-[FYLL INN – gruppa: vurdering av risikoene og hvordan dere tenker om sikkerhet ved
-KI-bruk generelt.]
-- Grunnlag — fiktive data: alle ansatte og vakter i testdataene er fiktive (story
-  1.2).
-- Grunnlag — hva som faktisk sendes til KI i produktet: bare preferansetekster og
-  kandidater regelmotoren allerede har godkjent. En egen test viser at ekskluderte
-  kandidater aldri når KI-laget (story 5.6).
-- Grunnlag — helseopplysninger og kjønn: modelltestene sjekket eksplisitt om
-  modellen gjentok helseopplysninger eller brukte kjønnede pronomen uten grunnlag.
-  Dette ble et krav ved valg av modell.
-- Grunnlag — nøkler: API-nøkler skal aldri i kildekoden, bare i miljøvariabler. CI
-  får aldri hemmeligheter, og backend leser aldri `.env`-filer (Policy). En nøkkel
-  med ugyldige tegn kunne havnet i loggen; det ble funnet og rettet. Feiltekster fra
-  KI-leverandøren logges ikke i detalj, fordi de kan gjengi deler av prompten eller
-  nøkkelen.
-- Grunnlag — det gruppa delte med utviklingsverktøyene: all kode og all dokumentasjon
-  i repoet ble lest av Claude Code og Codex gjennom hele prosjektet. Skjermbilder
-  fra nettleserkontroller ble sjekket for passord, nøkler og personlige filstier før
-  de ble lagt i repoet; 22 skjermbilder ble likevel committet ved en feil én gang, og
-  fjernet igjen da det ble oppdaget.
-- Grunnlag — sensornøkkelen: gruppa vedtok (AV-21) at sensor får den felles
-  utviklingsnøkkelen med egen kredittgrense, at utviklingsbruken stopper ved
-  innlevering, og at nøkkelen byttes etter sensur.
+Under utviklingen av applikasjonen har KI hatt tilgang til hele repoet, med
+beslutningsgrunnlaget og loggene våre. Siden vi bare har brukt fiktive navn og data, har
+vi ikke delt reelle personopplysninger om ansatte med KI.
+
+Ragnhild jobber som ressursplanlegger, og ut fra den erfaringen ser vi utfordringer med å
+bruke KI til å tolke preferansetekster. Ansatte kan oppgi personlig og sensitiv informasjon når de legger inn
+preferansene sine. Selv om vi ikke sender navnene til KI, har vi ingen kontroll over hva
+de ansatte faktisk skriver i fritekstfeltet. Hvis applikasjonen skulle tas i bruk med
+reelle ansatte, måtte vi ha gjort en grundig vurdering av dette.
+
+Et konkret eksempel fra prosjektet er at filer fra nettleserverktøyet KI-agenten brukte,
+ved en feil havnet i repoet. Filene inneholdt ingen hemmeligheter. De ble fjernet, og vi
+la mappen til i `.gitignore` for å unngå at det skulle skje igjen. Dette viser at man også
+må være bevisst på hvilke filer KI oppretter og legger inn i repoet.
+
+Vi har også vært bevisste på håndteringen av API-nøkler, og på at de ikke skal lagres i
+koden. Sensor får nøkkelen på e-post og i Teams, aldri gjennom repoet, og nøkkelen byttes
+etter sensuren (AV-21). Ved bruk av reelle data ville det i tillegg vært viktig å
+undersøke hvordan KI-leverandøren behandler og lagrer informasjonen vi sender inn, og å
+begrense mengden informasjon som deles.
 
 ---
 
@@ -417,119 +498,126 @@ KI-bruk generelt.]
 
 ### 6.1 Kodekvalitet og vedlikehold
 
-- **Arkitekturregel håndhevet av verktøy, ikke bare avtale:** Domenekjernen
-  (regelmotoren) kan ikke importere adapterne (database, API, KI). Dette er en egen
-  import-linter-kontrakt som kjører som en vanlig test, og ble selv testet ved å
-  bryte regelen med vilje for å se testen bli rød.
-- **Fasiten er skrevet for hånd, ikke tilpasset koden:** Et eget vedtak (AV-07) sier
-  at når en test og koden er uenige, skal forventningen vurderes på egne premisser —
-  ikke justeres til det koden allerede gjør.
-- **Tester som sluttet å stemme da neste story kom:** Noen tester var skrevet for
-  reglene slik de var på det tidspunktet, og måtte oppdateres da en senere story
-  endret forutsetningene (eksempel: 35-timersregelen etter en senere PR).
-- **Kjent teknisk gjeld, bevisst ikke rettet før innlevering** (fra retrospektiven
-  for epic 5, 28.–29.11):
-  - Flyten for å tolke en preferansetekst med KI (lås → les → kall KI → lagre
-    resultat → oppdater status) er implementert tre separate steder i
-    `backend/adaptere/api/main.py`: ved oppstart, ved «Prøv igjen», og ved
-    redigering av en preferansetekst. En senere rettelse måtte derfor gjøres tre
-    steder i stedet for ett.
-  - `scripts/generer_demoinnhold.py` kopierer deler av poengregelen fra selve appen i
-    stedet for å importere den direkte. Endres originalen, faller demo-modus stille
-    tilbake til en generisk maltekst uten at noe feiler synlig.
-  - `main.py` vokste fra rundt 475 til rundt 800 linjer gjennom epic 5.
-  - Begrunnelsen for ikke å rette: endringen er ikke synlig for sluttbrukeren, og den
-    ville rørt filen alle KI-flytene går gjennom, rett før innleveringscommiten —
-    vurdert som for risikabelt så sent i prosjektet.
-- **Kjente, bevisste begrensninger i v1:** en preferansetekst med status «venter»
-  tolkes først ved neste oppstart av backend, og en reservetekst som vises etter en
-  forbigående KI-feil, forsøkes ikke tolket på nytt automatisk i samme visning. Begge
-  er dokumenterte, bevisste avgrensninger for første versjon, ikke glemte feil.
+Eksempelet fra epic 5 viser at selv om hver enkelt story blir kvalitetssikret, er det
+viktig også å vurdere koden i sin helhet. Tolkningsflyten for preferanser ble lagt inn tre
+steder av tre ulike stories, og filen `main.py` vokste fra 475 til rundt 800 linjer.
+Dupliseringen ble først synlig i retrospektivet for epic 5. KI kan løse enkeltoppgaver
+raskt, men det kan gå på bekostning av vedlikeholdet på lang sikt. Hvis den samme
+logikken finnes flere steder, øker risikoen for feil ved senere endringer. Vi mener
+likevel at det var riktig å ikke prioritere denne oppryddingen så tett opp mot
+innleveringsfristen.
+
+KI har den fordelen at den også kan forklare koden den skriver, og tilpasse
+forklaringene til brukerens kompetansenivå. Samtidig viser prosjektet at heller ikke
+kommentarene og forklaringene fra KI nødvendigvis er riktige. I to stories ble
+kommentarer i koden som sa noe annet enn det koden gjorde, rettet etter gjennomgang. Det
+er derfor viktig at koden og dokumentasjonen stemmer overens.
+
+> Til gruppa: legg til hvordan dere med programmeringsbakgrunn opplevde å lese
+> KI-generert kode. Var den like forståelig som kode skrevet av mennesker? Fjern
+> merknaden før innlevering.
+
+Når KI har skrevet store deler av koden, kan det være vanskeligere å ha oversikt over
+sammenhengene i applikasjonen. KI er samtidig et effektivt verktøy for feilsøking, men
+eksempelet med komponenttestene viser at den også kan forsøke å løse symptomet i stedet
+for selve årsaken (se 3.3). Det er derfor viktig å utfordre KI på hvorfor en feil
+oppstår, og ikke bare be den om å rette feilen.
 
 ### 6.2 Standarder og beste praksis
 
-Eksempler der et KI-forslag var utdatert eller ufullstendig, og måtte rettes etter
-kontroll:
-- Et bibliotek (`httpx`) ga en advarsel om at måten det ble brukt med test-klienten
-  på, var utdatert; byttet til en nyere variant.
-- Et modellkall med `temperature=0` ga 404 hos OpenRouter fordi modellen ikke støttet
-  parameteren i det hele tatt.
-- `node-version: "latest"` i CI ga en ustabil alfaversjon av Node i stedet for siste
-  stabile versjon.
-- Et agentforslag ville låst CI til én bestemt Python-versjon; det ble påpekt at det
-  skjuler versjonsdrift, og CI kjører i stedet en matrise med laveste og nyeste
-  versjon.
-- En kommando (`node --test tester/`) virket med én Node-versjon, men ikke med en
-  nyere.
-- Et sted brukte koden en typecast som skjulte en reell feil for typesjekkeren;
-  byttet til en tryggere konstruksjon (`satisfies`) som faktisk fanger feilen.
+For de av oss med lite programmeringserfaring har det vært vanskelig å vurdere om
+løsningene KI foreslår, følger beste praksis. Uten den erfaringen har man ikke
+nødvendigvis forutsetninger for å vite om et verktøy er utdatert, eller om det finnes
+bedre måter å løse en oppgave på.
 
-Hvordan dette ble fanget opp: CI kjører både laveste og nyeste lovede versjon av
-Python og Node i matrise, manuell nettleserkontroll gjøres mot en ekte backend (ikke
-bare mockede tester), og hele appen er testet fra en helt ren klone av repoet, også
-på et annet operativsystem (macOS) enn der mesteparten av utviklingen skjedde
-(Windows).
+Vi har flere eksempler i prosjektet på at KI ikke alltid har foreslått den beste
+løsningen. KI foreslo å teste bare med Python 3.12, mens Johannes påpekte fordelene ved å
+teste med både den eldste versjonen vi lover å støtte og den nyeste. Et annet eksempel er
+at KI satte opp de automatiske testene til å bruke «nyeste» versjon av Node. Det ga en
+uferdig testversjon. Testene var likevel grønne, og feilen ble bare oppdaget fordi noen
+leste versjonsnummeret i loggen. Dette viser verdien av å ha mennesker med
+programmeringserfaring involvert i prosessen.
+
+Også de av oss uten den kompetansen kunne bidra til kvalitetssikringen. Ragnhild testet
+applikasjonen manuelt og fra en ren kopi av repoet på Mac, der alle testene ble bestått.
+
+Vi ser også her at grønne tester alene ikke er nok. Flere av problemene i prosjektet ble
+oppdaget gjennom gjennomgang av kode, logger og advarsler, og ikke gjennom de automatiske
+testene.
 
 ### 6.3 Fremtidig utvikling
 
-[FYLL INN – gruppa: hvordan tror dere KI vil påvirke programvareutvikling fremover?
-Hvilke ferdigheter blir viktigere for utviklere? Egne anbefalinger for hvordan man
-bør bruke KI i utviklingsprosesser?]
-- Mulige knagger fra dette prosjektet å reflektere videre fra: uavhengige agenter som
-  går gjennom hverandres kode før et menneske gjør det, spesifikasjoner skrevet som
-  tydelige oppdrag til en agent (med akseptansekriterier en agent kan sjekke selv),
-  modellvalg som en egen, målt beslutning i stedet for en antagelse, og at mennesker
-  gjentatte ganger fant feil som flere uavhengige agenter hadde oversett (se 4.2).
+Vi tror at programvareutvikling framover i større grad vil handle om å styre KI-agenter
+enn om å skrive kode selv. Erfaringene fra prosjektet viser at gode spesifikasjoner og
+tydelige krav blir viktigere når KI står for implementeringen. Samtidig vil teknisk
+kompetanse fortsatt være nødvendig for å forstå hvordan systemet henger sammen, vurdere
+løsningsforslag og oppdage feil. Hvilke ferdigheter vi tror blir viktigere, står i 5.4.
+
+Når KI gjør det enklere å produsere store mengder kode og dokumentasjon, blir det viktig
+å bevare oversikten og sikre at det som produseres, faktisk er nødvendig. Vi anbefaler
+derfor at man bruker KI i en prosess med uavhengig gjennomgang av koden, kontroll av at
+testene faktisk fanger feil, menneskelig godkjenning før endringer tas inn, og
+dokumentasjon av KI-bruken helt fra starten.
 
 ---
 
 ## 7. Konklusjon og læring
 
-Denne seksjonen er i sin helhet gruppas egen vurdering. Kildene under er ment som
-utgangspunkt, ikke svar.
-
 ### 7.1 Viktigste lærdommer
 
-[FYLL INN – gruppa: de 3–5 viktigste tingene dere lærte gjennom prosjektet, samlet
-sett — ikke bare om KI.]
+1. **Vi kan overlate store deler av arbeidet til KI, men ikke ansvaret for resultatet.**
+   Det er vi som tar beslutningene og godkjenner arbeidet (4.4, 5.1).
+2. **KI virker overbevisende, også når den tar feil.** Det KI leverer, må derfor
+   kontrolleres, enten det er kode, tester, regnestykker eller sammendrag (3.3, 7.5).
+3. **Grønne tester er ikke nok.** Testene må selv testes, for eksempel ved å bryte koden
+   med vilje og se at testen blir rød (3.1, 6.2).
+4. **Rutiner for å dokumentere KI-bruken må være på plass fra starten.** Promptene fra
+   planleggingen og skriptet bak taket på 300 Ulempepoeng ble ikke lagret i tide (2.4,
+   7.5).
+5. **Fagkunnskap og gode krav blir like viktig som programmering.** Prosjektet viste også
+   at man kan bidra aktivt i utviklingen uten programmeringsbakgrunn (4.1, 5.4).
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-[FYLL INN – gruppa — tekniske valg, bruk av KI, og samarbeid/organisering.]
-
-Kilder å sjekke før dere svarer:
-- `.memlog.md` i brief-mappen (`_bmad-output/planning-artifacts/briefs/.../`) sier
-  hvorfor enkelte alternativer ble valgt bort tidlig i prosjektet.
-- `_bmad-output/implementation-artifacts/deferred-work.md` viser alt som bevisst ble
-  utsatt underveis, med begrunnelse.
-- `docs/beslutninger/avklaringsrunde-2026-11-22.md` og
-  `docs/beslutninger/avklaringspunkter.md` viser hva som var uavklart sent i
-  prosjektet, og hvordan det til slutt ble avgjort.
+- **Tekniske valg:** Vi ville i større grad sett på koden som helhet underveis i
+  utviklingen, i stedet for hovedsakelig å vurdere hver story isolert. Det kunne bidratt
+  til å oppdage duplisering av kode tidligere og redusert den tekniske gjelden (6.1).
+- **Bruk av KI:** Vi ville etablert tydeligere rutiner for å dokumentere KI-bruken
+  allerede fra prosjektstart. Vi ville også gitt KI tydeligere føringer for omfanget av
+  dokumentasjonen og for hva som hører hjemme i de ulike dokumentene (2.4, 7.5). Underveis
+  i prosjektet har vi blitt mer bevisste på hvor viktig det er å utfordre KI på forslag
+  og be om begrunnelser.
+- **Samarbeid og organisering:** Samarbeidet og arbeidsfordelingen har fungert godt, og
+  vi ser ingen grunn til å gjøre store endringer i måten vi organiserte gruppa på. Vi
+  kunne likevel vært mer konsekvente med formell gjennomgang og godkjenning av PR-er fra
+  starten av prosjektet. 13 av 44 PR-er ble merget uten registrert gjennomgang, blant dem
+  de tidligste.
 
 ### 7.3 Anbefalinger
 
-[FYLL INN – gruppa: råd om effektiv bruk av KI, fallgruver å unngå, og beste praksis
-dere selv oppdaget — til andre studenter som skal gjøre noe lignende.]
-
-Bårds to refleksjonsspørsmål (fra tilbakemeldingen på PRD-en, se
-`_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md`
-§7) hører naturlig hjemme her eller i 4.4:
-1. Hvordan kontrollerte dere at regneeksemplene og skriptet bak taket på 300
-   Ulempepoeng faktisk stemte? (Se omtalen av «136 p»-feilen i 3.3, og K-01 i
-   beslutningsreferatet.)
-2. Hvilke detaljer fra KI-forslag godtok dere uten å kutte dem ned, og hvilke av dem
-   burde egentlig hørt hjemme i en testplan eller arkitekturbeskrivelse i stedet?
+- **Råd om effektiv bruk av KI:** Bruk god tid på planlegging og spesifikasjoner før
+  implementeringen starter. La gjerne KI stille spørsmål og komme med løsningsforslag,
+  men ta beslutningene selv. Bruk også KI som et læringsverktøy, og be om forklaringer
+  tilpasset eget kunnskapsnivå. Manglende programmeringserfaring trenger ikke være et
+  hinder for å bidra aktivt i utviklingen.
+- **Fallgruver å unngå:** Ikke godta forslag eller godkjenn arbeid bare fordi KI gir en
+  overbevisende forklaring. At KI rapporterer at en oppgave er ferdig, eller at alle
+  tester består, betyr ikke nødvendigvis at løsningen er riktig (3.3). Unngå også at
+  dokumentasjonen vokser ukontrollert, og etabler rutiner for å logge KI-bruken fra
+  første dag (2.4, 7.5).
+- **Beste praksis vi oppdaget:** Bruk separate KI-agenter til å implementere og gå
+  gjennom koden. Mutasjonstesting er også en nyttig metode for å kontrollere kvaliteten
+  på testene (3.1). Vi anbefaler et felles beslutningsreferat og tydelige
+  agentinstruksjoner, slik at alle gruppemedlemmene og KI-agentene arbeider etter de
+  samme vedtatte føringene. Hos oss var det beslutningsreferatet med ID-er og
+  `AGENTS.md`, som både Claude Code og Codex leste.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
-> Skrives av hver enkelt selv — ikke av agenten. Egne sesjonslogger i
-> `.logs/<bruker>/` og egne åpne punkter i `issues.md` kan være et greit
-> utgangspunkt for å huske hva man faktisk jobbet med og lærte underveis.
-
-**Johannes W Gaertner:**
-[FYLL INN – Johannes]
+**Johannes W. Gaertner:**
 
 **Mithad Kuduz:**
+
 Det viktigste jeg har lært av å jobbe med KI gjennom disse ti PR-ene, er at
 kvaliteten på det agenten leverer, avhenger direkte av instruksjonene og
 konteksten den får. Når jeg ga den storyen, akseptansekriteriene og de relevante
@@ -562,24 +650,96 @@ som ser koden for første gang, fanger ofte opp feil agenten ikke gjør. Denne
 erfaringen har gjort meg mer varsom i alt jeg leverer nå, og jeg ber rutinemessig
 om dobbeltkontroll før noe regnes som ferdig.
 
-**Kim O Skinstad:**
-[FYLL INN – Kim]
+**Kim O. Skinstad:**
 
 **Ragnhild Sætren:**
-[FYLL INN – Ragnhild]
+
+Før prosjektet hadde jeg svært liten forståelse av hva som kreves for å utvikle en
+applikasjon, hvordan frontend og backend fungerer sammen, og hvilke verktøy man trenger.
+I dette prosjektet har jeg vært helt avhengig av KI, ikke bare til programmeringen, men
+også til alt det tekniske rundt. Uten KI hadde jeg ikke kommet i gang i det hele tatt.
+
+Tidlig i prosjektet ble jeg ganske overrasket over at Claude ikke hadde kontrollert sitt
+eget regnestykke for taket på 300 Ulempepoeng, særlig siden det var så enkelt. Den gangen
+hadde jeg begrenset forståelse av hvordan BMAD-rammeverket og Claude jobbet, og jeg tok
+det som en selvfølge at Claude lagret det som burde lagres. I dag forstår jeg mye bedre
+hvordan de jobber, og hva jeg selv må gjøre for å kvalitetssikre arbeidet.
+
+Tidligere så jeg på grønne tester som en bekreftelse på at koden fungerer som den skal. Nå
+forstår jeg at det også avhenger av hvor gode testene er. Å legge inn feil i koden med
+vilje for å se om testene fanger dem, var en form for kvalitetssikring jeg ikke kjente
+til før vi startet. Manuell testing og testing fra en ren kopi på Mac var måter jeg kunne
+bidra til kvalitetssikringen på, selv om jeg ikke har hatt kompetanse til å vurdere alle
+de tekniske løsningene.
+
+Til tross for at jeg jobber med turnus til daglig, hadde jeg ikke tenkt på sommertid som
+et problem. Jeg har bare vært bruker av turnus- og bemanningssystemer og aldri tenkt over
+at sommertid kan være en utfordring i slike systemer. I jobben min som ressursplanlegger
+tror jeg det jeg har lært, kan være nyttig når nye systemer skal vurderes og innføres.
+Jeg har fått bedre forståelse av hva som ligger bak funksjonaliteten vi som sluttbrukere
+møter, og av hvor viktig det er å stille gode krav og teste at systemet fungerer slik det
+er tenkt.
+
+### 7.5 Svar på faglærers refleksjonsspørsmål
+
+Faglærer Bård Pettersen stilte to refleksjonsspørsmål i tilbakemeldingen på PRD-en 12.11
+(§7 i `_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md`).
+
+**1. Taket på 300 Ulempepoeng bygger på regneeksempler (PRD §9). Hvordan kontrollerte
+dere at eksemplene og skriptet stemte, og hva hadde dere gjort hvis en håndregning ga et
+annet svar enn skriptet?**
+
+Regneeksemplene bak taket på 300 Ulempepoeng ble laget av Claude, etter oppdrag fra
+Ragnhild. Da Mithad gikk gjennom PR #4, oppdaget han at poengsummen i ett av regnestykkene
+var feil: 22 + 2 × 21 + 3 × 29 er 151, ikke 136. Claude hadde ikke kontrollert sitt eget
+regnestykke, selv om det var enkelt. Det var en menneskelig gjennomgang, ikke KI, som
+fant feilen.
+
+Skriptet som ble brukt til beregningene, var ikke lagret. Det var tatt for gitt at Claude
+lagret det som burde lagres. Skriptet ble hentet tilbake og lagt i repoet, og vi la inn
+en kontroll av at poengsummen stemmer med fordelingen på kveld, helg og natt.
+
+Hvis en håndregning hadde gitt et annet resultat enn skriptet, ville vi kontrollert
+utregningene mot reglene vi hadde satt for beregning av Ulempepoeng. Gruppa har også
+vedtatt at fasiten i testene skal lages uavhengig av koden og ikke tilpasses resultatet
+koden gir (AV-07).
+
+Vi har lært at det er lurt å lagre og dokumentere beregningene som ligger til grunn for
+beslutningene våre. I ettertid ser vi at regneeksemplene bak taket på 300 kunne vært
+brukt til å kontrollere at den ferdige applikasjonen gir samme resultat.
+
+**2. PRD-en har fått mange tillegg gjennom vedtak. Hvilke detaljer godtok dere fra
+KI-forslag uten å kutte, og hvilke hører egentlig hjemme i testplan eller arkitektur?**
+
+Vi har nok vært mer opptatt av at innholdet KI foreslo var riktig, enn av om det hørte
+hjemme i det aktuelle dokumentet. Et eksempel er kravet om at taket på Ulempepoeng skulle
+være konfigurerbart. KI la også inn detaljer om hvordan dette skulle løses teknisk, som en
+navngitt parameter i domenekjernen og ikke som en miljøvariabel. Det godtok vi, selv om
+det egentlig hørte hjemme i arkitekturdokumentet. Det samme gjelder henvisninger til
+skript og konkrete testdata, som heller burde stått i testplanen.
+
+BMAD-rammeverket legger opp til mye dokumentasjon, og når KI fortløpende oppdaterer
+dokumentene etter hvert som vi tar nye beslutninger, er det lett å miste oversikten. Vi
+har nok ikke vært kritiske nok til hvor KI plasserer informasjonen, eller hvor detaljert
+den trenger å være. Det er også interessant at PRD-en ble lengre, fra rundt 6 500 til
+rundt 7 300 ord, selv etter at vi hadde gjort endringer etter tilbakemeldingen fra
+faglærer.
+
+Hvis vi skulle gjort dette på nytt, ville vi vært mer bevisste på formålet med de ulike
+dokumentene og gitt KI tydeligere føringer for hva som skal dokumenteres hvor. Vi ville
+også satt av tid til å rydde i eksisterende dokumentasjon, i stedet for å stadig legge til
+ny informasjon.
 
 ---
 
-## 8. Vedlegg (valgfritt)
+## 8. Vedlegg
 
-- Skjermbilder fra nettleserkontrollene i `docs/ki-logg/*/` og `docs/testing/`.
-- Lenke til repoet:
-  `https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren`.
-- [Vurderingsmatrisen](vurderingsmatrise.md) og
-  [beslutningsreferatet](../beslutninger/avklaringspunkter.md).
+- GitHub-repo: https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren
+- Planleggingsdokumenter: `_bmad-output/planning-artifacts/`
+- KI-logger: `docs/ki-logg/`
+- Beslutningsreferat: `docs/beslutninger/avklaringspunkter.md`
+- Skjermbilder: ______ (kandidater i stoffgrunnlaget 8)
 
 ---
 
-**Ordantall:** [FYLL INN når teksten er ferdig]
-
-**Forventet lengde:** 3000–5000 ord.
+**Ordantall:** ______ (forventet 3000–5000 ord)

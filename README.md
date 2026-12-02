@@ -13,6 +13,8 @@ fritekst og forklarer avveiningene mellom kandidatene. KI beregner aldri regler,
 arbeidstid eller kostnad, og den endelige beslutningen tas alltid av turnusansvarlig.
 Alle data er fiktive, og de fire reglene er ingen garanti for full juridisk etterlevelse.
 
+![Kandidatlisten for vakt #4127 i demo-modus: fire gyldige kandidater rangert med totalpoeng, og kolonner for kompetanse, kostnad, timebelastning, ulempe og tolket preferanse. Hver kandidat har knappene «Velg», «Endre» og «Vis begrunnelse».](docs/figurer/kandidatliste-4127.png)
+
 ## Medlemmer
 
 - Johannes W Gaertner
@@ -157,6 +159,8 @@ KI-en brukes til to ting: å tolke de ansattes preferanser i fritekst og å fork
 avveiningen for én kandidat. Rangeringen gjør aldri selv et KI-kall. Den bruker bare
 tolkninger som er lagret.
 
+![Avveiningen for Jonas Bakke på vakt #4127: tekst om at de harde reglene er oppfylt, og hvordan vaktkostnad, timebelastning, ulempebelastning og preferanse trekker totalscoren opp eller ned. Nederst står «Forhåndsgenerert KI-forklaring · openai/gpt-6-luna».](docs/figurer/avveining-4127.png)
+
 - **Demo-modus (standard uten nøkkel).** Appbaren viser «Demo-modus». Svarene er
   laget på forhånd med samme modell og prompt som live
   ([`demoinnhold.json`](backend/adaptere/ki/demoinnhold.json)). Forklaringene finnes for
@@ -278,7 +282,7 @@ kontrolleres manuelt og hvorfor, står i [docs/testing.md](docs/testing.md).
 ## Planlegging og prosess
 
 - [Produktbrief](product-brief.md): problemet, målgruppen og omfanget
-- Tilbakemelding fra faglærer på [produktbriefen](tilbakemelding-product-brief.md) (2026-10-06)
+- Tilbakemelding fra faglærer på [produktbriefen](docs/emne/tilbakemelding-product-brief.md) (2026-10-06)
   og [PRD-en](_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md) (2026-11-12),
   som er fulgt opp i brief, PRD og epics
 - [PRD](_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/prd.md): krav, harde regler og rangering
