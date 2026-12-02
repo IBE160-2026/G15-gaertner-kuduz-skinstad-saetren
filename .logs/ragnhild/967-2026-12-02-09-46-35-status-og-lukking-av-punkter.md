@@ -27,12 +27,14 @@ Lukket i `issues.md` (4 av 12):
 
 Etter avgjørelse fra Ragnhild er også punktet om å si fra til Kim om INFO-meldingen for demo lukket, fordi PR #38 er merget.
 
+To punkter er overført til `docs/innlevering/sjekkliste-live-ki.md` og lukket, slik at de samles i den siste kontrollrunden:
+- Nøkkelsjekk i PowerShell står nå under «Sjekk git-historikken for nøkler», med eget felt for operativsystem og skall.
+- Farger og fokusramme for redigering i 5.9 er nytt underpunkt under «Test fra en ren klone». «Endret grunnlag» i to faner sto der fra før under T4.
+
 Står fortsatt åpne, fordi det ikke finnes noen kilde for at de er løst:
 - Valgfri live-kontroll av terminalfremdriften.
 - Refleksjonsrapporten og septemberpromptene.
 - Innleveringsoppgavene for 5.8, som nå følges opp som T6.
-- Nøkkelsjekk i PowerShell.
-- Manuell kontroll av 5.9. Delen om endret grunnlag i to faner står nå også i sjekklisten (T4).
 - Git Bash-testen av `read -rs`.
 
 ### Åpne punkter
