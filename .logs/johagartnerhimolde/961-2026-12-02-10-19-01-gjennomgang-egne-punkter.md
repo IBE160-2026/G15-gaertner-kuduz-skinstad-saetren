@@ -33,7 +33,7 @@ ansvarlig.
   bortfalt etter Johans avgjørelse om ansvarlige). Punktet om at de andre krysser av,
   er delvis løst (Ragnhild har gjort det). 9 punkter står åpne. Ingen av dem hindrer
   innleveringen.
-- Dokumentendringene er ikke committet i denne økten, bare loggfilene.
+- Dokumentendringene ble ikke committet i første runde, bare loggfilene.
 
 **Oppfølging samme økt:** Johan godkjente anbefalingene for de åtte gjenstående
 punktene. Ført inn slik:
@@ -48,7 +48,10 @@ punktene. Ført inn slik:
 - Lukket uten dokumentendring: modellanbefalingen (bortfalt), nøkkelen for 5.9 i
   sprintstatus (bortfalt), Kims ettergjennomgang av PR #37 og fokus etter 404 (står
   allerede i `deferred-work.md`).
-- Etter dette står ett punkt åpent: at Kim og Mithad krysser av sine løste punkter.
+- Det siste punktet, at Kim og Mithad krysser av sine løste punkter, er også lukket:
+  hver enkelt har ansvar for egne punkter og er klar over det (Johan). Ingen punkter
+  står åpne i `issues.md`.
+- Dokumentendringene er committet på `main` og pushet sammen med loggene.
 
 ### Åpne punkter
 Ingen nye. Åpne punkter fra tidligere økter står i `issues.md`.
