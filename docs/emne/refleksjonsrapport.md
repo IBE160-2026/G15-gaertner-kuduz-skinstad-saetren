@@ -530,7 +530,30 @@ Bårds to refleksjonsspørsmål (fra tilbakemeldingen på PRD-en, se
 [FYLL INN – Johannes]
 
 **Mithad Kuduz:**
-[FYLL INN – Mithad]
+Det viktigste jeg lærte er at KI-en bare blir så god som instruksene og konteksten
+den får. Da jeg ga den storyen, akseptansekriteriene og de relevante filene, ble
+koden mye bedre enn med korte og generelle prompts. Jeg lærte også at små,
+avgrensede oppgaver fungerer best, og at jeg selv må forstå koden før den merges.
+
+Jeg stolte nok for mye på agenten, særlig mot slutten. Når koden så ryddig ut og
+agenten sa at alt var i orden, gikk jeg videre uten å teste grundig selv. Det
+føltes effektivt, men tryggheten var falsk.
+
+Det var litt flaut da Kim fant to reelle feil i mitt eget arbeid på story 5.7
+(AD-6-bruddet i identitetsnøkkelen og den manglende kildemerkingen), siden jeg
+hadde godkjent arbeidet via agentgjennomgangen og trodde det var ferdig. Jeg leste
+gjennom funnene og måtte si meg enig: begge var reelle feil. Jeg skjønte at
+agenten i praksis vurderte sin egen kode, og at den ikke sjekket arbeidet opp mot
+arkitekturbeslutningene våre. Etter dette begynte jeg å sammenligne endringene med
+arkitekturdokumentet og akseptansekriteriene før jeg godkjente noe. Nå ser jeg på
+agentgjennomgangen som en første sjekk, ikke en endelig godkjenning.
+
+Hvis jeg skulle gjort noe annerledes, ville jeg vært mer kritisk fra starten og
+hatt en fast rutine for manuell testing før hver PR. Jeg ville også brukt mer tid
+på å forstå koden agenten skrev, i stedet for å bare prøve å bli ferdig raskt, og
+fått gruppa med på review tidligere, siden et menneske som ser på koden for første
+gang kan finne feil agenten ikke ser. Nå er jeg ekstra varsom på alt jeg gjør, og
+ber om dobbeltkontroll når noe er utført.
 
 **Kim O Skinstad:**
 [FYLL INN – Kim]
