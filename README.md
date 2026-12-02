@@ -13,6 +13,8 @@ fritekst og forklarer avveiningene mellom kandidatene. KI beregner aldri regler,
 arbeidstid eller kostnad, og den endelige beslutningen tas alltid av turnusansvarlig.
 Alle data er fiktive, og de fire reglene er ingen garanti for full juridisk etterlevelse.
 
+![Kandidatlisten for vakt #4127 i demo-modus: fire gyldige kandidater rangert med totalpoeng, og kolonner for kompetanse, kostnad, timebelastning, ulempe og tolket preferanse. Hver kandidat har knappene «Velg», «Endre» og «Vis begrunnelse».](docs/figurer/kandidatliste-4127.png)
+
 ## Medlemmer
 
 - Johannes W Gaertner
@@ -156,6 +158,8 @@ godkjente vakter.
 KI-en brukes til to ting: å tolke de ansattes preferanser i fritekst og å forklare
 avveiningen for én kandidat. Rangeringen gjør aldri selv et KI-kall. Den bruker bare
 tolkninger som er lagret.
+
+![Avveiningen for Jonas Bakke på vakt #4127: tekst om at de harde reglene er oppfylt, og hvordan vaktkostnad, timebelastning, ulempebelastning og preferanse trekker totalscoren opp eller ned. Nederst står «Forhåndsgenerert KI-forklaring · openai/gpt-6-luna».](docs/figurer/avveining-4127.png)
 
 - **Demo-modus (standard uten nøkkel).** Appbaren viser «Demo-modus». Svarene er
   laget på forhånd med samme modell og prompt som live
