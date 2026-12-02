@@ -1,6 +1,6 @@
 # Åpne punkter
 
-- [ ] 2026-12-02 [utkast-refleksjonsrapport](971-2026-12-02-17-38-13-utkast-refleksjonsrapport.md) — Gruppa fyller inn alle «[FYLL INN – gruppa]»-punktene i `docs/emne/refleksjonsrapport.md`, særlig seksjon 4, 5, 6.3, 7 og personlig refleksjon i 7.4 (hver for seg)
+- [ ] 2026-12-02 [utkast-refleksjonsrapport](971-2026-12-02-17-38-13-utkast-refleksjonsrapport.md) — Gruppa fyller inn alle «[FYLL INN – gruppa]»-punktene i `docs/emne/refleksjonsrapport.md`, særlig seksjon 4, 5, 6.3, 7 og personlig refleksjon i 7.4 (hver for seg) (delvis 2026-12-02, `0cf7942`: Mithads egen del av 7.4 er skrevet inn med egne ord; Johannes, Kim og Ragnhild gjenstår, i tillegg til seksjon 4/5/6.3/7)
 - [ ] 2026-12-02 [utkast-refleksjonsrapport](971-2026-12-02-17-38-13-utkast-refleksjonsrapport.md) — Student-ID/e-post for de fire medlemmene mangler i seksjon 1 av refleksjonsrapporten
 - [ ] 2026-12-02 [utkast-refleksjonsrapport](971-2026-12-02-17-38-13-utkast-refleksjonsrapport.md) — Promptene fra planleggingen i september og samarbeidsverktøy utenom GitHub finnes fortsatt ikke i repoet; gruppa fyller inn direkte i refleksjonsrapporten (kjent gap siden Ragnhilds stoffgrunnlag 2026-11-23)
 - [ ] 2026-12-02 [sjekkliste-live-ki-git-nokler](973-2026-12-02-17-24-13-sjekkliste-live-ki-git-nokler.md) — Gjenta git-nøkkel- og `.env`-sjekken på selve innleveringscommiten rett før 2026-12-15 (denne økten sjekket bare dagens `main`, commit `4830213`)
