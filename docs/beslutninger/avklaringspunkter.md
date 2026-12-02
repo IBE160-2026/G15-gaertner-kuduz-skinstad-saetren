@@ -6,9 +6,9 @@
 > **Deltakere:** Johannes W. Gaertner, Mithad Kuduz, Kim O. Skinstad og Ragnhild Sætren  
 > **Beslutningsgrunnlag:** [IBE160_Beslutningsgrunnlag_PR4_Story12_OPPDATERT.pdf](IBE160_Beslutningsgrunnlag_PR4_Story12_OPPDATERT.pdf) (oppdatert 2026-10-31, 6 sider)  
 > **Dokumentstatus:** Beslutningsreferat; vedtatte beslutninger og åpne oppfølgingspunkter  
-> **Sist oppdatert:** 2026-11-29. Gjeldende gjennomføring, bevis og rester står i [§14](#14-statuskontroll-2026-11-29). Oversikten i §2 og henvisningene er oppdatert; daterte vedtak, møtesvar og historiske arbeidslister er bevart.
+> **Sist oppdatert:** 2026-12-02. Gjeldende gjennomføring, bevis og rester står i [§14](#14-statuskontroll-2026-11-29). Oversikten i §2 og henvisningene er oppdatert; daterte vedtak, møtesvar og historiske arbeidslister er bevart.
 > **Presisert 2026-12-02:** AV-21 — det finnes ingen innsending eller innleveringstekst, og nøkkelen sendes bare på e-post og i Teams (§11).
-> **Oppdatert 2026-12-02:** K-06 — PRD §8 er avstemt med AV-19, AV-21, story 5.9 og P-13. Vurderingsmatrisen og E-02 gjenstår (§4, §14.2).
+> **Oppdatert 2026-12-02:** K-05 er kvittert med avgrenset kontroll og dokumenterte hull (§14.3). K-06s aktuelle PRD-/matrise-/T4-status er avstemt; E-02s sluttkontroll gjenstår (§4, §14.2).
 > **Tidligere oppdateringer:** 2026-11-28 (AV-22: regel for delvis levering av en story, T6 i retroen for epic 5, ført i §2 og §11); 2026-11-28 (AV-21: sensor bruker utviklingsnøkkelen, ÅB-8 avgjort, ført i §2, §11 og §13); 2026-11-25 (P-13 lukket etter ekstern forståelsestest og gruppas designvurdering, ført i §11 og §12); 2026-11-19 (story 5.1 ferdigstilt med «Prøv igjen», PR #33, OP-03 løst, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (story 5.1 står som `in-progress`, «Prøv igjen» utsatt, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (AV-19: feilregler for preferansetolkning, ført i §2, §11 og §13); 2026-11-16 (story 4.4 ferdig, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (AV-18: porttyper som frosne dataklasser, ført i §2 og §11); 2026-11-15 (lik totalscore med eksakt `Fraction` og statuslinjen i AGENTS.md etter story 4.4, ført i §11); 2026-11-15 (faktarettelser i AGENTS.md, ført i §11); 2026-11-14 (AV-17: mobil og nettbrett er v2, smale nettleservinduer gjelder i v1; OP-16: komponenttester for frontend og manuell kontroll etter alternativ A, ført i §2 og §11); 2026-11-13 (AV-15/AV-16: målbare suksessmål og beslutningseiere ført i §13); 2026-11-12 (OP-05: test på macOS og fra ren klone ført i §11; K-01 løst og OP-09 bortfalt, ført i §11); 2026-11-11 (avgrensning og akseptmål for forståelsestesten i P-13 ført i §12; 2026-11-10: P-01–P-13 og E-01/E-02 fra beslutningsgrunnlaget 2026-11-07 ført i §12, dokumentvedtak skilt fra implementasjon og utestående kontroll)
 > **Plassering:** `docs/beslutninger/avklaringspunkter.md`
 
@@ -59,8 +59,8 @@ ansvar fra de opprinnelige meldingene er bevart i §3–§13 og vedtaksloggen i 
 | K-02 | Høy timebelastning | Gjennomført i story 4.2, kontrollert 2026-11-15 | Vedtaket 09.11 (P-04) er innarbeidet: terskel minst 32,4 t før visningsavrunding. Ingrid beholdes på 32 t og er under grensen. Visning, grensetester og nettleserkontroll er dokumentert i §4 og §14.1. | Gruppen |
 | K-03 | Avrunding | Vedtatt | Beregn/sorter uavrundet; vis én desimal. | Ikke bestemt |
 | K-04 | `RangertKandidat`/KI-kontrakt | Gjennomført i 4.4 og 5.3/5.4 | Produktvalgene 09.11 (P-06/P-07) er levert: strukturerte, faktakontrollerte begrunnelser og én forhåndsberegnet referansekandidat. Porttypen følger AV-18. Se §14.1. | Gruppen |
-| K-05 | KI-sporbarhet | Delvis kontrollert 2026-11-29; samlet sluttkvittering åpen | Prompt-, rettings-, reviewspor og begrunnelse for tak 300 finnes. Avgrenset bevis og kontrollens restomfang står i §4 og §14.2. Loggreglene følger AV-08 med senere registrerte endringer. | Ikke bestemt |
-| K-06 | Dokumentkvalitet | Innarbeidet 2026-11-10; senere statusvedlikehold pågår | De tre beslutningsdokumentene er oppdatert 29.11 med bevart historikk. PRD §8 er avstemt 2026-12-02. Foreldet status i vurderingsmatrisen og endelig leveransekontroll følges fortsatt opp (§14.2). | Gruppen |
+| K-05 | KI-sporbarhet | Kontrolloppgaven lukket 2026-12-02 med dokumenterte begrensninger | §14.3 angir utvalg, prompt-/leveranse-/rettings-/gjennomgangs-/kontrollspor, nytt regneresultat for tak 300 og kjente hull. Dette er ikke en fullstendighetsgaranti for alle KI-økter. Ingen nye loggregler er innført. | Kontroll utført av Codex på oppdrag fra Kim O. Skinstad |
+| K-06 | Dokumentkvalitet | Aktuell statussamordning utført 2026-12-02; E-02 gjenstår | De tre beslutningsdokumentene, PRD §8 og vurderingsmatrisens nåstatus er avstemt med levert arbeid. T4 er levert; avtalt manuell sluttkontroll gjenstår. E-02s endelige dokument-/leveransekontroll beholdes (§14.2). | Gruppen |
 | OP-01 | Avgrensninger i v1 | Vedtatt | Ingen omfattende tariff-, fraværs-, stillingsprosent-, helligdags- eller juridisk modell. | Ikke bestemt |
 | OP-02 | UX og mobil | Avgrensning vedtatt i AV-17; P-13 lukket 2026-11-25 | Mobil/nettbrett er v2. Smale skrivebordsvinduer er kontrollert i 4.6. Ekstern forståelsestest og gruppas designvurdering er gjennomført; den nye datafeilteksten er ikke prøvd på en ny deltaker (§11 og §14.1). | Hele gruppa |
 | OP-03 | KI-feil ved preferansetolkning | Løst 2026-11-19 (P-05 2026-11-09, AV-19 2026-11-16, «Prøv igjen» PR #33) | Midlertidig 50 poeng med egen vente-/feilstatus, avgrensede nye forsøk og brukerutløst nytt forsøk. Ventetrinn, antall forsøk, tidsbudsjett og sluttstatus er fastsatt i AV-19. Brukerutløst nytt forsøk er levert og godkjent (§11). | Gruppen |
@@ -319,6 +319,14 @@ Dette er en avgrenset kontroll av tilgjengelig bevis, ikke en full revisjon av a
 KI-logger. Samlet sluttkvittering for K-05 er fortsatt åpen. Punktene nedenfor
 gjengir møtets prinsipp; senere endringer i loggregler følger AV-08 og §11.
 
+**Sluttkvittering 2026-12-02:** Kontrolloppgaven er utført og lukket innenfor
+omfanget i [§14.3](#143-k-05-kontroll-og-kvittering-2026-12-02). Utvalget dekker
+alle fem epics og planleggingsgrunnlaget for tak 300. Kjente hull er dokumentert,
+blant annet manglende originalprompter fra september og forkortede instruksjoner.
+Lukkingen betyr at sporbarheten og begrensningene er kontrollert og rapportert;
+den betyr ikke at manglende historiske kilder er gjenfunnet. Følgende punkter
+bevarer prinsippet og kontrolloppdraget fra møtet 02.11.
+
 - **Status:** Prinsipp vedtatt; dekning skal kontrolleres senere.
 - **Gruppens beslutning:** **Ingen endring** i eksisterende logging, `AGENTS.md`, `CLAUDE.md` eller andre loggregler. Kontroller senere om eksisterende logg/dokumentasjon ivaretar prompt-, rettings-, review- og kontrollsporbarhet, inklusive grunnlag for tak på 300.
 - **Konsekvens:** Rapporter eventuelle mangler uten automatisk å opprette parallelle logger eller nye rutiner.
@@ -340,6 +348,14 @@ avgjort (AV-19 og AV-21), og §8.1 har en statuslinje. Punkt 3–5 er rettet: Ep
 story 2.6 er levert, story 5.9 er ferdig (PR #42), og forståelsestesten i P-13 er
 gjennomført. Eldre storyavsnitt i vurderingsmatrisen og E-02s sluttkontroll gjenstår,
 så K-06 er fortsatt åpent.
+
+**Supplerende kontroll 2026-12-02:** Vurderingsmatrisen skiller nå uttrykkelig
+daterte milepæler fra dagens leveransestatus. Historiske `review`-/gjenstår-tekster
+skal derfor beholdes som historikk. Restomtalene av matrisen og T4 i dette referatet
+er avstemt; T4 variant A og C er levert i PR #44 (`f5a83f4`), mens den avtalte
+manuelle kontrollen følger innleveringssjekklisten. K-06s aktuelle statussamordning
+er utført. Den generelle dokument-/leveransekontrollen ved innlevering står fortsatt
+i E-02 og skal ikke lukkes gjennom denne kontrollen.
 
 - **Status:** Åpent; Codex-anbefalingen er **ikke** et gruppevedtak om korrigering.
 - **Codex-funn:** Utdatert beskrivelse av kostnadsmodell, feil lenker og misvisende status som «løst» uten godkjenning.
@@ -1165,6 +1181,20 @@ om fire nye individuelle stemmer. Versjonslåser, 5.9 og sensoropplegg ble holdt
 - **Ikke endret:** Akseptkriteriene i 5.8 er ikke skrevet om. Kriteriet «nøkkelen står i
   innleveringsteksten» leses som «nøkkelen leveres til sensor utenom repoet».
 
+### 2026-12-02 – K-05 kvittert og aktuelle statusrester avstemt
+
+- **Hvem:** Kim O. Skinstad ba om kontroll og kvittering for å lukke dokumentpunktet
+  i egen punktliste. Codex utførte kontrollen og dokumentvedlikeholdet.
+- **Grunnlag og resultat:** [§14.3](#143-k-05-kontroll-og-kvittering-2026-12-02)
+  angir kontrollutvalg, bevis og kjente hull. Regneeksemplene bak tak 300 er kjørt
+  på nytt uten nettverk. K-05s kontrolloppgave er lukket med disse begrensningene.
+- **Statusrettelser:** PRD §8 og vurderingsmatrisens nåstatus er allerede oppdatert.
+  Referatets K-06-/T4-omtaler er samordnet med dem og PR #44. Daterte vedtak,
+  tidligere kontrollresultater og historiske arbeidslister er bevart.
+- **Avgrensning:** Ingen produktvalg, loggregler, testkrav eller utsettelser er
+  endret. E-02/T6 og de avtalte manuelle sluttkontrollene gjenstår. Manglende
+  originalprompter er ikke rekonstruert eller fremstilt som gjenfunnet.
+
 ## 12. PRD-vedtak 2026-11-09 og status ved dokumentsamordning
 
 **Historisk status ved samordningen 10.11, med daterte tillegg.** Tabellen bevarer
@@ -1229,6 +1259,9 @@ svar, vedtak og daterte kontroller beholdes som historikk. Grunnlaget er lokal
 Ingen nye live-kall, nettleserkontroller eller tester fra ren klone er utført i
 statuskontrollen.
 
+**Oppfølging 2026-12-02:** Nåstatus for K-05, K-06 og T4 er oppdatert nedenfor;
+kontrollkvitteringen står i §14.3. Innledningen over bevarer grunnlaget fra 29.11.
+
 [Sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml)
 har alle 30 stories i epic 1–5 som `done`. Story 5.8 har innleverings- og
 sensuroppgaver skilt ut etter AV-22. Ferdig storykode betyr derfor ikke at
@@ -1243,7 +1276,7 @@ leveransens sluttkontroll eller senere forbedringer er ferdige.
 | P-05 / OP-03 / AV-19 | Separate statuser for manglende tekst, tolket tekst, venting og feil, midlertidig 50 poeng, avgrensede forsøk og brukerutløst «Prøv igjen» er levert i 5.1/5.2 (PR #33/#34). Datoene og feilreglene står i §11. Se [tolknings-API-testene](../../backend/tester/api/test_preferansetolkning.py), [transporttestene](../../backend/tester/ki/test_openrouter.py) og [5.2-loggen](../ki-logg/2026-11-20-rangering-tolkede-preferanser.md). T2/T3s senere feilhåndtering er levert i PR #43; [KI-logg](../ki-logg/2026-11-28-retro-5-t2-t3.md). |
 | P-06/P-07 / K-04 / AV-18 | Porten og forklaringskontrakten er levert i 4.4 og 5.3/5.4: strukturerte påstander, faktakontroll, forhåndsberegnet referanse og merket reservetekst. Se [porten](../../backend/domene/porter/rangering.py), [faktakontrollen](../../backend/adaptere/ki/avveining.py), [5.3-loggen](../ki-logg/2026-11-20-avveining-per-kandidat.md) og [5.4-oppfølgingen](../ki-logg/2026-11-22-oppfolging-pr-37.md). [Språk- og påstandskontrollen 22.11](../testing/2026-11-22/paastander.md) er gjennomført. |
 | P-08 / KS-04 | Regelmotor og godkjenning stopper ved ufullstendig nødvendig grunnlag. Alle fem faktiske periodekantvakter #4261–#4265 er kontrollert gjennom ny vurdering, godkjenningsgrunnlag og POST, med bevart datagrense og uten lagring. Se [spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-p-08-fem-periodekantvakter.md) og [KI-loggen](../ki-logg/2026-11-22-p-08-periodekantvakter.md). KS-04s avgrensede godkjenning for #4127/#4189 består. |
-| P-09 / P-12 / story 3.2 | Forsinkede svar forkastes, endret grunnlag krever oppdatering og ny bekreftelse, og godkjenning/bemanning lagres varig. Se [godkjennings-API-testene](../../backend/tester/api/test_godkjenningsgrunnlag.py) og [komponenttestene](../../frontend/tester/komponenter/godkjenningsflate.test.tsx). Historisk lagring av vist forklaring er ikke levert og er heller ikke v1-krav (P-12A). T4s tydeligere tilstand ved endret forklaringsgrunnlag gjenstår nedenfor. |
+| P-09 / P-12 / story 3.2 | Forsinkede svar forkastes, endret grunnlag krever oppdatering og ny bekreftelse, og godkjenning/bemanning lagres varig. Se [godkjennings-API-testene](../../backend/tester/api/test_godkjenningsgrunnlag.py) og [komponenttestene](../../frontend/tester/komponenter/godkjenningsflate.test.tsx). Historisk lagring av vist forklaring er ikke levert og er heller ikke v1-krav (P-12A). T4s tydeligere tilstand er levert i PR #44; den avtalte manuelle sluttkontrollen gjenstår nedenfor. |
 | P-10B / story 5.9 | Preferanseredigering er godkjent av Johannes på vegne av gruppa og merget 28.11 i PR #42 (`c6817df`). Tilgangskontroll, lagring, ugyldiggjøring, ny rangering og A–B–A er håndtert. Se [spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-5-9-redigere-preferansetekst.md) og [KI-loggen med rettinger og mutasjoner](../ki-logg/2026-11-26-story-5-9-redigere-preferansetekst.md). Forslaget om utsettelse 22.11 ble ikke vedtatt. |
 | P-11 | Egen tomtilstand med utelukkelsesoppsummering og «Innleie av personell kan vurderes» er levert i 2.6. [Kandidatflatens komponenttester](../../frontend/tester/komponenter/kandidatflate.test.tsx) og [P-13-protokollen](../testing/2026-11-22/p13-protokoll.md) dokumenterer skillet mot datafeil. Ingen innleiefunksjon er vedtatt. |
 | P-13 / OP-02 / AV-17 | Smale skrivebordsvinduer er levert og kontrollert i 4.6; se [endelig nettleserkontroll 22.11](../testing/2026-11-22/kontroll.md). Ekstern forståelsestest og gruppas designvurdering er godkjent 25.11; se [protokollen](../testing/2026-11-22/p13-protokoll.md). Den nye datafeilteksten er godkjent, men ikke prøvd på en ny deltaker. Dette er en dokumentert begrensning, og P-13 er lukket. |
@@ -1259,14 +1292,86 @@ leveransens sluttkontroll eller senere forbedringer er ferdige.
 | Generell versjonslåsepolicy | Fortsatt et åpent gruppevalg i [avklaringsrunden](avklaringsrunde-2026-11-22.md) og [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). Eksakte låser finnes allerede; dette er ikke i seg selv et generelt vedtak. |
 | E-02 og T6: sluttkontroll ved innlevering | [E-02-sammenligningen](../emne/e-02-proposal-sammenligning.md) er forberedt og oppdatert 29.11. Full innleveringscommit, rent miljø/README, tester, faktiske kjerneflyter og endelig avviksvurdering gjenstår. Ren-klone-kontrollen på macOS fra 12.11 (OP-05) er historisk bevis og erstatter ikke sluttkontrollen av leveringsversjonen. |
 | AV-20/21/22, ÅB-8 og story 5.8 | Terminaloppsett, valg av felles utviklingsnøkkel, Johannes som eier og regelen for delvis levering er avgjort. Faktisk nøkkellevering, kontroll av git-historikk og sporede `.env`, ren klone med demo/live, stopp av utviklingsbruk ved innlevering og bytte etter sensur gjenstår. Følg [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md), ikke det gamle forslaget om egen sensornøkkel. Nøkkelverdien skal aldri inn i repoet. |
-| T4: endret forklaringsgrunnlag | Variant A gjenstår: egen frontendtilstand og knapp for å laste listen på nytt i begge flater. README-tipset (C) er utført; API-endringen (B) er valgt bort. Følges i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml) og S4 i [retroen for epic 5](../../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md). |
+| T4: endret forklaringsgrunnlag | Variant A (egen frontendtilstand og «Last på nytt» i begge flater) og C (README) er levert i PR #44, merget i `f5a83f4`; tiltaket er `done` i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). API-endringen (B) er valgt bort. [KI-loggen](../ki-logg/2026-11-29-retro-5-t4.md) bevarer rettinger og historiske mutasjonsresultater. Den avtalte manuelle kontrollen mot ekte backend, med fokus og 680 px, gjenstår i [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md). |
 | T2/T3: gjenstående manuell kontroll og fokus | Kodeendringene er levert i PR #43. «Prøv igjen» under oppstartstolkning skal kontrolleres mot ekte backend ved sluttkontrollen ([sjekklisten](../innlevering/sjekkliste-live-ki.md)). Fokusproblemet ved 404 som tømmer kandidatlisten etter «Prøv igjen» eller «Lagre» står i [utsatt arbeid](../../_bmad-output/implementation-artifacts/deferred-work.md). |
 | S2/S3: nye forsøk | Avgjort 2026-12-02 av Johan: ingen endring i v1. «Prøv igjen» gjelder ikke ventende tekster, og en bufret reservetekst etter forbigående feil prøves ikke på nytt i samme visning. Dagens oppførsel er dokumentert i [refleksjonsgrunnlaget §6.1](../emne/refleksjonsrapport-stoffgrunnlag.md#61-kodekvalitet-og-vedlikehold), og spørsmålene står i [retroen](../../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md). |
-| K-05: samlet sporbarhetskontroll | Avgrenset grunnlag er kontrollert: [ÅB-3-loggen](../ki-logg/2026-11-02-ab-3-ulempebelastning.md) og [regneeksemplene](../../scripts/ulempe_regneeksempler.py) bevarer prompt, leveranse, retting, review og begrunnelse for tak 300. Dette lukker ikke en samlet revisjon av alle KI-logger. Omfang og sluttkvittering må dokumenteres før K-05 kalles lukket. |
-| K-06: videre dokumentvedlikehold | De tre beslutningsdokumentene er oppdatert 29.11. [PRD §8](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/prd.md) er avstemt 2026-12-02. Eldre storyavsnitt i [vurderingsmatrisen](../emne/vurderingsmatrise.md) må fortsatt avstemmes. E-02s endelige dokument-/leveransekontroll består. |
+| K-05: kontrollkvittering og kjente begrensninger | Kontrolloppgaven er lukket 2026-12-02; [§14.3](#143-k-05-kontroll-og-kvittering-2026-12-02) viser omfang, konkrete spor og kjente hull. Manglende septemberprompter er fortsatt et dokumentasjonsforbehold og følges i eksisterende innleveringssjekkliste. Ingen fullstendighetsgaranti for alle KI-økter er gitt. |
+| K-06: videre dokumentvedlikehold | De tre beslutningsdokumentene, [PRD §8](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/prd.md), [vurderingsmatrisens nåstatus](../emne/vurderingsmatrise.md) og referatets T4-omtale er avstemt. Eldre milepælsavsnitt beholdes som daterte historiske bevis. Aktuell statussamordning er utført; E-02s endelige dokument-/leveransekontroll består. |
 | Problemvalidering | Behovssamtalen i [P-13-protokollen](../testing/2026-11-22/p13-protokoll.md) er gjennomført og gir et lokalt signal fra en person med turnuserfaring. Den er ikke full problemvalidering. Sterkere påstander krever mer bevis eller en tydelig avgrensning. |
 | Vedtatte avgrensninger og teknisk gjeld | Mobil/nettbrett er v2 (AV-17). P-07s valgfrie sammenligning er strekkmål; historisk forklaringslagring er ikke v1-krav (P-12). V1 bruker én worker; delt låsing trengs før eventuell flerprosessdrift. T5 er avsluttet som dokumentert teknisk gjeld, ikke utført refaktorering. Se [utsatt arbeid](../../_bmad-output/implementation-artifacts/deferred-work.md) og [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). |
 
 De historiske meldingene OP-06/OP-07/OP-08/OP-09 gjelder arbeidsrekkefølge og
 ansvar ved tidligere milepæler; de er ikke nye restoppgaver. Ingen nye ansvarlige
 eller frister er tildelt gjennom denne statusoppdateringen.
+
+### 14.3 K-05: kontroll og kvittering 2026-12-02
+
+**Konklusjon:** K-05s kontrolloppgave er utført og lukket med de dokumenterte
+begrensningene nedenfor. Eksisterende dokumentasjon gir etterprøvbare spor fra
+oppgave/instruksjon til leveranse, retting, gjennomgang og kontroll i det undersøkte
+utvalget. Ingen ny loggrutine er innført, og manglende kilder er ikke rekonstruert.
+
+**Omfang og utfører:** Codex, på oppdrag fra Kim O. Skinstad, på lokal `main`
+`7e3fcab` før dokumentendringene. Kontrollgrunnlaget er sporede prosjektfiler.
+Utvalget er ÅB-3-planleggingen og åtte leveranser fra alle fem epics: 1.1, 2.3,
+3.2, 4.3, 4.7, 5.4, 5.7 og 5.9, med oppfølgingslogger og gjennomgangsnotater.
+Dette er en avgrenset innholdskontroll, ikke en revisjon av hver commit, alle
+KI-økter eller alle testpåstander. Historiske testresultater og mutasjoner er lest
+som dokumentasjon; de er ikke kjørt på nytt her. Den nye kjøringen nedenfor gjelder
+bare planleggingsskriptets regneeksempler. Ingen ny menneskelig kodegodkjenning,
+live-kjøring eller sluttkontroll av leveringsversjonen er påstått.
+
+| Utvalg og oppgave-/instruksjonskilde | Leveranse og konkret retting | Gjennomgang og dokumentert kontrollspor |
+| --- | --- | --- |
+| [1.1: prosjektoppsett](../ki-logg/2026-10-19-prosjektoppsett.md) | Kort, ordrett startprompt kobles til story 1.1 og arkitekturen. Skjelettet leveres; `httpx` byttes til `httpx2` etter deprekeringsvarsel. | Loggen oppgir egentest, bygg og serverkontroll, og hva som ikke var prøvd. Den er egenrapportering; dette utvalget dokumenterer ikke en uavhengig gjennomgang for 1.1. |
+| [2.3: 11-timersregelen](../ki-logg/2026-11-11-11-timersregelen.md) | Implementeringsinstruksjon og spesifikasjon følger regelen. UTC-/historikkberegning og for svake kollisjonstesthjelpere korrigeres. | [Gjennomgangslogg i spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-2-3-filtrere-pa-11-timersregelen-daglig-hvile.md#review-triage-log), navngitte grense-/sommertidstester og historiske mutasjoner med røde utfall. |
+| [3.2: godkjenning og bemanning](../ki-logg/2026-11-15-godkjenning-bemanning.md) | Oppdraget og implementeringsprompten er bevart. Sene svar, inkonsistent GET-grunnlag, merkeidentitet og transaksjonseierskap rettes. | [Gjennomgangslogg](../../_bmad-output/implementation-artifacts/spec-3-2-godkjenning-og-bemanning.md#review-triage-log) og loggens AD-5-oppfølging beskriver funn, avgjørelser, kjørte tester og grensene for nettleserkontrollen. |
+| [4.3: kostnad](../ki-logg/2026-11-15-story-4-3-kostnad.md) | Brukerprompt, merkostnadsleveranse og rettinger av lønnsvalidering, ny bekreftelse og misvisende tidsavrunding er bevart. | [Gjennomgang og kontroll](../../_bmad-output/implementation-artifacts/spec-4-3-forenklet-kostnad-per-kandidat.md) samt historisk mutasjon av overtidsmerking med den røde meldingen i KI-loggen. |
+| [4.7: ulempe](../ki-logg/2026-11-15-ulempebelastning.md) | Oppdragsreferat og sentralt instruksjonsutdrag, deterministisk beregning og retting av dobbelttelling og desimalvisning. | [Gjennomgangslogg](../../_bmad-output/implementation-artifacts/spec-4-7-ulempebelastning-per-kandidat.md#review-triage-log), [Ragnhilds gjennomgang](../../.logs/ragnhild/985-2026-11-15-17-02-30-gjennomgang-pr-24.md) og [oppfølging av KS-03-rutene](../ki-logg/2026-11-21-oppfolging-pr-24.md). Sistnevnte sier uttrykkelig at de nye radene ikke var mutasjonskontrollert. |
+| [5.4: reservetekst](../ki-logg/2026-11-21-reservetekst-ved-ki-feil.md) | Oppdrag, spesifikasjonsgodkjenning, felles reservetekst og rettinger av tidsavbrudd og statusfelt dokumenteres. | [PR #37-oppfølgingen](../ki-logg/2026-11-22-oppfolging-pr-37.md) bevarer Johannes' rettingsprompt, fem konkrete funn, rettinger og historiske mutasjonsutfall. Den skiller testtransport fra produksjon og testadapter fra ekte demo. |
+| [5.7: demo](../ki-logg/2026-11-22-demo-modus-uten-api-nokkel.md) | Implementeringsprompt og leveranse er bevart. PR #38-oppfølgingen dokumenterer retting av ufullstendig oppslagsidentitet, portbrudd og manglende kildemerking. | [Gjennomgangslogg for oppfølgingen](../../_bmad-output/implementation-artifacts/spec-pr38-demooppslag-og-kildemerking.md#review-triage-log), rettingsprompt og datert backend-/frontend-/nettleserkontroll i samme KI-logg. Tidlig plassholder og senere levert innhold må leses i rekkefølge. |
+| [5.9: preferanseredigering](../ki-logg/2026-11-26-story-5-9-redigere-preferansetekst.md) | Implementeringsprompt, versjonsbasert lagring og rettinger av 404-flyt, radmeldinger og svekket lekkasjetest er bevart. | Samme logg har separate avsnitt for implementeringsgjennomgang, manuell prøve og Johannes' PR #42-gjennomgang, samt navngitte historiske mutasjoner og sluttresultater. Rettingsprompten fra 28.11 er gjengitt; alle mellomliggende prompter er ikke bevart. |
+
+**Tak 300 – kontroll av beslutningskjeden og ny regnekjøring.**
+[ÅB-3-loggen](../ki-logg/2026-11-02-ab-3-ulempebelastning.md) bevarer ordrette
+styrende prompter, leveransen, Mithads gjennomgang og rettingene 02.11:
+det uriktige 136-eksemplet, antatte vakttider og manglende innsjekking av skriptet.
+Gruppas valg er registrert i AV-11, og [PRD §4.3 og §9](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/prd.md)
+beskriver taket som en antakelse basert på regneeksempler, ikke en ekstern fasit.
+
+Ny kjøring: `backend/.venv/Scripts/python.exe scripts/ulempe_regneeksempler.py`
+fra roten, uten nettverk, exit 0. Profil A–G viste avrundede poengsummer
+**0, 79, 108, 135, 182, 248 og 323**, som loggen fra 02.11. Profil E ga
+**182 = 16 + 2 × 32 + 3 × 34**, og ved tak 300 score 39,3. Ved tak 240
+fikk profil F og G begge 0; ved 432 lå B–E på 57,9–81,6. Dette gjenskaper
+det dokumenterte sammenligningsgrunnlaget for valget av 300. Det viser ikke at
+profilene er empirisk representative, eller at domenekodens grensetilfeller er
+verifisert på nytt; skriptet er et separat planleggingsverktøy uten sommertid
+i eksempeluka.
+
+**Kjente hull og kildegrenser.**
+
+- Originalprompter fra planleggingen i september er ikke dokumentert som
+  gjenfunnet. Mangelen er allerede ført i [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md#andre-oppgaver-før-innlevering).
+  Dagens rapportutkast opplyser også om den. Kvitteringen bygger ikke på nye
+  rekonstruerte sitater og lukker ikke dette kildehullet.
+- Ikke alle loggene er komplette transkripter: 2.3 gjengir en forkortet sti i
+  implementeringsinstruksjonen, 4.7 et instruksjonsutdrag, og 5.9 sier at
+  rettingspromptene fra 26.11 ikke føres inn i ettertid. Instruksjon, spesifikasjon
+  og rettingsspor må leses sammen. Påstanden «alle prompter er lagret ordrett»
+  støttes ikke av denne kontrollen.
+- KI-skrevne logger er egenrapportering. Gjennomgangslogger, navngitte menneskelige
+  oppfølginger og historiske kontrollresultater supplerer dem, men gir ingen
+  garanti for hver generert linje. 1.1 dokumenterer egentest, og oppfølgingen av
+  4.7 gikk direkte på `main` uten ny uavhengig gjennomgang. Ingen universell
+  påstand om uavhengig gjennomgang av alle endringer legges til grunn.
+- Gamle «gjenstår»-tekster kan være historisk riktige. Oppfølgingslogger,
+  spesifikasjonenes daterte restkontroller, sprintstatus og vurderingsmatrisens
+  nåstatus brukes for å skille dem fra dagens restarbeid. E-02/T6 og T4s avtalte
+  manuelle sluttkontroll er fortsatt åpne.
+
+**Kvittering:** Kontrolloppdraget i K-05 er oppfylt ved at tilgjengelige spor,
+takets begrunnelse og dokumentasjonshull er undersøkt og rapportert her.
+Lukkingen er en kontrollkvittering på Kims oppdrag, ikke et nytt gruppevedtak om
+loggregler eller en påstand om at arkivet er fullstendig. K-06s aktuelle
+statusrettelser er utført; den samlede leveringskontrollen beholdes i E-02.
