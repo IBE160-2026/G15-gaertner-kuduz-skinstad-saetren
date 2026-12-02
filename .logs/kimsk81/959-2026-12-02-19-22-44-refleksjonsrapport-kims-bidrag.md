@@ -28,3 +28,23 @@ Malen oppgir 3000–5000 ord for hele rapporten. En enkel telling av mellomromsa
 Kim bekreftet underveis: «Lite programmeringserfaring; lærte mest om krav, KI-styring og kvalitetssikring.» Forslaget til 7.4 bygger på denne opplysningen og dokumenterte hendelser. Merknadene rettet mot personer med programmeringsbakgrunn i 4.2, 5.3 og 6.1 er derfor ikke hans oppgave å besvare som erfaren programmerer.
 
 - Kim vurderer gruppeteksten i 2.2, 3.2, 4.1 og 5.2 og tar stilling til skriveforslaget for egen 7.4 på omtrent 250 ord. Føres i `issues.md`.
+
+## 2026-12-02 kl. 19:32 — Kimsk81
+
+### Oppgave
+
+Revidere forslagene med en tydeligere vekt på Kims ønske om et godt grunnlag i brief, PRD, design og øvrig planverk før implementeringen. Mye av hans tid tidlig i prosjektet gikk til dette før han begynte med kodingen. Forslagene skal vises før eventuell godkjenning og endring i rapportfilen.
+
+### Plan
+
+- Les forrige sesjonsnotat og eksisterende tekst i de relevante rapportpunktene.
+- Vinkle 2.2, 3.2, 4.1, 5.2 og personlig refleksjon mot forarbeidet som grunnlag for samarbeid, KI-instruksjoner og senere kontroll.
+- Behold skillet mellom Kims egen prioritering og gruppas felles erfaringer, og unngå å hevde at planleggingen fjernet behovet for senere endringer.
+
+### Resultat
+
+Nye forslag presenteres i samtalen. Den personlige teksten fremhever at Kim ville forstå problemet og ha avklarte krav, design og arkitektur før han gikk inn i implementeringen. Refleksjonen balanserer dette mot at dokumentasjonen krevde vedlikehold og planverket måtte justeres underveis. Ingen påstand om målt tidsbesparelse eller at Kim skrev alle plandokumentene. Rapportfilen er uendret i påvente av godkjenning. Ingen apptester er relevante for skriveforslagene.
+
+### Åpne punkter
+
+- Samme oppfølgingspunkt som ovenfor: Kim tar stilling til de reviderte forslagene før de eventuelt innarbeides i rapporten.
