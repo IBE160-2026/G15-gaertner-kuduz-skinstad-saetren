@@ -85,6 +85,13 @@ GitHub har vært sentralt i samarbeidet. Ved å jobbe i separate brancher har vi
 jobbe parallelt, og gjennom PR-gjennomgangene har vi kunnet komme med innspill til
 hverandres arbeid. I tillegg har alle ført sesjonslogg med en liste over åpne punkter.
 
+Vi brukte mye tid tidlig i prosjektet på å etablere et felles grunnlag gjennom
+produktbrief, PRD, design og arkitektur. Dokumentene ga oss noe konkret å diskutere og
+hjalp oss med å avklare hva applikasjonen skulle gjøre før implementeringen. Teams ble
+brukt til løpende diskusjoner, mens beslutningsreferatet samlet avklaringer som både
+gruppemedlemmene og KI-agentene skulle følge. Senere ble planverket et referansepunkt
+når vi fordelte stories og gjennomgikk hverandres arbeid i GitHub.
+
 **Bruk av KI-verktøy i prosessen.**
 
 - **Utviklingsverktøy:** Claude Code og Codex ble brukt side om side. Agentoppsettet
@@ -276,6 +283,13 @@ starten av prosjektet, etter hvert som vi fikk mer erfaring med arbeidsformen. E
 er regelen om at agentinstruksjonene og loggreglene ikke skulle endres. Den fikk to unntak
 på tre dager og ble erstattet, fordi den hindret vanlig vedlikehold (AV-08).
 
+En utfordring var å holde en felles forståelse av kravene når flere arbeidet med ulike
+deler av prosjektet. Forarbeidet ga oss et utgangspunkt, men nye spørsmål oppstod under
+implementeringen. Vi måtte derfor oppdatere dokumentasjonen og kontrollere at endringer
+ble fulgt opp i berørte stories. Dette tok tid, men var nødvendig for at
+gruppemedlemmene og KI-agentene skulle arbeide etter de samme føringene. Erfaringen
+viser at planleggingen også må følges opp gjennom utviklingen.
+
 ### 3.3 KI-spesifikke utfordringer
 
 En utfordring med KI er at den kan virke svært overbevisende, også når det den leverer,
@@ -312,6 +326,13 @@ som er utelukket av de harde reglene, aldri sendes til KI.
 > Hele seksjon 4 er gruppas vurdering. Stoffgrunnlaget 4 har eksempler og spørsmål.
 
 ### 4.1 Fordeler med KI-assistanse
+
+KI var nyttig allerede i planleggingen. Gjennom spørsmål og forslag hjalp verktøyene
+oss med å konkretisere behov, avgrense løsningen og avdekke spørsmål vi måtte ta
+stilling til. For medlemmer med lite programmeringserfaring ga dette også en vei inn i
+utviklingsarbeidet. Brief, PRD, design og arkitektur ble deretter brukt som grunnlag for
+instruksjonene til KI-agentene og for kontrollen av resultatene. Verdien av KI lå dermed
+både i støtten til forarbeidet og i selve implementeringen.
 
 **Effektivitet og produktivitet:** Bruken av KI har gjort det mulig for oss å utvikle en
 relativt omfattende applikasjon på kort tid. På omtrent seks uker har vi ferdigstilt 30
@@ -424,6 +445,13 @@ ikke kommer tydelig fram, kan brukeren legge for stor vekt på en KI-generert fo
 og oppfatte den som en fasit. Det er særlig viktig i en applikasjon som vår, fordi den
 kan påvirke arbeidshverdagen til ansatte. Det er turnusansvarlig som tar den endelige
 beslutningen og må vite hva beslutningsgrunnlaget består av.
+
+Transparens handler også om å synliggjøre hvordan vi kom fram til løsningen. Planverket
+og beslutningsreferatet dokumenterer kravene og valgene våre, mens KI-loggene viser
+oppgaver, prompter, leveranser og rettelser. Sammen gjør disse sporene det mulig å
+undersøke hvordan KI-forslag ble vurdert og fulgt opp. Samtidig mangler de ordrette
+promptene fra den tidligste planleggingen. Det begrenser hvor presist vi kan dokumentere
+samspillet med KI i denne fasen.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
@@ -651,6 +679,32 @@ erfaringen har gjort meg mer varsom i alt jeg leverer nå, og jeg ber rutinemess
 om dobbeltkontroll før noe regnes som ferdig.
 
 **Kim O. Skinstad:**
+
+Jeg gikk inn i prosjektet med lite programmeringserfaring og ønsket å ha et godt
+grunnlag før jeg begynte med implementeringen. Derfor brukte jeg mye tid i starten på
+produktbriefen og på å gjennomgå og avklare PRD, design og det øvrige planverket. For
+meg var det viktig å forstå problemet vi skulle løse, hvilke krav løsningen måtte
+oppfylle, og hvordan delene skulle henge sammen.
+
+Dette gjorde at mye av mitt tidlige arbeid handlet om avklaringer og dokumentasjon før
+jeg kom i gang med kodingen. Jeg ønsket at både vi og KI-agentene skulle ha tydelige
+føringer å arbeide etter. Senere fikk dokumentene også en funksjon i kvalitetssikringen:
+Vi kunne sammenligne det som var levert, med det vi hadde bestemt.
+
+KI hjalp meg med å konkretisere spørsmål og forstå forslag til løsninger. Samtidig
+måtte jeg ta stilling til forslagene og be om forklaringer når noe var uklart. Det
+viktigste læringsutbyttet mitt ble derfor kravstilling, KI-styring og kvalitetssikring.
+
+Gjennom implementeringen erfarte jeg også at et godt forarbeid må følges opp. Nye
+spørsmål oppstod, og dokumentasjonen måtte justeres. Mange dokumenter kan dessuten gjøre
+det vanskelig å holde oversikt dersom samme informasjon gjentas eller status blir
+utdatert.
+
+Hvis jeg skulle startet på nytt, ville jeg fortsatt prioritert et godt
+planleggingsgrunnlag. Jeg ville samtidig vært tydeligere på hva som måtte avklares før
+implementeringen, og hva vi kunne undersøke underveis. Jeg ville også koblet kravene
+tidligere til konkrete kontroller. Det kunne gjort overgangen fra planlegging til
+implementering tydeligere og gitt meg et bedre grunnlag for å vurdere KI-leveransene.
 
 **Ragnhild Sætren:**
 
