@@ -31,11 +31,13 @@ To punkter er overført til `docs/innlevering/sjekkliste-live-ki.md` og lukket, 
 - Nøkkelsjekk i PowerShell står nå under «Sjekk git-historikken for nøkler», med eget felt for operativsystem og skall.
 - Farger og fokusramme for redigering i 5.9 er nytt underpunkt under «Test fra en ren klone». «Endret grunnlag» i to faner sto der fra før under T4.
 
-Står fortsatt åpne, fordi det ikke finnes noen kilde for at de er løst:
-- Valgfri live-kontroll av terminalfremdriften.
-- Refleksjonsrapporten og septemberpromptene.
-- Innleveringsoppgavene for 5.8, som nå følges opp som T6.
-- Git Bash-testen av `read -rs`.
+Etter Ragnhilds ønske er også resten av punktene, som gruppa har felles ansvar for, flyttet til sjekklisten. Sjekklisten har fått tittelen «Sjekkliste for innlevering: live KI for sensor (story 5.8) og andre oppgaver». Filnavnet er det samme.
+- **Live-kontroll av terminalfremdriften:** står nå under live-punktet i «Test fra en ren klone».
+- **Refleksjonsrapporten, septemberpromptene og samarbeidsverktøyene:** står i den nye seksjonen «Andre oppgaver før innlevering».
+- **Git Bash-testen av `read -rs`:** står i samme seksjon.
+- **Innleveringsoppgavene for 5.8:** sto allerede i sjekklisten og følges opp som T6.
+
+ÅB-8-punktet fikk en «løst»-merknad tidligere i økten, men ble ikke krysset av. Det er rettet. Ingen punkter står åpne i `issues.md`.
 
 ### Åpne punkter
 Ingen nye. Åpne punkter fra tidligere økter står i `issues.md`.
