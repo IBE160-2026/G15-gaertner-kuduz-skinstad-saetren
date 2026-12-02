@@ -75,10 +75,15 @@ gruppemedlemmene og KI-agentene fulgte dem:
   den som merger, tar ansvaret.
 
 **Verktøy for samarbeid og hvordan det fungerte.**
-GitHub (PR-er, gjennomgang og Actions), git og sesjonsloggene.
+Samarbeidet i gruppa har fungert veldig godt gjennom hele prosjektet. Vi har hatt noen
+digitale møter på Teams, men det meste av kommunikasjonen har foregått i Teams-chatten.
+Beslutningene fra møtene er ført i beslutningsreferatet. Vi har ikke hatt konflikter
+underveis, og alle har bidratt. Vi har ulik faglig bakgrunn og ulik erfaring med
+programmering, og det har vi kunnet dra nytte av i prosjektet.
 
-> Fyll inn chat og møter utenom GitHub, og hvordan samarbeidet
-> fungerte. Stoff: stoffgrunnlaget 2.2 og 3.2.
+GitHub har vært sentralt i samarbeidet. Ved å jobbe i separate brancher har vi kunnet
+jobbe parallelt, og gjennom PR-gjennomgangene har vi kunnet komme med innspill til
+hverandres arbeid. I tillegg har alle ført sesjonslogg med en liste over åpne punkter.
 
 **Bruk av KI-verktøy i prosessen.**
 
@@ -93,7 +98,12 @@ GitHub (PR-er, gjennomgang og Actions), git og sesjonsloggene.
   alle har en formell gjennomgang registrert på GitHub. 13 av 44 merget uten, blant annet
   de tidligste.
 
-> Hvordan opplevde dere denne arbeidsformen? Stoff: stoffgrunnlaget 2.2.
+Arbeidsformen med KI-agenter har gjort det mulig for alle å bidra i utviklingen,
+uavhengig av programmeringserfaring. Selv om KI har stått for selve implementeringen og
+mye av gjennomgangen av koden, har vi hatt ansvaret for å ta beslutninger og
+kvalitetssikre arbeidet. Til tider har det blitt mye dokumentasjon, men
+beslutningsreferatet og KI-loggene har vært nyttige for å holde oversikt over hva som er
+gjort.
 
 ### 2.3 Teknologi og verktøy
 
@@ -136,8 +146,19 @@ Hvordan vi brukte KI:
 - De ordrette promptene fra september ble ikke lagret. Fra 23.09 innførte vi en rutine
   for KI-dokumentasjon, og fra 15.10 har alt KI-arbeid en KI-logg med prompten.
 
-> Utfyllende om KI-bruken i planleggingen og hva dere lærte av at
-> promptene mangler. Stoff: stoffgrunnlaget 2.4 og «Det som mangler i repoet».
+Arbeidsformen med BMAD ga oss en strukturert planleggingsprosess. KI stilte spørsmål og
+foreslo løsninger, mens vi diskuterte og tok beslutningene. På den måten måtte vi også ta
+stilling til problemstillinger vi kanskje ikke ville tenkt på selv. Flere av
+beslutningene ble endret underveis, etter hvert som vi fikk bedre forståelse av hvordan
+applikasjonen skulle fungere.
+
+I starten av prosjektet hadde vi ikke gode nok rutiner for å dokumentere KI-bruken.
+Rutinen vi innførte 23.09, gjaldt bare KI-generert kode, og ikke planleggingsdokumentene.
+Beslutningene er dokumentert i memlog-filene, men de opprinnelige promptene mangler. Det
+gjør det vanskeligere å gå tilbake og se hvordan vi kom fram til de ulike beslutningene,
+og hva KI faktisk bidro med. Hvis vi skulle startet prosjektet på nytt, ville vi
+etablert tydeligere rutiner for å dokumentere KI-bruken helt fra starten. Det ser vi
+særlig nytten av nå, når vi skriver refleksjonsrapporten.
 
 **Fase 2: Utvikling (19.10 – desember)**
 
@@ -201,7 +222,26 @@ Hvordan vi brukte KI:
 
 ### 3.2 Samarbeidsutfordringer
 
-> Stoff: stoffgrunnlaget 3.2.
+Vi har hatt få utfordringer knyttet til selve samarbeidet i gruppa. De utfordringene vi
+har hatt, har i hovedsak vært av teknisk karakter.
+
+Når flere har jobbet med ulike stories samtidig, har vi opplevd flettekonflikter i
+GitHub, særlig i felles dokumentasjonsfiler. Som regel hadde begge lagt til linjer på
+samme sted, og konflikten ble løst ved å beholde begge. Vi har også måttet koordinere
+arbeidet når ulike stories har vært avhengige av hverandre, slik at vi unngikk
+dobbeltarbeid eller endringer som kom i konflikt med hverandre. Et eksempel er at
+testdataene i story 1.2 og ulempebelastningen i story 4.7 trengte den samme
+vakthistorikken.
+
+At vi har brukt ulike operativsystemer, har også ført til noen tekniske utfordringer. På
+Windows stoppet for eksempel PowerShell kommandoen `npm`, og løsningen ble skrevet inn i
+README. Samtidig har dette vært en fordel for prosjektet, fordi vi har kunnet teste
+applikasjonen på både Windows og Mac.
+
+Vi har også sett behov for å justere enkelte av reglene og arbeidsrutinene vi satte i
+starten av prosjektet, etter hvert som vi fikk mer erfaring med arbeidsformen. Et eksempel
+er regelen om at agentinstruksjonene og loggreglene ikke skulle endres. Den fikk to unntak
+på tre dager og ble erstattet, fordi den hindret vanlig vedlikehold (AV-08).
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -215,11 +255,23 @@ Hvordan vi brukte KI:
 
 ### 4.1 Fordeler med KI-assistanse
 
-**Effektivitet og produktivitet:**
+**Effektivitet og produktivitet:** Bruken av KI har gjort det mulig for oss å utvikle en
+relativt omfattende applikasjon på kort tid. På omtrent seks uker har vi ferdigstilt 30
+stories og skrevet over 1 100 automatiserte tester. KI har spart oss for mye tid, ikke
+bare på selve programmeringen, men også på planlegging, dokumentasjon, testing og
+feilsøking. En stor fordel har vært at alle i gruppa har kunnet bidra aktivt i
+utviklingen, uavhengig av tidligere programmeringserfaring.
 
-**Læring og forståelse:**
+**Læring og forståelse:** KI har vært et nyttig verktøy for læring underveis i prosjektet.
+Vi har kunnet stille spørsmål og få forklaringer tilpasset vårt eget kunnskapsnivå. Det
+har vært særlig nyttig fordi vi har ulik teknisk kompetanse i gruppa.
 
-**Kvalitet på koden:**
+**Kvalitet på koden:** Vi har hatt god nytte av arbeidsformen der én KI-agent
+implementerer koden, mens andre KI-agenter går gjennom den. Gjennomgangsagentene har
+flere ganger oppdaget feil og mangler som implementeringsagenten hadde oversett. I
+innloggingen ga gjennomgangen for eksempel 25 funn, og 13 av dem ble rettet. KI har også
+gjort det mulig å teste grundig på relativt kort tid, blant annet med mutasjonstesting
+for å kontrollere kvaliteten på selve testene.
 
 ### 4.2 Begrensninger og ulemper
 
@@ -257,7 +309,43 @@ bruke de forslagene KI presenterer, så KI kan både bidra til og begrense kreat
 
 ### 5.1 Ansvar og eierskap
 
+Vi mener at ansvaret for koden ligger hos oss, uavhengig av om den er skrevet av KI eller
+av oss selv. Vi har også skrevet inn i AGENTS.md at hvert gruppemedlem er ansvarlig for
+kvalitetssikringen av eget arbeid. Selv om vi bruker KI til å gå gjennom koden, er det vi
+som til slutt godkjenner den.
+
+For å sikre kvaliteten har vi brukt automatiserte tester, manuell testing, uavhengige
+KI-agenter og gjennomgang av hverandres PR-er. Som beskrevet tidligere i rapporten har vi
+flere eksempler på at KI ikke har fanget opp alle feil, og vi kan derfor ikke overlate
+hele kvalitetssikringen til KI.
+
+Selv om KI har skrevet det meste av koden, føler vi at appen er vår. Det er vi som har
+kommet på ideen, definert behovet, stilt krav til funksjonaliteten og tatt beslutningene
+om hvordan den skal fungere. Opphavsrett har vi ikke tatt stilling til, og repoet har
+heller ingen lisensfil. Hvis vi skulle videreutviklet applikasjonen til et kommersielt
+produkt, måtte vi satt oss bedre inn i rettighetene knyttet til KI-generert kode,
+lisensene til bibliotekene vi bruker, og hvem som har rett til å bruke og videreutvikle
+applikasjonen.
+
 ### 5.2 Transparens
+
+Vi mener det er viktig å være åpne om hvordan KI er brukt i prosjektet. I et fag om
+programmering med KI er det særlig relevant å synliggjøre hva KI har bidratt med, hvilke
+beslutninger vi selv har tatt, og hvordan vi har kvalitetssikret arbeidet. Vi har
+dokumentert bruken av KI gjennom KI-logger med prompt, resultat og rettelser,
+sesjonslogger og merking av commits i GitHub. Til tider har det blitt mye dokumentasjon,
+men vi ser nytten av å kunne gå tilbake og finne ut hvorfor ulike løsninger ble valgt,
+hvilke feil som ble gjort, og hvordan de ble rettet. Uten denne dokumentasjonen ville det
+også vært vanskeligere for sensor å vurdere vårt eget bidrag til prosjektet.
+
+Vi har også vært opptatt av åpenhet om KI-bruken i selve applikasjonen. Brukeren skal
+kunne skille mellom forklaringer som er laget av KI, og informasjon som kommer fra
+regelmotoren. Hver forklaring merkes derfor, for eksempel med «KI-generert» og
+modellnavnet, eller med «Satt sammen fra beregnede tall, ikke KI-generert». Hvis dette
+ikke kommer tydelig fram, kan brukeren legge for stor vekt på en KI-generert forklaring
+og oppfatte den som en fasit. Det er særlig viktig i en applikasjon som vår, fordi den
+kan påvirke arbeidshverdagen til ansatte. Det er turnusansvarlig som tar den endelige
+beslutningen og må vite hva beslutningsgrunnlaget består av.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
@@ -283,6 +371,25 @@ kontrollere at den fungerer.
 > merknaden før innlevering.
 
 ### 5.4 Arbeidsmarkedet
+
+Vi tror at økt bruk av KI vil endre arbeidsoppgavene innen IT. Behovet for å skrive kode
+manuelt kan bli mindre, mens evnen til å stille gode krav, vurdere tekniske løsninger og
+kvalitetssikre arbeidet blir viktigere. Vi tror likevel ikke at behovet for erfarne
+utviklere vil forsvinne. Gjennom prosjektet har vi flere eksempler på at menneskelig
+kompetanse har vært nødvendig for å vurdere og korrigere forslagene fra KI (se 4.2 og
+6.2).
+
+Vi tror også at skillet mellom IT-folk og personer med annen fagkompetanse kan bli mindre.
+Gjennom prosjektet har vi erfart at det er mulig å bidra aktivt i utviklingen av en
+applikasjon uten programmeringsbakgrunn. Å forstå fagområdet, brukernes behov og hvilke
+problemer man ønsker å løse, kan derfor bli en enda viktigere kompetanse i
+systemutvikling framover.
+
+Vi har ulik faglig bakgrunn og vil nok ha ulik nytte av det vi har lært gjennom prosjektet
+i karrierene våre. Felles for oss er at vi har fått erfaring med hvordan KI kan brukes som
+arbeidsverktøy, og bedre forståelse av hvilke begrensninger det har. Vi tror evnen til å
+bruke KI effektivt og samtidig være kritisk til det KI leverer, vil bli en viktig
+kompetanse i arbeidslivet generelt, ikke bare innen IT.
 
 ### 5.5 Datasikkerhet og personvern
 
@@ -427,8 +534,24 @@ brukt til å kontrollere at den ferdige applikasjonen gir samme resultat.
 **2. PRD-en har fått mange tillegg gjennom vedtak. Hvilke detaljer godtok dere fra
 KI-forslag uten å kutte, og hvilke hører egentlig hjemme i testplan eller arkitektur?**
 
-> Stoff: PR #18 (PRD-rettingene etter tilbakemeldingen) og
-> stoffgrunnlaget 7.
+Vi har nok vært mer opptatt av at innholdet KI foreslo var riktig, enn av om det hørte
+hjemme i det aktuelle dokumentet. Et eksempel er kravet om at taket på Ulempepoeng skulle
+være konfigurerbart. KI la også inn detaljer om hvordan dette skulle løses teknisk, som en
+navngitt parameter i domenekjernen og ikke som en miljøvariabel. Det godtok vi, selv om
+det egentlig hørte hjemme i arkitekturdokumentet. Det samme gjelder henvisninger til
+skript og konkrete testdata, som heller burde stått i testplanen.
+
+BMAD-rammeverket legger opp til mye dokumentasjon, og når KI fortløpende oppdaterer
+dokumentene etter hvert som vi tar nye beslutninger, er det lett å miste oversikten. Vi
+har nok ikke vært kritiske nok til hvor KI plasserer informasjonen, eller hvor detaljert
+den trenger å være. Det er også interessant at PRD-en ble lengre, fra rundt 6 500 til
+rundt 7 300 ord, selv etter at vi hadde gjort endringer etter tilbakemeldingen fra
+faglærer.
+
+Hvis vi skulle gjort dette på nytt, ville vi vært mer bevisste på formålet med de ulike
+dokumentene og gitt KI tydeligere føringer for hva som skal dokumenteres hvor. Vi ville
+også satt av tid til å rydde i eksisterende dokumentasjon, i stedet for å stadig legge til
+ny informasjon.
 
 ---
 
