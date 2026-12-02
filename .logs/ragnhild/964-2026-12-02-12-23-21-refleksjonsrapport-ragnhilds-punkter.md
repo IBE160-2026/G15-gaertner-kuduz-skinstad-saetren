@@ -20,6 +20,12 @@ Ragnhild begynner på sine punkter i refleksjonsrapporten, etter forslaget til f
 - 5.5 er fylt ut med Ragnhilds tekst. Agenten la til «Filene inneholdt ingen hemmeligheter» (fra commit `e759d41`) og setningen om AV-21, og byttet «Claude» med «KI-agenten», fordi `e759d41` ikke sier hvilken agent som laget Playwright-filene. Ragnhild godkjente endringene. Kontrollert i koden (`backend/adaptere/ki/openrouter.py`): tolkningen sender bare preferanseteksten, og avveiningen sender bare kandidat-ID, plass og poeng, ikke navn. Ingen test sjekker eksplisitt at navn aldri sendes i avveiningskallet.
 - 4.2 er fylt ut med Ragnhilds tekst. PR #16-funnet er kontrollert i `2026-11-12-godkjenningsflaten.md` («Retting etter PR-gjennomgang»). Agenten hadde først skrevet at Ragnhild oppdaget at ulempeforslaget ville fjerne preferansen. Loggene viser at Claude oppdaget det, og det ble rettet før teksten ble lagt inn. Hvem som laget forslaget 40/35/25 (time/ulempe/kostnad), står ikke i repoet, og Ragnhild husker det ikke. Teksten er derfor nøytral. Spørsmålet om KI hindret læring er utsatt til 5.3.
 - 5.3 er fylt ut med Ragnhilds tekst og svarer også på spørsmålet fra 4.2 om KI hindret læring. Agenten gjorde bare språkrettinger og snudde én setning, slik at den ikke gjentar 4.2. Ingen tillegg. Alle seks punktene er dermed ferdige. Etter Ragnhilds ønske er `docs/emne/refleksjonsrapport.md` ikke committet.
+- **Omarbeidet til gruppetekst.** Ragnhild påpekte at malen er en gruppesrapport uten «Skrives av»-felt. Feltene ble lagt til i skjelettet (`7a29a52`), og bare 7.4 er individuell. Agenten skrev først forslagene rett inn i filen i stedet for å vise dem. Ragnhild stoppet det, og ingenting ble endret (lagret som tilbakemelding i minnet). Deretter ble forslagene vist i chat, ett om gangen, og godkjent:
+  - 3.1, 4.2, 5.3, 5.5, 6.2 og 7.5 er skrevet om til vi-form. Ragnhild er nevnt med navn der det forklarer hvem som gjorde hva (6.2, 5.5, 4.2 og 7.5). Setningen om henne er tatt ut av problemet i 3.1.
+  - Det personlige er samlet i hennes del av 7.4, med hennes egne formuleringer.
+  - Merknaden «Til gruppa» i 4.2 og 5.3 ber medlemmene med programmeringsbakgrunn legge til sin erfaring.
+  - Alle «Skrevet av Ragnhild Sætren» og alle 20 «Skrives av: ______» er fjernet. Stoffhenvisningene er beholdt, og kommentaren øverst er oppdatert.
+- `docs/emne/refleksjonsrapport.md` er fortsatt ikke committet.
 - Observasjon: stoffgrunnlaget 5.5 sier fortsatt at ÅB-8 (sensornøkkelen) er åpen. Den ble avgjort med AV-21 (28.11).
 
 ### Åpne punkter
