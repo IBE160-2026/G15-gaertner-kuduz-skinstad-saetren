@@ -245,3 +245,43 @@ Fire eksisterende punkter videreføres og er ført i [issues.md](issues.md):
 - E-02 kontrolleres på siste `main`-commit før fristen 15.12; T6 og de manuelle kontrollene følger innleveringssjekklisten. Nøkkelbytte etter sensur er fortsatt en senere oppgave.
 
 Ingen nye avkryssinger. Fremtidig flerprosessdrift er bevart i utsatt arbeid og gjenåpnes som implementasjonsoppgave dersom driftsomfanget utvides.
+
+## 2026-12-02 kl. 19:53 — Kimsk81
+
+### Oppgave
+
+Brukeren ba uttrykkelig om å gjennomføre kontroll og kvittering for punkt 1, dokumentstatus og K-05, slik at dette kunne lukkes. De tre øvrige punktene skulle beholdes.
+
+### Plan
+
+- Les sensorveiledningen, K-05/K-06, forrige kontroll, punktlisten og den eksisterende loggrutinen.
+- Gjennomfør en avgrenset innholdskontroll av ÅB-3 og åtte leveranser fra alle fem epics: 1.1, 2.3, 3.2, 4.3, 4.7, 5.4, 5.7 og 5.9. Les oppdrag/instruksjoner, leveranser, konkrete rettinger, gjennomgangsnotater og historiske kontrollresultater, med relevante oppfølgingslogger og spesifikasjoner.
+- Gjenskap regnegrunnlaget bak tak 300 uten nettverk. Før kvitteringen i eksisterende beslutningsreferat, rett de identifiserte statusrestene og oppdater vurderingsmatrisen og punktlisten. Kontroller lenker, bevaring av historikk og endringsomfang.
+
+### Resultat
+
+**Punkt 1 er lukket.** [Kontrollkvitteringen i referatet §14.3](../../docs/beslutninger/avklaringspunkter.md#143-k-05-kontroll-og-kvittering-2026-12-02) dokumenterer utvalget og konkrete oppgave-/instruksjons-, leveranse-, rettings-, gjennomgangs- og kontrollspor. Kontrolloppgaven i K-05 er oppfylt ved at tilgjengelige spor og hull er undersøkt og rapportert. Det er ikke gitt en fullstendighetsgaranti for alle commits, KI-økter eller testpåstander, og kvitteringen er ikke en ny menneskelig kodegodkjenning eller en ny gruppeavgjørelse om loggregler.
+
+Kontrollen fant både tilgjengelige bevis og grenser som er ført uttrykkelig:
+
+- ÅB-3-loggen bevarer styrende prompter, feil i det opprinnelige regneeksemplet, retting av antatte vakttider, Mithads gjennomgang og innsjekking av skriptet. AV-11/PRD dokumenterer taket som et valgt modellparameter basert på antatte profiler, ikke en empirisk fasit.
+- Originalprompter fra september er ikke gjenfunnet. Denne mangelen følges allerede i innleveringssjekklisten; ingen rekonstruerte sitater er innført. 2.3 gjengir en forkortet instruksjonssti, 4.7 et instruksjonsutdrag, og 5.9 opplyser at rettingspromptene fra 26.11 ikke føres inn i ettertid. Instruksjoner og spesifikasjoner må leses sammen.
+- Gjennomgangsformen varierer. 1.1 dokumenterer egentest, og oppfølgingen av 4.7 gikk direkte på `main` uten ny uavhengig gjennomgang. Derfor er matrisens tidligere universelle formulering om lik gjennomgangsform for hver ferdig story presisert. Historiske testpåstander er behandlet som historisk dokumentasjon; blant annet opplyser 4.7-oppfølgingen uttrykkelig at de nye KS-03-radene ikke var mutasjonskontrollert.
+
+Ny kjøring fra roten: `backend/.venv/Scripts/python.exe scripts/ulempe_regneeksempler.py`, exit 0, uten nettverk. Profil A–G ga avrundede poengsummer 0, 79, 108, 135, 182, 248 og 323. Profil E ga 182 = 16 + 2 × 32 + 3 × 34 og score 39,3 ved tak 300. Tak 240 ga både F og G score 0, og tak 432 ga B–E score 57,9–81,6. Dette gjenskaper tallgrunnlaget fra 02.11; det viser ikke at profilene er empirisk representative eller at domenekodens sommertids-/grensetilfeller er kontrollert på nytt.
+
+Referatets metadata, §2, K-05/K-06, vedtaksloggen og §14 har oppdatert nåstatus med bevart historikk. T4 er omtalt som levert i PR #44 (`f5a83f4`), med avtalt manuell sluttkontroll fortsatt åpen. K-06s aktuelle statussamordning er utført; E-02s generelle dokument-/leveransekontroll er beholdt. Vurderingsmatrisen har fått direkte bevislenke til kvitteringen og en presisering av gjennomgangsform. `issues.md` har datert lukking og **tre gjenværende åpne avkryssinger**.
+
+Dokumentendringene er committet separat i `e3bbf6a` (**bare** `docs/beslutninger/avklaringspunkter.md` og `docs/emne/vurderingsmatrise.md`). Endringen i tidligere dokumentasjon er begrunnet i commit-meldingen: ny kontroll og foreldet status, samt for kategorisk beskrivelse av gjennomgangsformen. Ingen appkode, datamodell, testkrav eller loggregler er endret. Rapportutkastet og den nye KI-loggen for Kims rapportbidrag var allerede arbeidsendringer og er holdt urørt og utenfor commitene i denne oppgaven.
+
+Kvalitetssikring: **48 nye lokale lenker med eventuelle ankre bestod**, UTF-8 er kontrollert, hele den tidligere §11-loggen er bevart som prefiks foran det nye tillegget, og de opprinnelige P-vedtaksradene er bevart. Navngitte historiske testeksempler for 2.3, 5.4 og 5.9 finnes fortsatt i testkoden. `git diff --check` bestod, og dokumentcommiten inneholder bare de to avtalte dokumentene. Ingen nye apptester, mutasjoner, nettleserprøver, live-kall eller nøkkellesing er utført. Sesjonsloggen og punktlisten committes i egen avgrenset loggcommit; ingen push.
+
+### Åpne punkter
+
+Tre eksisterende punkter videreføres i [issues.md](issues.md):
+
+- Gruppa vedtar eller avviser generell videreføring av eksakte versjonslåser.
+- Gruppa aksepterer det avgrensede lokale behovsbeviset, eller dokumenterer mer før sterkere valideringspåstander brukes.
+- E-02/T6 og de avtalte manuelle sluttkontrollene gjennomføres på innleveringsversjonen etter sjekklisten. Senere nøkkelbytte følger samme eksisterende plan.
+
+Ingen nye avkryssinger. Kjente historiske dokumentasjonshull står i kvitteringen og eksisterende innleveringssjekkliste; de er ikke fremstilt som borte ved lukkingen av kontrolloppgaven.
