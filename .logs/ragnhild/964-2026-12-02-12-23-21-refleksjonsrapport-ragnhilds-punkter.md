@@ -1,0 +1,22 @@
+# Refleksjonsrapport: Ragnhilds punkter
+
+## 2026-12-02 kl. 12:23 — Ragnhild
+
+### Oppgave
+Ragnhild begynner på sine punkter i refleksjonsrapporten, etter forslaget til fordeling hun har sendt gruppa: 7.5 spm. 1 (taket på 300 Ulempepoeng), 3.1 utfordring A (tid og sommertid), 4.2 begrensninger, 5.3 læring, 5.5 datasikkerhet og 6.2 standarder. Refleksjonen skal være hennes egen. Agenten samler fakta, kontrollerer og foreslår språk.
+
+### Plan
+- Lese `docs/emne/refleksjonsrapport.md` og `refleksjonsrapport-stoffgrunnlag.md` og kartlegge stoffet for hvert punkt.
+- Ett punkt om gangen, og 7.5 først. Fakta hentes fra K-01, AV-07, KI-loggen `docs/ki-logg/2026-11-02-ab-3-ulempebelastning.md`, `scripts/ulempe_regneeksempler.py` og `backend/tester/regelmotor/test_ulempebelastning.py`.
+- Ragnhild skriver svaret. Agenten kontrollerer fakta og foreslår små språkendringer uten å endre meningen.
+
+### Resultat
+- Skriptet er kjørt (profil E gir 182 p), og summen er kontrollert for hånd: 4 × 7 + 2 × 21 + 2 × 16 + 2 × 17 + 2 × 23 = 182.
+- Funn: ingen test sammenligner regneeksemplene i skriptet med domenekoden fra story 4.7. Domenetesten kontrollerer taket separat (100 natttimer gir 300 p og score 0).
+- AV-07 kontrollert: fasiten skal være «forhåndsberegnet» og ikke kopieres fra programresultatet. Det stemmer med Ragnhilds tekst.
+- 7.5 spm. 1 i `docs/emne/refleksjonsrapport.md` er fylt ut med Ragnhilds tekst («Skrevet av Ragnhild Sætren»). Agenten foreslo endringene og Ragnhild godkjente dem: flyttet én setning, la til AV-07, skrev «Ulempepoeng» og satte inn regnestykket 151/136. Rapportendringen er ikke committet.
+- Observasjon til 5.5: stoffgrunnlaget sier at ÅB-8 (sensornøkkelen) er åpen, men den ble avgjort med AV-21 (28.11).
+
+### Åpne punkter
+- Ragnhilds resterende punkter i refleksjonsrapporten: 3.1 A, 4.2, 5.3, 5.5 og 6.2. Husk at ÅB-8 er avgjort (AV-21) når 5.5 skrives.
+- Valgfritt, og gruppa avgjør: en test som viser at domenekoden gir samme Ulempepoeng som regneeksemplene, for eksempel at profil E gir 182 p.
