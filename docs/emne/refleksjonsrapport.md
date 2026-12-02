@@ -305,6 +305,25 @@ Hvordan vi brukte KI:
 
 **Ragnhild Sætren:**
 
+### 7.5 Svar på faglærers refleksjonsspørsmål
+
+Faglærer Bård Pettersen stilte to refleksjonsspørsmål i tilbakemeldingen på PRD-en 12.11
+(§7 i `_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md`).
+
+**1. Taket på 300 Ulempepoeng bygger på regneeksempler (PRD §9). Hvordan kontrollerte
+dere at eksemplene og skriptet stemte, og hva hadde dere gjort hvis en håndregning ga et
+annet svar enn skriptet?**
+
+> Skrives av: ______. Stoff: K-01 i beslutningsreferatet,
+> `docs/ki-logg/2026-11-02-ab-3-ulempebelastning.md` og
+> `scripts/ulempe_regneeksempler.py`.
+
+**2. PRD-en har fått mange tillegg gjennom vedtak. Hvilke detaljer godtok dere fra
+KI-forslag uten å kutte, og hvilke hører egentlig hjemme i testplan eller arkitektur?**
+
+> Skrives av: ______. Stoff: PR #18 (PRD-rettingene etter tilbakemeldingen) og
+> stoffgrunnlaget 7.
+
 ---
 
 ## 8. Vedlegg
