@@ -25,8 +25,9 @@ Lukket i `issues.md` (4 av 12):
 - **PR for 5.8 ikke åpnet:** løst, PR #41 er godkjent av Mithad og merget 2026-11-23.
 - **Brutt lenke i `til-sensor-innlogging.md`:** bortfalt, filen er slettet i `b664432`.
 
+Etter avgjørelse fra Ragnhild er også punktet om å si fra til Kim om INFO-meldingen for demo lukket, fordi PR #38 er merget.
+
 Står fortsatt åpne, fordi det ikke finnes noen kilde for at de er løst:
-- Beskjed til Kim om INFO-meldingen for demo. Det er ikke dokumentert at beskjeden er gitt. PR #38 er merget.
 - Valgfri live-kontroll av terminalfremdriften.
 - Refleksjonsrapporten og septemberpromptene.
 - Innleveringsoppgavene for 5.8, som nå følges opp som T6.
