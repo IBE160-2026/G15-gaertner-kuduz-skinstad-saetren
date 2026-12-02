@@ -39,5 +39,11 @@ Etter Ragnhilds ønske er også resten av punktene, som gruppa har felles ansvar
 
 ÅB-8-punktet fikk en «løst»-merknad tidligere i økten, men ble ikke krysset av. Det er rettet. Ingen punkter står åpne i `issues.md`.
 
+Søk etter promptene fra planleggingen i september:
+- **Lokale Claude Code-økter:** den eldste økten på Ragnhilds Mac er fra 2026-11-21. Claude Code sletter økter som er eldre enn 30 dager, så øktene fra september finnes ikke lenger.
+- **Chathistorikk:** Ragnhild har ingen chatlogger fra september, heller ikke fra arbeidet med epics og stories 29.09 (`9e810ba`, `c48e044`).
+- **Repoet:** promptene ligger ikke der. Planleggingsmappene har memlog-filer, som er sammendrag av stegene og beslutningene.
+- **Videre:** i refleksjonsrapporten vises det til memlog-filene, og det står ærlig at promptene fra september ikke ble lagret. Kim, Johannes og Mithad kan fortsatt sjekke sin egen historikk. Punktet står i sjekklisten for innlevering.
+
 ### Åpne punkter
 Ingen nye. Åpne punkter fra tidligere økter står i `issues.md`.
