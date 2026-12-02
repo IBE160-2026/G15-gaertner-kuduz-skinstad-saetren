@@ -169,12 +169,35 @@ Hva vi gjorde:
 - Etter epic 5 holdt vi et retrospektiv og gjennomførte tiltakene T1–T4.
 
 Hvordan vi brukte KI:
-- Hver story fikk en spesifikasjon (`_bmad-output/implementation-artifacts/`). En
-  KI-agent implementerte den, og tre andre KI-agenter gjennomgikk koden. Hva
-  gjennomgangen fant, og hva som ble gjort med hvert funn, står i spesifikasjonens
-  «Review Triage Log».
-- Hver story med KI-generert kode har en KI-logg. Den viser oppgaven, prompten, hva
-  modellen leverte, hva som ble rettet og hvordan resultatet ble kvalitetssikret.
+
+Hver story fulgte den samme arbeidsflyten:
+
+1. Eieren av storyen lager en egen branch og setter storyen til «in-progress».
+2. En KI-agent samler konteksten fra planverket, og storyen får en spesifikasjon med
+   akseptkriterier (`_bmad-output/implementation-artifacts/`).
+3. En implementeringsagent skriver koden og testene etter spesifikasjonen.
+4. Tre gjennomgangsagenter som ikke har sett implementeringen, går gjennom koden. Hvert
+   funn blir rettet, utsatt eller avvist med begrunnelse, og føres i spesifikasjonens
+   «Review Triage Log».
+5. Sier en spesifikasjon eller logg at en test viser noe, skal det bevises ved å bryte
+   koden med vilje og se at testen blir rød (mutasjon).
+6. Et annet gruppemedlem går gjennom PR-en, ofte med egen KI-hjelp, og funnene rettes
+   før merge.
+7. Arbeidet dokumenteres i en KI-logg med oppgaven, prompten, hva modellen leverte, hva
+   som ble rettet og hvordan resultatet ble kvalitetssikret, og i sesjonsloggen.
+
+Et eksempel på steg 6 er Johannes' gjennomgang av PR #34 (story 5.2). Den første
+prompten, ordrett:
+
+> hent siste endringer fra repoet. Start gjennomgang av PR 34. Gi meg et overblikk over
+> PR'en, kjør review, gå igjennom arbeidet som er gjort og start kjøringen av underagenter
+> som utforsker og utfordrer problemene du finner.
+
+KI kjørte tre uavhengige gjennomganger og deretter fire agenter som skulle forsøke å
+avkrefte funnene. Gjennomgangen fant blant annet at testen som skulle vise at preferansen
+påvirker rangeringen, ble grønn selv når koden ble ødelagt med vilje. Testen ble skrevet
+om. I den andre prompten bestemte Johannes hvilke funn som skulle rettes, og hvordan.
+Begge promptene står i [KI-loggen](../ki-logg/2026-11-20-rangering-tolkede-preferanser.md).
 
 | Status ved utgangen av november | Tall |
 |---|---|
@@ -183,9 +206,6 @@ Hvordan vi brukte KI:
 | Commits på `main` | over 800 |
 | KI-logger | 59 |
 | Tester bestått 29.11 (PR #44) | 945 backendtester, 52 modultester og 147 komponenttester i frontend |
-
-> Utfyllende om utviklingsfasen. Eksempel på en hel prompt:
-> `docs/ki-logg/2026-11-20-rangering-tolkede-preferanser.md`. Stoff: stoffgrunnlaget 2.4.
 
 ---
 
@@ -337,7 +357,27 @@ bruke de forslagene KI presenterer, så KI kan både bidra til og begrense kreat
 
 ### 4.3 Sammenligning: Med og uten KI
 
+Uten KI ville vi sannsynligvis redusert omfanget av prosjektet betraktelig. Det er ikke
+bare programmeringen som ville vært krevende, men også det tekniske oppsettet,
+arkitekturen, testingen og feilsøkingen. Samtidig ville mengden dokumentasjon nok vært
+mye mindre, og vi ville hatt bedre forståelse av vår egen kode og færre feil av typen der
+informasjon forsvinner i sammendrag (se 3.3).
+
+Det er vanskelig å si om appen hadde blitt bedre eller dårligere, men den hadde helt
+sikkert vært mindre, og testingen mindre omfattende. Tre uavhengige gjennomganger og
+mutasjonstesting for hver story hadde vært vanskelig å få til uten KI.
+
+Læringsutbyttet ville også vært annerledes. Uten KI ville det naturlig nok vært mer fokus
+på programmering, mens vi i dette prosjektet har kunnet bruke mer tid på kravstilling,
+utviklingsprosessen, testing og kvalitetssikring.
+
 ### 4.4 Samlet vurdering
+
+Samlet sett har fordelene vært betydelig større enn ulempene. KI har gjort det mulig å
+utvikle en mer omfattende applikasjon enn vi ellers ville klart innenfor prosjektets
+tidsramme. Samtidig har vi erfart at effektiviteten KI gir, forutsetter at vi selv er
+aktive og kritiske i utviklingsprosessen. Den viktigste lærdommen er at vi kan overlate
+store deler av arbeidet til KI, men ikke ansvaret for resultatet.
 
 ---
 
@@ -507,25 +547,70 @@ testene.
 
 ### 6.3 Fremtidig utvikling
 
+Vi tror at programvareutvikling framover i større grad vil handle om å styre KI-agenter
+enn om å skrive kode selv. Erfaringene fra prosjektet viser at gode spesifikasjoner og
+tydelige krav blir viktigere når KI står for implementeringen. Samtidig vil teknisk
+kompetanse fortsatt være nødvendig for å forstå hvordan systemet henger sammen, vurdere
+løsningsforslag og oppdage feil. Hvilke ferdigheter vi tror blir viktigere, står i 5.4.
+
+Når KI gjør det enklere å produsere store mengder kode og dokumentasjon, blir det viktig
+å bevare oversikten og sikre at det som produseres, faktisk er nødvendig. Vi anbefaler
+derfor at man bruker KI i en prosess med uavhengig gjennomgang av koden, kontroll av at
+testene faktisk fanger feil, menneskelig godkjenning før endringer tas inn, og
+dokumentasjon av KI-bruken helt fra starten.
+
 ---
 
 ## 7. Konklusjon og læring
 
 ### 7.1 Viktigste lærdommer
 
-> 3–5 lærdommer. Kilder: stoffgrunnlaget 7.
-
-1.
-2.
-3.
+1. **Vi kan overlate store deler av arbeidet til KI, men ikke ansvaret for resultatet.**
+   Det er vi som tar beslutningene og godkjenner arbeidet (4.4, 5.1).
+2. **KI virker overbevisende, også når den tar feil.** Det KI leverer, må derfor
+   kontrolleres, enten det er kode, tester, regnestykker eller sammendrag (3.3, 7.5).
+3. **Grønne tester er ikke nok.** Testene må selv testes, for eksempel ved å bryte koden
+   med vilje og se at testen blir rød (3.1, 6.2).
+4. **Rutiner for å dokumentere KI-bruken må være på plass fra starten.** Promptene fra
+   planleggingen og skriptet bak taket på 300 Ulempepoeng ble ikke lagret i tide (2.4,
+   7.5).
+5. **Fagkunnskap og gode krav blir like viktig som programmering.** Prosjektet viste også
+   at man kan bidra aktivt i utviklingen uten programmeringsbakgrunn (4.1, 5.4).
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-- Tekniske valg:
-- Bruk av KI:
-- Samarbeid og organisering:
+- **Tekniske valg:** Vi ville i større grad sett på koden som helhet underveis i
+  utviklingen, i stedet for hovedsakelig å vurdere hver story isolert. Det kunne bidratt
+  til å oppdage duplisering av kode tidligere og redusert den tekniske gjelden (6.1).
+- **Bruk av KI:** Vi ville etablert tydeligere rutiner for å dokumentere KI-bruken
+  allerede fra prosjektstart. Vi ville også gitt KI tydeligere føringer for omfanget av
+  dokumentasjonen og for hva som hører hjemme i de ulike dokumentene (2.4, 7.5). Underveis
+  i prosjektet har vi blitt mer bevisste på hvor viktig det er å utfordre KI på forslag
+  og be om begrunnelser.
+- **Samarbeid og organisering:** Samarbeidet og arbeidsfordelingen har fungert godt, og
+  vi ser ingen grunn til å gjøre store endringer i måten vi organiserte gruppa på. Vi
+  kunne likevel vært mer konsekvente med formell gjennomgang og godkjenning av PR-er fra
+  starten av prosjektet. 13 av 44 PR-er ble merget uten registrert gjennomgang, blant dem
+  de tidligste.
 
 ### 7.3 Anbefalinger
+
+- **Råd om effektiv bruk av KI:** Bruk god tid på planlegging og spesifikasjoner før
+  implementeringen starter. La gjerne KI stille spørsmål og komme med løsningsforslag,
+  men ta beslutningene selv. Bruk også KI som et læringsverktøy, og be om forklaringer
+  tilpasset eget kunnskapsnivå. Manglende programmeringserfaring trenger ikke være et
+  hinder for å bidra aktivt i utviklingen.
+- **Fallgruver å unngå:** Ikke godta forslag eller godkjenn arbeid bare fordi KI gir en
+  overbevisende forklaring. At KI rapporterer at en oppgave er ferdig, eller at alle
+  tester består, betyr ikke nødvendigvis at løsningen er riktig (3.3). Unngå også at
+  dokumentasjonen vokser ukontrollert, og etabler rutiner for å logge KI-bruken fra
+  første dag (2.4, 7.5).
+- **Beste praksis vi oppdaget:** Bruk separate KI-agenter til å implementere og gå
+  gjennom koden. Mutasjonstesting er også en nyttig metode for å kontrollere kvaliteten
+  på testene (3.1). Vi anbefaler et felles beslutningsreferat og tydelige
+  agentinstruksjoner, slik at alle gruppemedlemmene og KI-agentene arbeider etter de
+  samme vedtatte føringene. Hos oss var det beslutningsreferatet med ID-er og
+  `AGENTS.md`, som både Claude Code og Codex leste.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
