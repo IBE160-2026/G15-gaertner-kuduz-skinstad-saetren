@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-19-2026 18:07
-last_updated: 11-28-2026 11:35
+last_updated: 12-04-2026 22:51
 project: IBE160 Programmering med KI
 project_key: NOKEY
 tracking_system: file-system
@@ -154,11 +154,12 @@ action_items:
     owner: "gruppa"
     status: done
   - epic: 1
-    action: "Story 1.1 (PR #3): gruppa godtar eller avviser at versjonene er låst
-      eksakt etter Stack-tabellen (FastAPI 0.141.1, React 19.3.0, Vite 8.3.1, TypeScript
-      7.0.2) selv om nyere finnes."
+    action: "Story 1.1 (PR #3), generell versjonslåsepolicy: viderefør eksakte
+      avhengighetslåser i sporede filer. Oppdateringer gjøres kontrollert med relevante
+      tester, bygg og CI på støttede minsteversjoner og CI-versjoner."
     owner: "gruppa"
-    status: open
+    status: done # 2026-12-04: Kim O. Skinstad bekreftet på vegne av gruppa, AV-23. Ingen pakkeoppdatering kreves nå. Tidligere konkrete versjonstall er historikk, ikke varig fasit.
+    ref: "docs/beslutninger/avklaringspunkter.md"
   - id: "epic-5-retro-t1-avstem-spine"
     epic: 5
     action: "T1: Avstem ARCHITECTURE-SPINE.md: driftslogging besluttet (vis_applogg_i_terminalen),

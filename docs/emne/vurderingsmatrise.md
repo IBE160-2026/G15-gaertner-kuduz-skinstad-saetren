@@ -24,6 +24,14 @@ kjente hull: blant annet manglende originalprompter fra september, forkortede
 instruksjoner og variasjon i gjennomgangsform. Dette er bevis for kriterium 1 og 3,
 ikke en fullstendighetsgaranti eller en ny kjøring av appens tester. E-02 består.
 
+**Gruppeavklaringer 2026-12-04 (AV-23/AV-24):** Kim O. Skinstad bekreftet på vegne
+av gruppa at eksakte versjonslåser videreføres, med kontrollerte oppdateringer og
+relevante tester, bygg og CI på støttede versjoner. Dagens behovsbevis godtas for
+prototypen: MJs erfaring er ett begrenset lokalt signal, uten bred problemvalidering
+eller målt tidsbesparelse. P-13 og positive regelkontroller foreligger. Begge
+avklaringspunktene er lukket; [vedtak og avgrensning](../beslutninger/avklaringspunkter.md#2026-12-04--versjonslåser-og-behovsbevis-avklart-av-23av-24)
+er bevis for kriterium 1, 4 og 6. E-02s sluttkontroll gjenstår.
+
 | Kriterium | Vekt | Forventet leveranse i turnusprosjektet | Bevis / grunnlag nå | Gjenstår / neste tiltak |
 |---|---:|---|---|---|
 | Prosess og KI-styring | 30 % | Sporbar sammenheng mellom krav, stories, endringer, prompts, kvalitetssikring og begrunnede beslutninger. | [Produktbrief](../../product-brief.md), [PRD](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/prd.md), [arkitektur](../../_bmad-output/planning-artifacts/architecture/architecture-ibe160-turnusprosjekt-2026-09-29/ARCHITECTURE-SPINE.md) og [epics](../../_bmad-output/planning-artifacts/epics.md) er oppdatert gjennom prosjektet og samordnet med [beslutningsreferatet](../beslutninger/avklaringspunkter.md) (se avsnittene om PRD, dokumentsamordning og arkitektur under). Modellvalget bygger på forhåndsregistrerte tester: [beslutningstest](../ki-logg/2026-10-16-beslutningstest-haiku-luna.md) og [robusthetstest](../ki-logg/2026-10-16-robusthet-luna.md). Leveransene kan spores gjennom [KI-logger](../ki-logg/), spesifikasjonenes Review Triage Log og menneskelige PR-gjennomganger; koblingene står i milepælsavsnittene under. Gjennomgangsformen varierer: 1.1 dokumenterer egentest, og enkelte oppfølginger gikk rett på main. K-05-kvitteringen over angir utvalg og begrensninger. Fremdrift i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). | [Retroen for epic 5](../../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md): T1–T3, T7 og T8 er gjort (T2 og T3 i [PR #43](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/43)). T4 (variant A og C) er merget i [PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/44) (`f5a83f4`), og den manuelle kontrollen gjøres i de avsluttende testene ([spesifikasjon](../../_bmad-output/implementation-artifacts/spec-retro-5-t4-endret-grunnlag.md), [KI-logg](../ki-logg/2026-11-29-retro-5-t4.md)): panelet sier «Grunnlaget er endret» og tilbyr «Last på nytt» i stedet for reservetekst. T5 er ført som kjent teknisk gjeld. T6 (innleveringsoppgavene i 5.8) gjøres ved fristen. Refleksjonsrapporten (del 2) skrives fra [stoffgrunnlaget](refleksjonsrapport-stoffgrunnlag.md). Sluttkontroll mot godkjent proposal `ee6d798` på innleveringscommiten ([E-02](e-02-proposal-sammenligning.md), oppdatert 2026-11-29). |
@@ -78,11 +86,14 @@ ikke en fullstendighetsgaranti eller en ny kjøring av appens tester. E-02 best�
   neste steg. [UX-rettingen med KI-logg](../ki-logg/2026-11-22-p-13-datafeil-og-neste-steg.md)
   og før-/etter-bildene viser en konkret iterasjon etter brukerobservasjon.
   Kim fant A mer forståelig og oppfattet etterpå stopp i vurderingen på B.
-  Han har ingen egen turnuserfaring; behovsvalideringen er derfor fortsatt åpen.
+  Kim har ingen egen turnuserfaring. Behovsbeviset fra MJ er senere godtatt som
+  tilstrekkelig for prototypen 04.12 (AV-24), med begrensningen til ett lokalt signal
+  og uten målt tidsbesparelse. Dette er en avklaring av bevisomfanget.
 - **Kriterium 1 og 2:** [E-02-forberedelsen](e-02-proposal-sammenligning.md)
   knytter løftene fra `ee6d798` til eksisterende bevis og presiserer sluttkontrollen
   på innleveringscommit. [Fire gruppevalg](../beslutninger/avklaringsrunde-2026-11-22.md)
-  har anbefaling, konsekvens og konkret vedtakstekst; forslagene er ikke vedtak.
+  bevarer opprinnelige forslag og nyere vedtak; versjonslåsepolicyen er vedtatt
+  04.12 (AV-23). Forslag som ikke ble vedtatt, er fortsatt merket som historikk.
   I den etterfølgende runden godkjente Kim videreført startdato i v1 og utsettelse
   av samlet sluttdatoendring til v2. De øvrige tre gruppevalgene ble holdt åpne.
 - **Kriterium 1 og 5:** Epic 4-konteksten er samordnet med gjeldende vedtak;
@@ -139,7 +150,7 @@ Testmilepæl 2026-11-14: Frontend har fått komponenttester med Vitest, Testing 
 - **Kriterium 1 og 5:** Backendens pakkeinndeling og frontendens Vite-oppsett er dokumentert i KI-loggen og følger arkitekturen.
 - **Kriterium 3 og 6:** På Windows ble installasjon i et nytt Python-miljø, helsesjekktesten (1 bestått), frontendens typesjekk/bygg og oppstart av begge serverne kontrollert 19.10. Dette er historiske resultater for story 1.1. [Sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml) dokumenterer senere kontroll med Python 3.12.5 i en ny venv 04.11 etter story 1.2: installasjon og testdata virket, 35 backendtester bestod og 64 skripttester bestod.
 
-Kontroll fra ren klone gjensto ved denne milepælen (OP-05), og fysisk macOS/Linux-test ble strøket 07.11. Begge deler er senere fulgt opp: appen er testet på macOS og fra ren klone 11.–12.11 (se [Test på macOS og fra ren klone](#test-på-macos-og-fra-ren-klone-2026-11-11-og-2026-11-12)). Kravet om kode som virker på tvers av operativsystem består. Gruppens generelle beslutning om eksakte versjonslåser er fortsatt åpen.
+Kontroll fra ren klone gjensto ved denne milepælen (OP-05), og fysisk macOS/Linux-test ble strøket 07.11. Begge deler er senere fulgt opp: appen er testet på macOS og fra ren klone 11.–12.11 (se [Test på macOS og fra ren klone](#test-på-macos-og-fra-ren-klone-2026-11-11-og-2026-11-12)). Kravet om kode som virker på tvers av operativsystem består. Gruppens generelle beslutning om eksakte versjonslåser ble senere vedtatt 04.12.2026 (AV-23); sprinttiltaket er lukket.
 
 ## Story 1.2 implementert 2026-11-03 og merget (PR #5)
 

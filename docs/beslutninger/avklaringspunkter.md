@@ -6,7 +6,8 @@
 > **Deltakere:** Johannes W. Gaertner, Mithad Kuduz, Kim O. Skinstad og Ragnhild Sætren  
 > **Beslutningsgrunnlag:** [IBE160_Beslutningsgrunnlag_PR4_Story12_OPPDATERT.pdf](IBE160_Beslutningsgrunnlag_PR4_Story12_OPPDATERT.pdf) (oppdatert 2026-10-31, 6 sider)  
 > **Dokumentstatus:** Beslutningsreferat; vedtatte beslutninger og åpne oppfølgingspunkter  
-> **Sist oppdatert:** 2026-12-02. Gjeldende gjennomføring, bevis og rester står i [§14](#14-statuskontroll-2026-11-29). Oversikten i §2 og henvisningene er oppdatert; daterte vedtak, møtesvar og historiske arbeidslister er bevart.
+> **Sist oppdatert:** 2026-12-04. Gjeldende gjennomføring, bevis og rester står i [§14](#14-statuskontroll-2026-11-29). Oversikten i §2 og henvisningene er oppdatert; daterte vedtak, møtesvar og historiske arbeidslister er bevart.
+> **Oppdatert 2026-12-04:** Kim bekreftet på vegne av gruppa eksakte versjonslåser (AV-23) og dagens begrensede behovsbevis som tilstrekkelig for prototypen (AV-24). Begge punktene er lukket; E-02 venter til sluttkontrollen (§11, §14.2).
 > **Presisert 2026-12-02:** AV-21 — det finnes ingen innsending eller innleveringstekst, og nøkkelen sendes bare på e-post og i Teams (§11).
 > **Oppdatert 2026-12-02:** K-05 er kvittert med avgrenset kontroll og dokumenterte hull (§14.3). K-06s aktuelle PRD-/matrise-/T4-status er avstemt; E-02s sluttkontroll gjenstår (§4, §14.2).
 > **Tidligere oppdateringer:** 2026-11-28 (AV-22: regel for delvis levering av en story, T6 i retroen for epic 5, ført i §2 og §11); 2026-11-28 (AV-21: sensor bruker utviklingsnøkkelen, ÅB-8 avgjort, ført i §2, §11 og §13); 2026-11-25 (P-13 lukket etter ekstern forståelsestest og gruppas designvurdering, ført i §11 og §12); 2026-11-19 (story 5.1 ferdigstilt med «Prøv igjen», PR #33, OP-03 løst, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (story 5.1 står som `in-progress`, «Prøv igjen» utsatt, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (AV-19: feilregler for preferansetolkning, ført i §2, §11 og §13); 2026-11-16 (story 4.4 ferdig, statuslinjen i AGENTS.md, ført i §11); 2026-11-16 (AV-18: porttyper som frosne dataklasser, ført i §2 og §11); 2026-11-15 (lik totalscore med eksakt `Fraction` og statuslinjen i AGENTS.md etter story 4.4, ført i §11); 2026-11-15 (faktarettelser i AGENTS.md, ført i §11); 2026-11-14 (AV-17: mobil og nettbrett er v2, smale nettleservinduer gjelder i v1; OP-16: komponenttester for frontend og manuell kontroll etter alternativ A, ført i §2 og §11); 2026-11-13 (AV-15/AV-16: målbare suksessmål og beslutningseiere ført i §13); 2026-11-12 (OP-05: test på macOS og fra ren klone ført i §11; K-01 løst og OP-09 bortfalt, ført i §11); 2026-11-11 (avgrensning og akseptmål for forståelsestesten i P-13 ført i §12; 2026-11-10: P-01–P-13 og E-01/E-02 fra beslutningsgrunnlaget 2026-11-07 ført i §12, dokumentvedtak skilt fra implementasjon og utestående kontroll)
@@ -30,7 +31,7 @@ Dette dokumentet gjengir beslutningene fra gruppemøtet 2. november 2026 om PR #
 
 ## 2. Beslutningsoversikt
 
-Statuskolonnene er avstemt 29.11.2026. «Vedtatt» beskriver beslutningen;
+Statuskolonnene er avstemt 04.12.2026. «Vedtatt» beskriver beslutningen;
 gjennomføring og restarbeid står i [§14](#14-statuskontroll-2026-11-29). Datoer og
 ansvar fra de opprinnelige meldingene er bevart i §3–§13 og vedtaksloggen i §11.
 
@@ -89,6 +90,8 @@ ansvar fra de opprinnelige meldingene er bevart i §3–§13 og vedtaksloggen i 
 | AV-20 | Nøkkel til live KI for sensor (story 5.8) | Vedtatt 2026-11-23 | Sensor setter `OPENROUTER_API_KEY` i terminalen før backend startes, slik README viser. Backend leser fortsatt ikke `.env`. Akseptkriteriet i 5.8 er rettet. Selve nøkkelvalget ble senere avgjort 28.11 i AV-21 (§11). | Hele gruppa; Ragnhild Sætren bekreftet på vegne av gruppa |
 | AV-21 | Hvilken nøkkel sensor bruker for live KI (ÅB-8, story 5.8) | Vedtatt 2026-11-28 | Sensor bruker den felles utviklingsnøkkelen (utfall 1 i ÅB-8). Nøkkelen har en egen kredittgrense i OpenRouter. Johannes W. Gaertner eier nøkkelen. Han sender den til sensor på e-post og i direktemelding i Teams, aldri i repoet. Utviklingsbruken på nøkkelen stopper ved innlevering, og Johannes bytter nøkkelen etter sensur (§11). Presisert 2026-12-02: det finnes ingen innleveringstekst, fordi faglærer henter prosjektet fra repoet. | Hele gruppa; Johannes W. Gaertner bekreftet på vegne av gruppa |
 | AV-22 | Delvis levering av en story (T6 og S1 i retroen for epic 5) | Vedtatt 2026-11-28 | En story kan settes til `done` med akseptkriterier delt ut til `deferred-work.md` («Del opp») bare når kriteriene ikke kan oppfylles før innleveringsfristen, fordi de hører til innleveringen eller sensuren. Kriteriene endres ikke. Kriterier som kan oppfylles før fristen, holder storyen `in-progress`, som story 5.1. Story 5.8 blir stående `done` (§11). | Hele gruppa; Johannes W. Gaertner bekreftet på vegne av gruppa |
+| AV-23 | Generell versjonslåsepolicy | Vedtatt 2026-12-04; avklaringspunktet lukket | Eksakte avhengighetslåser videreføres i sporede filer. Oppdateringer gjøres kontrollert med relevante tester, bygg og CI på støttede versjoner. Ingen pakkeoppdatering kreves av dette vedtaket (§11). | Hele gruppa; Kim O. Skinstad bekreftet på vegne av gruppa |
+| AV-24 | Behovsbevis for prototypen | Vedtatt 2026-12-04; avklaringspunktet lukket | Dagens bevisomfang godtas: behovssamtalen med MJ er ett begrenset lokalt behovssignal fra en person med turnuserfaring. P-13 og positive regelkontroller foreligger. Ingen bred problemvalidering eller målt tidsbesparelse hevdes (§11). | Hele gruppa; Kim O. Skinstad bekreftet på vegne av gruppa |
 | OP-10 | Story 1.3 | Ferdig; ansvar og oppsett avklart 2026-11-06 | Johannes tok storyen. Vite-proxy, personlig eller tilfeldig testpassord, PyJWT 2.15.1 og `hashlib.scrypt`, tabellen `bruker`. JWT-nøkkelen lages tilfeldig ved oppstart, avviket er dokumentert i §11. Se sprintstatus via §14. | Johannes W. Gaertner |
 | OP-11 | Story 1.5 | Ferdig; ansvar meldt 2026-11-08 | Mithad tok Vaktoversikt med «Krever handling», etter PR #8. Den opprinnelige meldingen står i §11; ferdigstatus i sprintstatus via §14. | Mithad Kuduz |
 | OP-12 | Story 2.3 | Ferdig; ansvar meldt 2026-11-11 | Mithad tok 11-timersregelen etter PR #14. Overlapp og periodekant er avklart og gjennomført (§11 og §14.1). | Mithad Kuduz |
@@ -1195,6 +1198,31 @@ om fire nye individuelle stemmer. Versjonslåser, 5.9 og sensoropplegg ble holdt
   endret. E-02/T6 og de avtalte manuelle sluttkontrollene gjenstår. Manglende
   originalprompter er ikke rekonstruert eller fremstilt som gjenfunnet.
 
+### 2026-12-04 – Versjonslåser og behovsbevis avklart (AV-23/AV-24)
+
+- **Hvem og grunnlag:** Kim O. Skinstad formidlet gruppas konklusjon og ba om
+  dokumentasjon og lukking: «1: ja, faste versjoner. 2: ja, det holder med 1 test.»
+  Bekreftet på vegne av gruppa 04.12.2026 som svar på de to konkrete lukkevalgene.
+- **AV-23:** Gruppa viderefører eksakte avhengighetslåser i sporede
+  manifest-/lås-/requirements-filer. Oppdateringer gjøres kontrollert med relevante
+  tester, bygg og CI på støttede minsteversjoner og CI-versjoner. Vedtaket gjelder
+  vedlikeholdspolicyen; ingen pakkeoppdatering kreves nå. Eldre versjonstall i
+  sprinttiltaket er historikk, ikke et pålegg om å beholde gamle utgaver.
+- **AV-24:** Gruppa godtar dagens bevisomfang for prototypen. Behovssamtalen med MJ
+  25.11 er ett begrenset lokalt signal fra en person med turnuserfaring, uten målt
+  tidsbruk. Den gjennomførte P-13-prøven og de positive regelkontrollene beholdes
+  som henholdsvis forståelsesbevis og tekniske bevis. Gruppa hevder ikke bred
+  problemvalidering eller målt tidsbesparelse. Flere behovssamtaler eller observasjoner
+  kreves før sterkere påstander brukes; de er ikke et lukkevilkår for prototypen.
+  P-13 skal ikke gjentas for denne lukkingen.
+- **Samordning:** Avklaringsrunden, sprinttiltaket, produktbriefen,
+  [P-13-protokollen](../testing/2026-11-22/p13-protokoll.md#gruppeaksept-av-behovsbevis-04122026),
+  vurderingsmatrisen og Kims punktliste er oppdatert. Begge avklaringspunktene lukkes.
+- **Avgrensning:** E-02 venter etter Kims uttrykkelige beskjed. Sluttkontroll på
+  innleveringsversjonen og T6 følger eksisterende sjekkliste. AV-21s nøkkelvalg og
+  Johannes' ansvar for separat nøkkellevering, stopp av utviklingsbruk ved fristen
+  og nøkkelbytte etter sensur videreføres.
+
 ## 12. PRD-vedtak 2026-11-09 og status ved dokumentsamordning
 
 **Historisk status ved samordningen 10.11, med daterte tillegg.** Tabellen bevarer
@@ -1289,7 +1317,7 @@ leveransens sluttkontroll eller senere forbedringer er ferdige.
 
 | Punkt | Gjeldende status og oppfølging |
 | --- | --- |
-| Generell versjonslåsepolicy | Fortsatt et åpent gruppevalg i [avklaringsrunden](avklaringsrunde-2026-11-22.md) og [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). Eksakte låser finnes allerede; dette er ikke i seg selv et generelt vedtak. |
+| Generell versjonslåsepolicy | Lukket 2026-12-04 med AV-23, bekreftet av Kim O. Skinstad på vegne av gruppa (§11). Eksakte låser videreføres i sporede filer; oppdateringer kontrolleres med relevante tester, bygg og CI på støttede versjoner. [Avklaringsrunden](avklaringsrunde-2026-11-22.md) og [sprinttiltaket](../../_bmad-output/implementation-artifacts/sprint-status.yaml) er samordnet. Ingen pakkeoppdatering kreves nå. |
 | E-02 og T6: sluttkontroll ved innlevering | [E-02-sammenligningen](../emne/e-02-proposal-sammenligning.md) er forberedt og oppdatert 29.11. Full innleveringscommit, rent miljø/README, tester, faktiske kjerneflyter og endelig avviksvurdering gjenstår. Ren-klone-kontrollen på macOS fra 12.11 (OP-05) er historisk bevis og erstatter ikke sluttkontrollen av leveringsversjonen. |
 | AV-20/21/22, ÅB-8 og story 5.8 | Terminaloppsett, valg av felles utviklingsnøkkel, Johannes som eier og regelen for delvis levering er avgjort. Faktisk nøkkellevering, kontroll av git-historikk og sporede `.env`, ren klone med demo/live, stopp av utviklingsbruk ved innlevering og bytte etter sensur gjenstår. Følg [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md), ikke det gamle forslaget om egen sensornøkkel. Nøkkelverdien skal aldri inn i repoet. |
 | T4: endret forklaringsgrunnlag | Variant A (egen frontendtilstand og «Last på nytt» i begge flater) og C (README) er levert i PR #44, merget i `f5a83f4`; tiltaket er `done` i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). API-endringen (B) er valgt bort. [KI-loggen](../ki-logg/2026-11-29-retro-5-t4.md) bevarer rettinger og historiske mutasjonsresultater. Den avtalte manuelle kontrollen mot ekte backend, med fokus og 680 px, gjenstår i [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md). |
@@ -1297,7 +1325,7 @@ leveransens sluttkontroll eller senere forbedringer er ferdige.
 | S2/S3: nye forsøk | Avgjort 2026-12-02 av Johan: ingen endring i v1. «Prøv igjen» gjelder ikke ventende tekster, og en bufret reservetekst etter forbigående feil prøves ikke på nytt i samme visning. Dagens oppførsel er dokumentert i [refleksjonsgrunnlaget §6.1](../emne/refleksjonsrapport-stoffgrunnlag.md#61-kodekvalitet-og-vedlikehold), og spørsmålene står i [retroen](../../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md). |
 | K-05: kontrollkvittering og kjente begrensninger | Kontrolloppgaven er lukket 2026-12-02; [§14.3](#143-k-05-kontroll-og-kvittering-2026-12-02) viser omfang, konkrete spor og kjente hull. Manglende septemberprompter er fortsatt et dokumentasjonsforbehold og følges i eksisterende innleveringssjekkliste. Ingen fullstendighetsgaranti for alle KI-økter er gitt. |
 | K-06: videre dokumentvedlikehold | De tre beslutningsdokumentene, [PRD §8](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/prd.md), [vurderingsmatrisens nåstatus](../emne/vurderingsmatrise.md) og referatets T4-omtale er avstemt. Eldre milepælsavsnitt beholdes som daterte historiske bevis. Aktuell statussamordning er utført; E-02s endelige dokument-/leveransekontroll består. |
-| Problemvalidering | Behovssamtalen i [P-13-protokollen](../testing/2026-11-22/p13-protokoll.md) er gjennomført og gir et lokalt signal fra en person med turnuserfaring. Den er ikke full problemvalidering. Sterkere påstander krever mer bevis eller en tydelig avgrensning. |
+| Problemvalidering | Avklaringspunktet lukket 2026-12-04 med AV-24, bekreftet av Kim O. Skinstad på vegne av gruppa (§11). Gruppa godtar dagens bevisomfang for prototypen: [behovssamtalen med MJ](../testing/2026-11-22/p13-protokoll.md#mj-25112026) er ett begrenset lokalt behovssignal. P-13 og positive regelkontroller foreligger. Ingen bred problemvalidering eller målt tidsbesparelse hevdes. Sterkere påstander krever mer behovsbevis; P-13 gjentas ikke for denne lukkingen. |
 | Vedtatte avgrensninger og teknisk gjeld | Mobil/nettbrett er v2 (AV-17). P-07s valgfrie sammenligning er strekkmål; historisk forklaringslagring er ikke v1-krav (P-12). V1 bruker én worker; delt låsing trengs før eventuell flerprosessdrift. T5 er avsluttet som dokumentert teknisk gjeld, ikke utført refaktorering. Se [utsatt arbeid](../../_bmad-output/implementation-artifacts/deferred-work.md) og [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). |
 
 De historiske meldingene OP-06/OP-07/OP-08/OP-09 gjelder arbeidsrekkefølge og

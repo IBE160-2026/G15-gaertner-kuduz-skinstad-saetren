@@ -2,7 +2,7 @@
 title: "Product Brief: IBE160 Turnusprosjekt"
 status: draft
 created: 2026-09-15
-updated: 2026-10-18
+updated: 2026-12-04
 ---
 
 # Product Brief: IBE160 Turnusprosjekt
@@ -16,6 +16,15 @@ Prosjektet skal utvikle en prototype av en web-app som fungerer som et beslutnin
 Generativ KI gjør det mulig å kombinere kontrollerbar, regelbasert programmering med støtte for mer ustrukturerte og menneskelige hensyn. I denne prototypen filtrerer fire avgrensede regler kandidatene etter kompetanse, kollisjon og de valgte 11-/35-timerskontrollene (AV-04); dette er ingen garanti om full juridisk etterlevelse. KI brukes til å tolke og forklare mykere forhold, som ansattpreferanser og avveininger mellom aktuelle kandidater. KI kan ikke overstyre de harde reglene eller gjennomføre endringer på egen hånd. Den endelige beslutningen tas alltid av brukeren.
 
 ## Problemet
+
+**Bevisomfang godkjent 04.12.2026 (AV-24):** Kim O. Skinstad bekreftet på vegne
+av gruppa at dagens behovsbevis er tilstrekkelig for prototypen.
+[Behovssamtalen med MJ](docs/testing/2026-11-22/p13-protokoll.md#mj-25112026)
+gir ett begrenset lokalt signal fra en person med turnuserfaring. P-13 gir
+forståelsesbevis, og positive regelkontroller gir tekniske bevis. Prosjektet hevder
+ikke bred problemvalidering eller målt tidsbesparelse. Beskrivelsene av mulig nytte
+nedenfor er antakelser støttet av dette lokale signalet; sterkere påstander krever
+flere relevante behovssamtaler eller observasjoner. Se [gruppevedtaket](docs/beslutninger/avklaringspunkter.md#2026-12-04--versjonslåser-og-behovsbevis-avklart-av-23av-24).
 
 Når en ansatt ikke kan gjennomføre en planlagt vakt, må den turnusansvarlige finne en egnet erstatter. Det krever ofte flere vurderinger samtidig:
 

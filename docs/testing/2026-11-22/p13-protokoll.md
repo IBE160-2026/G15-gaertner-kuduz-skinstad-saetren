@@ -121,6 +121,20 @@ regler og ikke tariffavtalen (se addendum og PRD). Telefonnummer og integrasjon 
 bemanningssystemet er utenfor v1. De er notert her som innspill og er ikke vurdert av
 gruppa.
 
+### Gruppeaksept av behovsbevis 04.12.2026
+
+Kim O. Skinstad bekreftet på vegne av gruppa at dagens bevisomfang holder for
+prototypen: «ja, det holder med 1 test». Dette dokumenterer aksept av den
+gjennomførte eksterne prøven og behovssamtalen med MJ, ikke en ny prøve eller en
+sterkere vurdering av resultatene. Avklaringspunktet om tilstrekkelig behovsbevis
+er lukket med [AV-24 i referatet §11](../../beslutninger/avklaringspunkter.md#2026-12-04--versjonslåser-og-behovsbevis-avklart-av-23av-24).
+
+MJs erfaring er ett begrenset lokalt behovssignal. P-13 og de positive
+regelkontrollene beholdes som forståelsesbevis og tekniske bevis. Gruppa hevder
+ikke bred problemvalidering eller målt tidsbesparelse. Sterkere påstander krever
+mer behovsdokumentasjon. P-13 trenger ikke gjentas for denne lukkingen; kjente
+begrensninger i prøven og den senere tekstendringen er fortsatt beskrevet nedenfor.
+
 ## Ekstern prøve — gjennomført 25.11.2026
 
 Samme tre oppgaver uten hint, med én person utenfor gruppen. Registrer initialer,

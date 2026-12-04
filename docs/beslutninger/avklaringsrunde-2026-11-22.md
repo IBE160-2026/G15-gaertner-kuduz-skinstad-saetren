@@ -1,15 +1,16 @@
 # Fire gruppevalg – avklaringsrunde 22.11.2026
 
-## Oppdatert status 29.11.2026
+## Oppdatert status 04.12.2026
 
 Dette dokumentet bevarer forslagene og Kims svar fra 22.11. Nyere gjennomføring og
-gruppevedtak er ført nedenfor. **Av de fire opprinnelige valgene er bare den generelle
-versjonslåsepolicyen fortsatt åpen.**
+gruppevedtak er ført nedenfor. **Alle fire opprinnelige gruppevalg er avklart.**
+Kim bekreftet 04.12 på vegne av gruppa at eksakte versjonslåser videreføres (AV-23).
+Gjennomføringen av innleveringsoppgavene gjenstår fortsatt.
 
-| Punkt | Status 29.11 | Grunnlag og videre oppfølging |
+| Punkt | Status 04.12 | Grunnlag og videre oppfølging |
 | --- | --- | --- |
 | 1. Nattevakters sluttdato | Avklart 22.11 | Startdato beholdes i v1, samlet sluttdatoendring er v2. Se [referatet §11](avklaringspunkter.md#2026-11-22--nattevakters-dato-i-v1). AV-02s klokkeslett og KS-03s faktiske varighet gjelder fortsatt. |
-| 2. Eksakte versjonslåser | Gruppevalg åpent | Eksakte låser brukes i dag, men ingen generell policy om videreføring er vedtatt. Det åpne gruppevalget står i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). Forslaget nedenfor er fortsatt et forslag. |
+| 2. Eksakte versjonslåser | Vedtatt 04.12; lukket (AV-23) | Kim O. Skinstad bekreftet på vegne av gruppa: «ja, faste versjoner». Eksakte låser videreføres i sporede filer; oppdateringer gjøres kontrollert med relevante tester, bygg og CI på støttede versjoner. Ingen pakkeoppdatering kreves nå. Vedtaket er ført i [referatet §11](avklaringspunkter.md#2026-12-04--versjonslåser-og-behovsbevis-avklart-av-23av-24) og tiltaket er lukket i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). |
 | 3. Story 5.9 / P-10B | Levert 28.11 | Forslaget om utsettelse ble ikke vedtatt. Preferanseredigering ble godkjent av Johannes på vegne av gruppa og merget i PR #42 (`c6817df`). Se [spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-5-9-redigere-preferansetekst.md) og [KI-loggen med rettinger og A–B–A-kontroll](../ki-logg/2026-11-26-story-5-9-redigere-preferansetekst.md). |
 | 4. Sensornøkkel, ansvar og kreditt | Avklart 28.11, levering gjenstår | AV-21 valgte den felles utviklingsnøkkelen med egen kredittgrense, med Johannes som eier og ansvarlig for levering og bytte etter sensur. Anbefalingen nedenfor om en egen sensornøkkel ble ikke vedtatt. Se [AV-21](avklaringspunkter.md#2026-11-28--sensor-bruker-utviklingsnøkkelen-av-21-åb-8-story-58) og [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md). |
 
