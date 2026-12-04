@@ -285,3 +285,78 @@ Tre eksisterende punkter videreføres i [issues.md](issues.md):
 - E-02/T6 og de avtalte manuelle sluttkontrollene gjennomføres på innleveringsversjonen etter sjekklisten. Senere nøkkelbytte følger samme eksisterende plan.
 
 Ingen nye avkryssinger. Kjente historiske dokumentasjonshull står i kvitteringen og eksisterende innleveringssjekkliste; de er ikke fremstilt som borte ved lukkingen av kontrolloppgaven.
+
+## 2026-12-04 kl. 22:54 — Kimsk81
+
+### Oppgave
+
+Brukeren ba om å bruke BMad til å dokumentere gruppas konklusjon og lukke to av
+de tre tidligere prosjektpunktene: «1: ja, faste versjoner. 2: ja, det holder med
+1 test.» E-02 skal vente til sluttkontrollen av innleveringsversjonen.
+
+### Plan
+
+- Les eksisterende punktliste og sesjonslogg, sensorveiledningen, beslutningsreferatet,
+  avklaringsrunden, sprinttiltaket, produktbriefen, vurderingsmatrisen og P-13-protokollen.
+- Bruk `bmad-sprint-planning` med handling `status` før og etter statusendringen.
+  Kontroller lukkevilkårene mot Kims uttrykkelige gruppekonklusjon.
+- Før daterte gruppevedtak med bekrefter og avgrenset bevisomfang. Samordne nåstatus,
+  bevar tidligere vedtak og prøver, og kontroller lenker og endringsomfang.
+
+### Resultat
+
+Begge avklaringspunktene er lukket 04.12.2026, bekreftet av Kim O. Skinstad på
+vegne av gruppa. [Referatet §11](../../docs/beslutninger/avklaringspunkter.md#2026-12-04--versjonslåser-og-behovsbevis-avklart-av-23av-24)
+bevarer gruppekonklusjonen og de to vedtakene:
+
+- **AV-23:** Eksakte avhengighetslåser videreføres i sporede filer. Oppdateringer
+  gjøres kontrollert med relevante tester, bygg og CI på støttede minsteversjoner
+  og CI-versjoner. Ingen pakkeoppdatering kreves nå. Sprinttiltakets gamle konkrete
+  versjonstall er erstattet med vedlikeholdspolicyen, med historikkforklaring.
+- **AV-24:** Gruppa godtar dagens behovsbevis for prototypen. Behovssamtalen med
+  MJ er ett begrenset lokalt signal fra en person med turnuserfaring. P-13 og
+  positive regelkontroller foreligger som forståelsesbevis og tekniske bevis.
+  Ingen bred problemvalidering eller målt tidsbesparelse hevdes. P-13 gjentas ikke
+  for lukkingen; sterkere påstander krever mer behovsdokumentasjon.
+
+Referatets metadata, §2, §11 og §14.2, avklaringsrundens nåstatus, sprinttiltaket,
+produktbriefens bevisavgrensning, P-13-protokollens daterte gruppeaksept og
+vurderingsmatrisens nåstatus er samordnet. Dokumentendringene er committet i
+`9a739a1`, med begrunnelse for endringene i tidligere dokumentasjon i brødteksten.
+Bare de seks dokumentfilene inngår i denne commiten. Ingen appkode, avhengigheter,
+testkrav eller data er endret.
+
+Punktlisten har datert lukking av versjonslåser og behovsbevis, og en ny innledning
+skiller dagens status fra historiske opptellinger. Av de tre tidligere
+prosjektpunktene står bare E-02 igjen. De tre rapportpunktene som allerede var
+opprettet i en separat økt 04.12, er bevart og fortsatt åpne. Totalt står fire
+avkryssinger åpne i Kims liste. E-02-filen er urørt, og nøkkelvalget/ansvaret etter
+AV-21 og senere nøkkelbytte etter sensur videreføres.
+
+**Kvalitetssikring:** BMad-konfigurasjonen ble slått opp; ingen ekstra
+aktiveringssteg eller sluttsteg var konfigurert. `uv` manglet tilgang til sin cache
+i sandboxen, og oppslag/statuskontroller ble kjørt med godkjent eskalering.
+Statusverktøyet viste før endringen åpne tiltak for versjonslåser og T6; etterpå
+bare T6. Begge kjøringer viste 30 ferdige stories, fem ferdige epics, én ferdig og
+fire valgfrie retrospektiver, uten risiko-, format- eller tolkningsvarsler.
+Valgfritt retrospektiv var verktøyets neste forslag og erstatter ikke E-02/T6.
+
+En lesende Python-kontroll mot Git-grunnlaget bekreftet **14 nye lokale lenker med
+eventuelle overskriftsankre**, UTF-8, bevaring av alle opprinnelige AV-rader, hele
+den eldre vedtaksloggen, hele P-13-protokollen rundt det nye tillegget og
+avklaringsrundens opprinnelige forslag/svar. Opptellingen viste tre rapportpunkter
+og E-02, og E-02 står fortsatt åpen i den urørte sluttkontrollfilen.
+`git diff --check` bestod. Ingen nye apptester, mutasjoner, nettleserprøver,
+live-kall eller nøkkelkontroller er kjørt for disse dokumentendringene.
+Sesjonsloggen og punktlisten committes separat lokalt etter `sesjonslogg`;
+ingen push.
+
+### Åpne punkter
+
+Ingen nye. Eksisterende punkter videreføres i [issues.md](issues.md):
+
+- E-02/T6 og de avtalte manuelle sluttkontrollene venter til innleveringsversjonen,
+  etter brukerens beskjed. Johannes følger opp separat nøkkellevering, stopp av
+  utviklingsbruk ved fristen og nøkkelbytte etter sensur etter eksisterende plan.
+- De tre separate rapportpunktene fra 04.12 gjelder ferdigstilling av gruppebidrag,
+  omfang/ordantall og presisjon/drøfting. De er ikke del av denne lukkingen.
