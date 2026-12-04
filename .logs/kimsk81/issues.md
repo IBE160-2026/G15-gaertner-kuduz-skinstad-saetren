@@ -1,5 +1,11 @@
 # Åpne punkter
 
+**Rapportvurdering 2026-12-04:** Tre nye oppfølgingspunkter fra vurderingen mot rapportmalen og sensorveiledningen for del 1. Tidligere prosjektpunkter nedenfor videreføres.
+
+- [ ] 2026-12-04 [Refleksjonsrapport – sensorvurdering](959-2026-12-02-19-22-44-refleksjonsrapport-kims-bidrag.md#2026-12-04-kl-2236--kimsk81) — Fullfør Johannes' 7.4 og gruppeperspektivene i 4.2, 5.3 og 6.1; fyll gruppeinformasjonen og fjern arbeidsmerknader/tomme felt.
+- [ ] 2026-12-04 [Refleksjonsrapport – omfang](959-2026-12-02-19-22-44-refleksjonsrapport-kims-bidrag.md#2026-12-04-kl-2236--kimsk81) — Kort rapporten mot malens forventede 3000–5000 ord. Enkel telling ga 6936 før Johannes' bidrag; før kontrollert ordantall i sluttversjonen.
+- [ ] 2026-12-04 [Refleksjonsrapport – presisjon og drøfting](959-2026-12-02-19-22-44-refleksjonsrapport-kims-bidrag.md#2026-12-04-kl-2236--kimsk81) — Avgrens «hver story»-påstanden i 2.4 mot K-05 §14.3 og dokumenterte unntak; ferdigstill eierskap, KI-avhengighet og kodeforståelse. Bevar konkrete kritiske eksempler under nedkortingen.
+
 **Etter K-05-kvittering 2026-12-02:** Dokumentpunktet er lukket etter kontroll på Kims oppdrag. [Kvitteringen](../../docs/beslutninger/avklaringspunkter.md#143-k-05-kontroll-og-kvittering-2026-12-02) angir omfang, konkrete bevis, ny regnekjøring og kjente hull. Referatets K-06-/T4-status er avstemt, og vurderingsmatrisen har fått bevislenke og presisert gjennomgangsform. **Tre avkryssinger står igjen:** generell versjonslåsepolicy, tilstrekkelig behovsbevis og E-02 ved innlevering. De daterte statusene nedenfor er historikk.
 
 **Status 2026-12-02.** Alle seks avkryssinger som var åpne ved oppstart er kontrollert med BMAD og nyere prosjektbevis. Rapportbidraget er lukket i den parallelle rapportøkten, og flerprosesspunktet avsluttes her som en dokumentert v1-avgrensning med fremtidig arbeid bevart i `deferred-work.md`. **Fire avkryssinger står igjen:** dokumentstatus/K-05, generell versjonslåsepolicy, tilstrekkelig behovsbevis og E-02 ved innlevering. PRD §8 og vurderingsmatrisens skille mellom nåstatus og historikk er oppdatert; disse delene skal ikke utføres på nytt. [Gjennomgang og bevis](979-2026-11-14-10-33-00-status-aapne-punkter.md#2026-12-02-kl-1940--kimsk81)

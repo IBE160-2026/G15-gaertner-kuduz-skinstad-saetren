@@ -70,3 +70,33 @@ KI-skrivehjelpen, Kims presisering, godkjenningen og kontrollene er dokumentert 
 ### Åpne punkter
 
 Ingen nye. Felles sluttredigering følger gruppeavtalen; Kims godkjente bidrag er lagt inn.
+
+## 2026-12-04 kl. 22:36 — Kimsk81
+
+### Oppgave
+
+Vurdere dagens refleksjonsrapport som en streng sensor i IBE160, opp mot rapportmalen og sensorveiledningen for del 1. Avklare om oppgaven faktisk er besvart, uten å omskrive rapporten.
+
+### Plan
+
+- Les hele rapporten, malen og sensorveiledningen; sammenhold delkrav og refleksjonsinnhold.
+- Kontroller ordomfang, uferdige felt og generelle historiske påstander mot relevante prosjektkilder.
+- Gi en prioritert vurdering i samtalen og registrer oppfølgingen her og i `issues.md`.
+
+### Resultat
+
+Konklusjon: Rapporten besvarer hoveddelen av oppgaven faglig, med gode konkrete eksempler, men er ikke en fullstendig, ferdig innleveringsbesvarelse. Alle hovedtemaene er representert. Særlig gode deler er kritikken av grønne tester, sommertidsproblemet, KI-kallbegrensningen, tap av bindende detaljer og faglærers refleksjonsspørsmål i 7.5. Beskrivelsene av feil, menneskelige beslutninger og endret arbeidsmåte gir reell refleksjon utover en prosessoversikt.
+
+Mangler: Johannes' 7.4 er tom. Student-ID/e-post og dato mangler i gruppeinformasjonen. Arbeidsmerknader står i 4, 4.2, 5, 5.3 og 6.1; vedlegget har et tomt skjermbildefelt, selv om vedlegg er valgfritt. Ordantallet er ikke fylt ut. Enkel telling av mellomromsavgrensede ord med bokstaver/tall, uten HTML-kommentaren, ga 6936; tellingen inkluderer overskrifter, tabeller og arbeidsmerknader. Dette er omtrent 1900 over malens forventede øvre omfang på 5000, før Johannes' bidrag. Forventet lengde er veiledende i malen; ingen automatisk straff eller strykregel er dokumentert.
+
+Presisjon: 2.4 sier at hver story fulgte samme arbeidsflyt, inkludert tre gjennomgangsagenter, mutasjoner og menneskelig gjennomgang før merge. K-05-kvitteringen i beslutningsreferatet §14.3 dokumenterer variasjon og kildehull og legger uttrykkelig ingen universell påstand om uavhengig gjennomgang til grunn. Rapportens 13 av 44 uten registrert formell gjennomgang er heller ikke bevis på at disse manglet all menneskelig kontroll. Beskriv moden arbeidsform og dokumenterte unntak hver for seg. Ikke fremstille en senere innført regel som en historisk fullført kontroll for alle stories. Rapportens testtall 945/52/147 er kontrollert mot KI-loggen for retro T4 29.11; dette funnet gir ikke grunnlag for å korrigere disse tallene.
+
+Refleksjonsdybde: 5.1 besvarer ansvar tydelig, men utsetter i stor grad diskusjonen av opphavsrett og intellektuell eiendom i stedet for å drøfte dilemmaet. 4.2 trenger en tydeligere vurdering av egen KI-avhengighet og et konkret tilfelle av begrenset kreativitet, dersom gruppa faktisk opplevde dette. 6.1 trenger en ferdig sammenligning av forståeligheten i KI-kode og menneskeskrevet kode. De programmeringserfarnes perspektiv er eksplisitt etterspurt i gjenværende merknader. Produktivitetspåstander bør være tydelig merket som erfaring eller antakelse når tidsbesparelsen ikke er målt. Uavhengige agentkjøringer er nyttige, men gir ikke i seg selv garanti mot felles feil; refleksjonen kan utdype dette uten å øke totalomfanget.
+
+Vurderingsgrunnlag: Sensorveiledningen gjelder del 1 (70 %) og sier eksplisitt at refleksjonen vurderes i del 2 (30 %). Den kan støtte vurderingen av sporbarhet og kvalitetssikring, men vektene 30/20/15/10/10/10/5 er ingen rubrikk for rapporten. Ingen presis offisiell karakter eller samlet prosjektkarakter er gitt. Ingen nye apptester, juridiske vurderinger eller full revisjon av repoet er utført; dette er en dokumentvurdering med avgrensede kildekontroller. Rapporten og vurderingsmatrisen er uendret. Bare sesjonslogg og åpne punkter endres.
+
+### Åpne punkter
+
+- Fullfør Johannes' individuelle refleksjon og ubesvarte gruppeperspektiver i 4.2, 5.3 og 6.1; fyll gruppeinformasjonen og fjern arbeidsmerknader/tomme felt.
+- Kort rapporten mot malens forventede 3000–5000 ord og før et kontrollert ordantall etter at alle personbidrag er med.
+- Presiser prosesspåstandene i 2.4 mot K-05 og dokumenterte unntak, og ferdigstill drøftingen av eierskap, KI-avhengighet og kodeforståelse. Bevar de konkrete feil-/beslutningseksemplene.
