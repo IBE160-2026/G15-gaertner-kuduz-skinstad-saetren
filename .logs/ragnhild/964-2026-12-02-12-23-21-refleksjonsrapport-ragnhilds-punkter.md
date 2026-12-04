@@ -46,3 +46,29 @@ Ragnhild begynner på sine punkter i refleksjonsrapporten, etter forslaget til f
 ### Åpne punkter
 - Ingen av Ragnhilds punkter i refleksjonsrapporten gjenstår (5.3 ferdig 2026-12-02).
 - Valgfritt, og gruppa avgjør: en test som viser at domenekoden gir samme Ulempepoeng som regneeksemplene, for eksempel at profil E gir 182 p.
+
+## 2026-12-04 kl. 08:31 — Ragnhild
+
+### Oppgave
+Rydde i de åpne punktene om refleksjonsrapporten: tre gruppeoppgaver som ikke kan
+lukkes av Ragnhild alene, skal samles til ett oppfølgingspunkt. Punktet om en test av
+Ulempepoeng skal lukkes.
+
+### Plan
+- Sjekket status i `docs/emne/refleksjonsrapport.md` etter pull til `71c5c28`.
+- Samlet punktene i `issues.md` og lukket det om testen etter Ragnhilds avgjørelse.
+
+### Resultat
+- Status i rapporten: Mithad og Kim har skrevet refleksjonene sine i 7.4, og Johannes'
+  refleksjon er tom. «Skrives av»-feltene finnes ikke lenger. De tre merknadene
+  «Til gruppa» (4.2, 5.3, 6.1) står fortsatt.
+- Tre punkter (fordeling og 7.4, gruppa leser faktadelene, merknadene «Til gruppa») er
+  krysset av og samlet i ett nytt punkt om å sjekke at rapporten er komplett før
+  innlevering. Ragnhild følger opp, fordi hun laget skjelettet.
+- Punktet om en test av at domenekoden gir 182 Ulempepoeng for profil E er lukket.
+  Ragnhild regner med at gruppa ikke gjør flere endringer i applikasjonen før innlevering.
+- Mithads eget punkt om tomme felt i seksjon 1 og 8 er ikke tatt med i det nye punktet.
+
+### Åpne punkter
+- Før innlevering: sjekk at refleksjonsrapporten er komplett (Johannes' 7.4, faktadelene
+  lest, merknadene «Til gruppa» fylt inn og fjernet).
