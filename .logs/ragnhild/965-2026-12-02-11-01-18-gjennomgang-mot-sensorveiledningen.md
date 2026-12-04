@@ -81,7 +81,8 @@ er løst etter siste `git pull`, og krysse det av hvis det er det.
 - Kim har krysset av punktet om nåstatus i beslutningsreferatet (§2/§13), med
   sluttkvittering i referatet §14.3 (2026-12-02).
 - Punktet er krysset av i `issues.md`. Det trengs ikke tas opp med dem.
-- Punktet om PR #43 er fortsatt åpent (ingen kommentarer på PR-en).
+- Punktet om PR #43 er lukket etter Ragnhilds avgjørelse: PR-en er merget av Johannes
+  2026-11-29. Den har fortsatt ingen kommentarer, så gjennomgangen er ikke registrert på PR-en.
 
 ### Åpne punkter
-- PR #43 mangler registrert gjennomgang (allerede ført i `issues.md`).
+Ingen.
