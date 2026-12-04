@@ -62,3 +62,26 @@ stoffgrunnlaget og vurderingsmatrisen (punkt 2 i anbefalingen).
 - PR #43 mangler registrert gjennomgang.
 - Sjekklisten for live KI og refleksjonsrapporten står allerede som åpne punkter og er ikke
   ført på nytt.
+
+## 2026-12-04 kl. 08:28 — Ragnhild
+
+### Oppgave
+Sjekke om det åpne punktet om Mithads og Kims `issues.md` (ikke i samsvar med sprintstatus)
+er løst etter siste `git pull`, og krysse det av hvis det er det.
+
+### Plan
+- Lest de åpne og avkryssede punktene i `.logs/mithad-kuduz/issues.md` og
+  `.logs/kimsk81/issues.md` etter pull til `71c5c28`.
+- Sammenholdt med punktene som var nevnt i mitt åpne punkt.
+
+### Resultat
+- Mithad har krysset av alle de nevnte punktene 2026-12-02 med kilde: PR #15 (`eecebd0`),
+  PR #18 (`1d31ea7`), 5.1-vedtaket (AV-19, `e027554`), «Prøv igjen» (`1e66378`) og PR #30
+  (`8210278`).
+- Kim har krysset av punktet om nåstatus i beslutningsreferatet (§2/§13), med
+  sluttkvittering i referatet §14.3 (2026-12-02).
+- Punktet er krysset av i `issues.md`. Det trengs ikke tas opp med dem.
+- Punktet om PR #43 er fortsatt åpent (ingen kommentarer på PR-en).
+
+### Åpne punkter
+- PR #43 mangler registrert gjennomgang (allerede ført i `issues.md`).
