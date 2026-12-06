@@ -75,5 +75,16 @@ av rapporten. Til slutt ville han ha tilbakemelding på hvordan refleksjonen fre
   - `refleksjonsrapport-stoffgrunnlag.md` linje 278 har fortsatt den gamle framstillingen
     («Ragnhild slo sammen … lokalt»). Den er ikke endret, fordi stoffgrunnlaget ikke leveres.
 
+- Fjerde runde (kl. 14:58): §5.1 andre avsnitt er justert i samme retning. «Flere eksempler
+  på at KI ikke har fanget opp alle feil» er endret til «blant annet fordi agentene ikke
+  har hele sammenhengen i hver kjøring (se 4.2)», og «men må selv sørge for at kontrollen
+  dekker helheten» er lagt til. «Blant annet» står med vilje: eksemplene i §3.3 og §6.2
+  (agenten som meldte at testene besto, Node-versjonen) skyldes ikke manglende
+  sammenheng.
+- Kortet inn uten å endre meningen: §4.2 fra 334 til 292 ord, og §7.4 Johannes fra 347 til
+  318 ord. Fjernet blant annet «overlot det tekniske til agentene» (dekket av setningen før)
+  og PR #16-setningen i §7.4 (dekket av henvisningen til 4.2). §5.1 gikk fra 194 til 204
+  ord. Hele rapporten er nå på rundt 7350 ord uten arbeidsmerknader.
+
 ### Åpne punkter
 - Ingen. (Bekreftelsen av tolkningene er lukket i andre runde.)
