@@ -43,6 +43,18 @@ av rapporten. Til slutt ville han ha tilbakemelding på hvordan refleksjonen fre
   nyansere påstanden om at agentkontrollen var bedre enn et gruppemedlem. Påstanden om
   «nesten en dobling» av arbeidsøktene er et anslag uten kilde.
 
+- Andre runde (kl. 14:32), etter Johannes' svar på tilbakemeldingen:
+  - Nyansering lagt inn: KI skriver og leser kode «langt raskere enn meg, og ofte mer
+    grundig», og det menneskelige bidraget var å se helheten, med PR #16 (§4.2) som
+    eksempel. Det svarer på spenningen mot §4.2, §7.1 og Mithads refleksjon.
+  - Det åpne spørsmålet er besvart med Johannes' eget standpunkt: gjennomgangene var verdt
+    tiden fordi dokumentasjonen vurderes direkte i en skoleoppgave, mens et profesjonelt
+    miljø ville gjort gjennomgang, kontroll og testing på en annen måte.
+  - Doblingen er begrunnet: én økt for implementering og minst én for gjennomgang per
+    story. Svar til Johannes: «nesten doblet» er et rimelig anslag, ikke en måling. 13 av
+    44 PR-er ble merget uten registrert gjennomgang, og noen gjennomganger tok flere økter.
+  - Teksten er kortet til 335 ord (fra rundt 350) med de to tilleggene inkludert. Johannes
+    godtok tolkningene implisitt ved å bygge videre på dem.
+
 ### Åpne punkter
-- Johannes bekrefter eller retter de to tolkningene i §7.4 og tar stilling til
-  tilbakemeldingen (spenningen mot §4.2 og 7.1, og anslaget om dobling).
+- Ingen. (Bekreftelsen av tolkningene er lukket i andre runde.)
