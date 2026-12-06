@@ -354,20 +354,24 @@ for å kontrollere kvaliteten på selve testene.
 
 ### 4.2 Begrensninger og ulemper
 
-**Kvalitet og pålitelighet:** I gjennomgangen av PR #16 slo Ragnhild sammen story 3.1 og
-story 2.4 lokalt og testet dem sammen. Da ble det oppdaget en feil som verken KI-en som
-skrev koden eller de tre gjennomgangsagentene hadde fanget opp: en test virket bare så
-lenge 35-timersregelen ikke fantes. Kim fant den samme feilen i sin gjennomgang, og
-rettingen ble gjort slik Ragnhild foreslo. Dette viser at selv om KI har gjennomgått
-koden flere ganger, er det fortsatt viktig at vi gjør egne kontroller.
+**Kvalitet og pålitelighet:** Story 3.1 og 2.4 ble bygd parallelt. Verken
+implementeringsagenten eller de tre gjennomgangsagentene for 3.1 så at én av testene bare
+virket så lenge 35-timersregelen fra 2.4 ikke fantes. Feilen ble funnet i gjennomgangen
+av PR #16, som Ragnhild styrte med KI: KI slo sammen storyene, kjørte testene, fant
+årsaken og foreslo rettingen som ble brukt. Kim fant den samme feilen. KI kunne altså
+både finne og rette feilen, men først da delene ble satt sammen. Agenter som arbeider med
+én story om gangen, ser ikke helheten, og det er vi som må sørge for at kontrollen
+dekker den.
 
-**Avhengighet og forståelse:** Hvor avhengige vi har vært av KI, varierer med bakgrunnen
-vår. For de av oss uten programmeringsbakgrunn har KI vært nødvendig, ikke bare for selve
-programmeringen, men også for alt det tekniske rundt: hva som kreves for å utvikle en
-applikasjon, hvordan frontend og backend fungerer sammen, og hvilke verktøy man trenger.
-
-> Til gruppa: legg til erfaringen til dem med programmeringsbakgrunn. Var dere også
-> avhengige, eller brukte dere KI annerledes? Fjern merknaden før innlevering.
+**Avhengighet og forståelse:** KI har vært helt avgjørende for alle i gruppa, ikke bare
+nødvendig. De av oss uten programmeringsbakgrunn trengte KI også til alt det tekniske
+rundt programmeringen: hva som kreves for å utvikle en applikasjon, hvordan frontend og
+backend fungerer sammen, og hvilke verktøy man trenger. Johannes har noe
+programmeringsbakgrunn, men på et grunnleggende nivå. Også for ham har KI vært
+avgjørende for å forstå hva som ble gjort, fordi sammendrag, tolkninger, forenklinger og
+forslag sparer mye tid sammenlignet med å lese koden linje for linje. Denne effektiviteten
+har gjort det mulig for fire personer med begrenset programmeringserfaring å lage en
+fungerende applikasjon på dette nivået innenfor tidsrammen.
 
 **Kreativitet og problemløsning:** KI har gjort det lettere å omsette ideer til konkrete
 løsninger. Et eksempel er arbeidet med ulempebelastning. Det første forslaget til vekting
@@ -414,9 +418,10 @@ kvalitetssikringen av eget arbeid. Selv om vi bruker KI til å gå gjennom koden
 som til slutt godkjenner den.
 
 For å sikre kvaliteten har vi brukt automatiserte tester, manuell testing, uavhengige
-KI-agenter og gjennomgang av hverandres PR-er. Som beskrevet tidligere i rapporten har vi
-flere eksempler på at KI ikke har fanget opp alle feil, og vi kan derfor ikke overlate
-hele kvalitetssikringen til KI.
+KI-agenter og gjennomgang av hverandres PR-er. KI har ikke fanget opp alle feil, blant
+annet fordi agentene ikke har hele sammenhengen i hver kjøring (se 4.2). Vi kan derfor
+ikke overlate hele kvalitetssikringen til KI, men må selv sørge for at kontrollen dekker
+helheten.
 
 Selv om KI har skrevet det meste av koden, føler vi at appen er vår. Det er vi som har
 kommet på ideen, definert behovet, stilt krav til funksjonaliteten og tatt beslutningene
@@ -643,6 +648,34 @@ dokumentasjon av KI-bruken helt fra starten.
 ### 7.4 Personlig refleksjon (individuelt)
 
 **Johannes W. Gaertner:**
+
+Jeg tar med meg mange lærdommer fra dette emnet. Her trekker jeg fram tre av dem.
+
+Den første handler om hvor mye menneskelig kontroll arbeid med KI trenger. Vi så over
+hverandres PR-er før de ble merget. Det ga læring, grundig dokumentasjon og god kontroll,
+men hver story krevde både en økt for implementering og minst én for gjennomgang, så
+antallet arbeidsøkter ble nesten doblet. Det går med 30 stories, men ikke med 150. Den
+menneskelige tiden er flaskehalsen, og hvordan vi prioriterer den, avgjør hvor effektive
+vi er. Gjennomgangene skal fange feil som får betydning senere, men mange av rettelsene
+var små språklige justeringer eller gjaldt dokumentasjonen. I vårt tilfelle var det
+likevel verdt tiden, fordi dokumentasjonen vurderes direkte i en skoleoppgave. I et
+profesjonelt miljø er detaljene fortsatt viktige, men gjennomgang, kontroll og testing
+ville nok blitt gjort på en annen måte.
+
+Den andre handler om min egen rolle. I starten gikk jeg gjennom koden KI skrev, men
+innså raskt at det ikke var god bruk av tiden. KI skriver og leser kode langt raskere
+enn meg, og ofte mer grundig. Jeg konsentrerte meg i stedet om hvordan applikasjonen
+skulle fungere. Etter min vurdering ga de uavhengige gjennomgangsagentene bedre teknisk
+kontroll enn et gruppemedlem ville klart alene, men de ser bare delen de arbeider med.
+Det menneskelige bidraget var derfor ikke å lese kode linje for linje, men å sørge for at
+kontrollen dekket helheten (se 4.2).
+
+Den tredje handler om forståelsen av KI. Mengdetreningen og teoriundervisningen har
+gjort meg bevisst på hvordan KI fungerer i bunn: kvaliteten på promptene, styring av
+kontekst, valg av modell og resonneringsnivå, forbruksgrenser og tokens, og sammenhengen
+mellom regnekraft og kostnad. Dette er ikke vanskelige mekanismer å forstå. Jeg tror
+alle i gruppa nå er bedre i stand til å utnytte KI, og at dette kanskje er den mest
+anvendbare kompetansen vi sitter igjen med etter emnet.
 
 **Mithad Kuduz:**
 
