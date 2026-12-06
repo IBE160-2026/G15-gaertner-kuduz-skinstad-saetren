@@ -56,5 +56,24 @@ av rapporten. Til slutt ville han ha tilbakemelding på hvordan refleksjonen fre
   - Teksten er kortet til 335 ord (fra rundt 350) med de to tilleggene inkludert. Johannes
     godtok tolkningene implisitt ved å bygge videre på dem.
 
+- Tredje runde (kl. 14:51): Johannes ville at §4.2 skulle nyanseres, fordi teksten kunne
+  leses som at Ragnhild selv flettet, testet og fant feilen i PR #16.
+  - Kontrollert mot `.logs/ragnhild/992-…-gjennomgang-pr-16.md`,
+    `.logs/kimsk81/981-…-gjennomgang-pr-16.md`, egen logg `985-…` og KI-loggen
+    `2026-11-12-godkjenningsflaten.md`. Ragnhilds Claude-økt laget worktree, slo sammen 2.4,
+    kjørte testene, fant årsaken og foreslo rettingen. Kims gjennomgang var også
+    KI-drevet. Rettingen (`f59f69b`) ble gjort i Johannes' økt etter forslaget.
+  - §4.2 «Kvalitet og pålitelighet» er skrevet om: agenter som arbeider med én story, ser
+    ikke helheten. Da delene ble satt sammen, fant KI både feilen og løsningen. Mennesket
+    må sørge for at kontrollen dekker helheten.
+  - §4.2 «Avhengighet og forståelse»: Johannes' svar på merknaden til gruppa er lagt inn
+    (noe programmeringsbakgrunn på grunnleggende nivå, KI helt avgjørende for alle, og
+    tidsbesparelsen ved sammendrag og forenklinger). Merknaden er fjernet. Mithad omtales
+    ikke, fordi bakgrunnen hans ikke er oppgitt.
+  - Siste setning i Johannes' andre avsnitt i §7.4 er endret i samme retning. §7.4 Johannes
+    er nå på 347 ord. §4.2 har vokst fra rundt 219 til 334 ord.
+  - `refleksjonsrapport-stoffgrunnlag.md` linje 278 har fortsatt den gamle framstillingen
+    («Ragnhild slo sammen … lokalt»). Den er ikke endret, fordi stoffgrunnlaget ikke leveres.
+
 ### Åpne punkter
 - Ingen. (Bekreftelsen av tolkningene er lukket i andre runde.)
