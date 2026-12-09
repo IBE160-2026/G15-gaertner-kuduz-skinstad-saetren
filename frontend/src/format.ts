@@ -4,7 +4,7 @@
 // nuller foran settes sammen her, så teksten ikke avhenger av ICU-versjonen.
 
 import type { Vakttype, VaktSomManglerBemanning } from "./api";
-import { TEKSTER } from "./tekster";
+import { NBSP, TEKSTER } from "./tekster";
 
 export const TIDSSONE = "Europe/Oslo";
 export const énDesimal = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -75,7 +75,7 @@ export function vaktBrodsmule(nummer: number, vakttype: Vakttype, start: string)
 export function tidsrom(start: string, slutt: string): string {
   const timer = (new Date(slutt).getTime() - new Date(start).getTime()) / 3_600_000;
   const varighet = Number.isInteger(timer) ? String(timer) : String(Math.round(timer * 10) / 10).replace(".", ",");
-  return `${klokke(deler(start))}–${klokke(deler(slutt))} (${varighet} ${TEKSTER.format.timer})`;
+  return `${klokke(deler(start))}–${klokke(deler(slutt))} (${varighet}${NBSP}${TEKSTER.format.timer})`;
 }
 
 /** «Søndag 27.09.2026 · 07:00–15:00 (8 t)», vaktlinja på godkjenningsflaten. */

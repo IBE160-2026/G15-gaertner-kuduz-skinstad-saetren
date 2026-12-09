@@ -9,7 +9,7 @@ import { Kandidatliste } from "../../src/komponenter/Kandidatflate";
 import Godkjenningsflate from "../../src/komponenter/Godkjenningsflate";
 import { godkjenningssti, kandidatsti } from "../../src/navigasjon";
 import { TEKSTER } from "../../src/tekster";
-import { GODKJENNING_JONAS, GODKJENNING_METTE, INGEN_GYLDIGE, JONAS, MEG, METTE, TO_GYLDIGE, VAKT_4127, VAKTOVERSIKT, falskFetch, feil, json, kallTil, ok, type FalskFetch } from "./hjelpere";
+import { GODKJENNING_JONAS, GODKJENNING_METTE, INGEN_GYLDIGE, JONAS, MEG, METTE, TO_GYLDIGE, VAKT_4127, VAKTOVERSIKT, falskFetch, feil, json, kallTil, ok, somSammenlignet, type FalskFetch } from "./hjelpere";
 
 const t = TEKSTER.kandidatflate.avveining;
 const g = TEKSTER.godkjenning;
@@ -269,10 +269,10 @@ test("åpner nr. 1 én gang, og hver rad kan vises og skjules uavhengig med tast
   expect(within(panel).getByText(/Preferanse venter på tolkning · 50,0 poeng/)).toBeTruthy();
   expect(within(panel).getByText(/180 ulempepoeng · Kveld 0 t · helg 90 t · natt 0 t/)).toBeTruthy();
   for (const [faktor, forventet] of [
-    [t.kostnad, `${t.opp} · 84,4 kostnadspoeng`],
-    [t.timebelastning, `${t.opp} · 100,0 timebelastningspoeng`],
-    [t.ulempe, `${t.ned} · 40,0 i ulempescore`],
-    [t.preferanse, `${t.ned} · 50,0 preferansepoeng`],
+    [t.kostnad, `${t.opp} · 84,4\u00a0kostnadspoeng`],
+    [t.timebelastning, `${t.opp} · 100,0\u00a0timebelastningspoeng`],
+    [t.ulempe, `${t.ned} · 40,0\u00a0i\u00a0ulempescore`],
+    [t.preferanse, `${t.ned} · 50,0\u00a0preferansepoeng`],
   ]) {
     const term = within(panel).getByText(faktor, { selector: "dt" });
     expect(term.nextElementSibling?.textContent).toContain(forventet);
@@ -377,9 +377,9 @@ test("én forklaring feiler, den andre lykkes og kandidaten med reservetekst kan
     const velg = screen.getByRole("button", { name: g.velgEtikett(kandidat.navn) });
     const rad = velg.closest("tr")!;
     expect(within(rad).getByText(TEKSTER.kandidatflate.nivaaTag(kandidat.kompetansenivå))).toBeTruthy();
-    expect(within(rad).getByText(TEKSTER.kandidatflate.timerIUka("16:00"))).toBeTruthy();
-    expect(within(rad).getByText(TEKSTER.kandidatflate.ulempePoeng(ulempepoeng))).toBeTruthy();
-    expect(rad.textContent).toMatch(/2\s?960,00 kr/);
+    expect(within(rad).getByText(somSammenlignet(TEKSTER.kandidatflate.timerIUka("16:00")))).toBeTruthy();
+    expect(within(rad).getByText(somSammenlignet(TEKSTER.kandidatflate.ulempePoeng(ulempepoeng)))).toBeTruthy();
+    expect(rad.textContent).toMatch(/2\s?960,00\u00a0kr/);
     expect(velg).toHaveProperty("disabled", false);
   }
   await bruker.click(screen.getByRole("button", { name: t.visEtikett(METTE.navn) }));
@@ -399,9 +399,9 @@ test("én forklaring feiler, den andre lykkes og kandidaten med reservetekst kan
     expect(panel.queryByText(tekst)).toBeNull();
     for (const [faktor, verdi] of [
       [t.kostnad, /2\s?960,00/],
-      [t.timebelastning, /16:00 t:min i uka \(44,4 %\)/],
-      [t.ulempe, /40 ulempepoeng · Kveld 4 t · helg 15 t · natt 2 t/],
-      [t.preferanse, /Preferanse venter på tolkning · 50,0 poeng/],
+      [t.timebelastning, /16:00\u00a0t:min i uka \(44,4\u00a0%\)/],
+      [t.ulempe, /40\u00a0ulempepoeng · Kveld\u00a04\u00a0t · helg\u00a015\u00a0t · natt\u00a02\u00a0t/],
+      [t.preferanse, /Preferanse venter på tolkning · 50,0\u00a0poeng/],
     ] as const) {
       const etikett = panel.getByText(faktor, { selector: "dt" });
       expect(reservetekst.compareDocumentPosition(etikett) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -515,7 +515,11 @@ test.each(FLATER.flatMap((flate) => (["ok", "avveining_feilet"] as const).map((s
     expect(panel.queryByText(tekst)).toBeNull();
   }
   expect(panel.getByText(t.kostnad, { selector: "dt" }).nextElementSibling?.textContent).toMatch(/2\s?960,00/);
-  expect(panel.getByText(t.preferanse, { selector: "dt" }).nextElementSibling?.textContent).toMatch(/50,0 poeng/);
+  expect(panel.getByText(t.preferanse, { selector: "dt" }).nextElementSibling?.textContent).toMatch(/50,0\u00a0poeng/);
+  // Hardt mellomrom mellom tall og enhet, og etter kategorien, så «t» og «2 t» ikke havner alene på neste linje.
+  const fakta = (dt: string) => panel.getByText(dt, { selector: "dt" }).nextElementSibling?.textContent;
+  expect(fakta(t.timebelastning)).toMatch(/^\d+:\d\d\u00a0t:min i uka \(\d+(,\d)?\u00a0%\)/);
+  expect(fakta(t.ulempe)).toMatch(/^\d+(,\d)?\u00a0ulempepoeng · Kveld\u00a0\d+(,\d)?\u00a0t · helg\u00a0\d+(,\d)?\u00a0t · natt\u00a0\d+(,\d)?\u00a0t/);
   expect(screen.getByRole("button", { name: handling(flate) })).toHaveProperty("disabled", false);
   expect(kallTil(fetch, flate === "liste" ? liste : grunnlag)).toBe(1);
 

@@ -3,7 +3,7 @@ import { gjeldendeSesjonsgenerasjon, type Faktor, type RangertKandidat } from ".
 import { Avveiningsoppslag, type Panelresultat } from "../avveiningsoppslag";
 import { timerOgMinutter, énDesimal } from "../format";
 import { preferansetekst } from "../kandidater";
-import { TEKSTER } from "../tekster";
+import { NBSP, TEKSTER } from "../tekster";
 
 const t = TEKSTER.kandidatflate.avveining;
 const tall = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
@@ -42,8 +42,8 @@ export default function Avveiningspanel({ vaktnummer, kandidat, merke, onLastPaa
   const u = kandidat.ulempebelastning;
   const fakta: [Faktor, string][] = [
     ["kostnad", kroner.format(kandidat.kostnad.total)],
-    ["timebelastning", `${timerOgMinutter(kandidat.minutter_i_uka)} t:min i uka (${tall.format(kandidat.timebelastning_prosent)} %)`],
-    ["ulempe", `${tall.format(u.poeng)} ulempepoeng · ${TEKSTER.kandidatflate.ulempeFordeling(
+    ["timebelastning", `${timerOgMinutter(kandidat.minutter_i_uka)}${NBSP}t:min i uka (${tall.format(kandidat.timebelastning_prosent)}${NBSP}%)`],
+    ["ulempe", `${tall.format(u.poeng)}${NBSP}ulempepoeng · ${TEKSTER.kandidatflate.ulempeFordeling(
       tall.format(u.kveldstimer), tall.format(u.helgetimer), tall.format(u.natttimer))}`],
     ["preferanse", `${preferansetekst(kandidat)} · ${TEKSTER.kandidatflate.preferansePoeng(énDesimal.format(kandidat.preferansepoeng))}`],
   ];
@@ -64,7 +64,7 @@ export default function Avveiningspanel({ vaktnummer, kandidat, merke, onLastPaa
       return <div key={faktor}>
         <dt>{t[faktor]}</dt>
         <dd>{verdi} {retning && <span className={`retning-${retning}`}>
-          <span>{t[retning]}</span> · {énDesimal.format(poeng)} {t.poengnavn[faktor]}
+          <span>{t[retning]}</span> · {énDesimal.format(poeng)}{NBSP}{t.poengnavn[faktor]}
         </span>}</dd>
       </div>;
     })}</dl>

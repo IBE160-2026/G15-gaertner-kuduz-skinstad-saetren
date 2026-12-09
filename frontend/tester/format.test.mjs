@@ -29,7 +29,7 @@ const V4189 = {
 };
 
 test("vaktlinja og tidsrommet på godkjenningsflaten vises i Oslo-tid", () => {
-  assert.equal(f.vaktlinje(V4127.start, V4127.slutt), "Søndag 27.09.2026 · 07:00–15:00 (8 t)");
+  assert.equal(f.vaktlinje(V4127.start, V4127.slutt), "Søndag 27.09.2026 · 07:00–15:00 (8\u00a0t)");
   assert.equal(f.datoOgTidsrom(V4127.start, V4127.slutt), "27.09.2026, 07:00–15:00");
   assert.equal(f.datoOgTidsrom("2026-09-28T21:00:00Z", "2026-09-29T05:00:00Z"), "28.09.2026, 23:00–07:00");
 });
@@ -48,20 +48,20 @@ test("ukedag og dato med stor forbokstav og tosifret dag og måned", () => {
 });
 
 test("tidsrom og varighet, også over døgnskifte", () => {
-  assert.equal(f.tidsrom(V4127.start, V4127.slutt), "07:00–15:00 (8 t)");
-  assert.equal(f.tidsrom(V4189.start, V4189.slutt), "23:00–07:00 (8 t)");
+  assert.equal(f.tidsrom(V4127.start, V4127.slutt), "07:00–15:00 (8\u00a0t)");
+  assert.equal(f.tidsrom(V4189.start, V4189.slutt), "23:00–07:00 (8\u00a0t)");
   // Utenlandsk offset vises i Oslo-tid.
-  assert.equal(f.tidsrom("2026-09-28T21:00:00Z", "2026-09-29T05:00:00Z"), "23:00–07:00 (8 t)");
+  assert.equal(f.tidsrom("2026-09-28T21:00:00Z", "2026-09-29T05:00:00Z"), "23:00–07:00 (8\u00a0t)");
   // Varighet som ikke er hele timer, med desimalkomma.
-  assert.equal(f.tidsrom("2026-09-28T07:00:00+02:00", "2026-09-28T14:30:00+02:00"), "07:00–14:30 (7,5 t)");
+  assert.equal(f.tidsrom("2026-09-28T07:00:00+02:00", "2026-09-28T14:30:00+02:00"), "07:00–14:30 (7,5\u00a0t)");
 });
 
 test("varighet er reell tid over sommertidsskiftet 25.10.2026", () => {
   // Klokka stilles fra 03:00 til 02:00, så natta er 9 timer.
-  assert.equal(f.tidsrom("2026-10-24T23:00:00+02:00", "2026-10-25T07:00:00+01:00"), "23:00–07:00 (9 t)");
-  assert.equal(f.tidsrom("2026-10-25T07:00:00+01:00", "2026-10-25T15:00:00+01:00"), "07:00–15:00 (8 t)");
+  assert.equal(f.tidsrom("2026-10-24T23:00:00+02:00", "2026-10-25T07:00:00+01:00"), "23:00–07:00 (9\u00a0t)");
+  assert.equal(f.tidsrom("2026-10-25T07:00:00+01:00", "2026-10-25T15:00:00+01:00"), "07:00–15:00 (8\u00a0t)");
   // Våren: 29.03.2026 stilles klokka fram, så natta er 7 timer.
-  assert.equal(f.tidsrom("2026-03-28T23:00:00+01:00", "2026-03-29T07:00:00+02:00"), "23:00–07:00 (7 t)");
+  assert.equal(f.tidsrom("2026-03-28T23:00:00+01:00", "2026-03-29T07:00:00+02:00"), "23:00–07:00 (7\u00a0t)");
 });
 
 test("periodetekst med ISO-uker", () => {
@@ -95,11 +95,11 @@ test("tidspunktet for melding: samme dag og annen dag", () => {
 test("linja i varselboksen", () => {
   const a = f.varsellinje(V4127);
   assert.equal(a.foer + a.status + a.etter,
-    "Søndag 27.09.2026 · 07:00–15:00 (8 t) · Mangler bemanning — Silje Amundsen meldt fra sykemeldt kl. 06:14");
+    "Søndag 27.09.2026 · 07:00–15:00 (8\u00a0t) · Mangler bemanning — Silje Amundsen meldt fra sykemeldt kl. 06:14");
   assert.equal(a.status, "Mangler bemanning");
   const b = f.varsellinje(V4189);
   assert.equal(b.foer + b.status + b.etter,
-    "Mandag 28.09.2026 · 23:00–07:00 (8 t) · Mangler bemanning — Eirik Moen meldt fra sykemeldt 26.09 kl. 21:40");
+    "Mandag 28.09.2026 · 23:00–07:00 (8\u00a0t) · Mangler bemanning — Eirik Moen meldt fra sykemeldt 26.09 kl. 21:40");
   const uten = f.varsellinje({ ...V4127, satt_opp: null, meldt_fra: null, grunn: null });
   assert.equal(uten.etter, "");
   assert.equal(f.varsellinje({ ...V4127, grunn: null }).etter, " — Silje Amundsen meldt fra kl. 06:14");

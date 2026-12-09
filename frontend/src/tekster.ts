@@ -1,6 +1,10 @@
 // All brukertekst i frontend (UX-DR23). Feiltekster slås opp på API-ets `kode`;
 // `melding` fra API-et vises aldri (AD-4).
 
+// Hardt mellomrom mellom tall og enhet, så «2 t» ikke brytes til «2» og «t» på hver
+// sin linje i smale celler. Ser ut som et vanlig mellomrom.
+export const NBSP = "\u00a0";
+
 export const FEILTEKSTER: Readonly<Record<string, string>> = {
   feil_innlogging: "Feil brukernavn eller passord",
   mangler_sesjon: "Du er ikke innlogget.",
@@ -82,7 +86,7 @@ export const TEKSTER = {
     vaktoverskrift: (nr: number, vakttype: string, avdeling: string) =>
       `Vakt #${nr} — ${vakttype}, ${avdeling}`,
     vaktnummer: (nr: number) => `#${nr}`,
-    ansattMeta: (stilling: string, ansiennitet: number) => `${stilling} · ${ansiennitet} år ansiennitet`,
+    ansattMeta: (stilling: string, ansiennitet: number) => `${stilling} · ${ansiennitet}${NBSP}år ansiennitet`,
     fotnote: (oppdatert: string, antall: number) =>
       `Turnus oppdatert ${oppdatert} · ${antall} ansatte totalt i avdelingen`,
   },
@@ -108,7 +112,7 @@ export const TEKSTER = {
     kandidaterLaster: "Henter kandidatene …",
     nivaaTag: (nivaa: number) => `Nivå ${nivaa}/4`,
     // Timer i uka Vakten starter i (story 4.1, FR8): «32:00 t i uka».
-    timerIUka: (verdi: string) => `${verdi} t i uka`,
+    timerIUka: (verdi: string) => `${verdi}${NBSP}t i uka`,
     timerIUkaOpplest: (verdi: string) => {
       const [timer, minutter] = verdi.split(":").map(Number);
       return `${timer} ${timer === 1 ? "time" : "timer"} og ${minutter} ${minutter === 1 ? "minutt" : "minutter"} i uka`;
@@ -119,11 +123,12 @@ export const TEKSTER = {
     kostnadOrdinaer: "Ordinær",
     kostnadOvertid: "Inkluderer overtid",
     kostnadOvertidDel: "Overtid",
-    kostnadDetalj: (timer: string, sats: string) => `${timer} t:min ved ${sats} kr/t`,
+    kostnadDetalj: (timer: string, sats: string) => `${timer}${NBSP}t:min ved ${sats}${NBSP}kr/t`,
     ulempePeriode: "Ulempebelastning gjelder de siste 672 timene før vakten og vises avrundet.",
-    ulempePoeng: (poeng: string) => `${poeng} p`,
+    ulempePoeng: (poeng: string) => `${poeng}${NBSP}p`,
     ulempeFordeling: (kveld: string, helg: string, natt: string) =>
-      `Kveld ${kveld} t · helg ${helg} t · natt ${natt} t`,
+      // NBSP også etter kategorien, så «natt 2 t» flyttes ned samlet.
+      `Kveld${NBSP}${kveld}${NBSP}t · helg${NBSP}${helg}${NBSP}t · natt${NBSP}${natt}${NBSP}t`,
     // P-13, ekstern prøve 25.11: «Få turnusgrunnlaget kontrollert» sa ikke hva som var
     // galt. Frontend får ikke vite årsaken (P-08 har flere), så teksten forklarer hva
     // appen trenger uten å påstå én bestemt årsak.
@@ -136,10 +141,12 @@ export const TEKSTER = {
       plass: "Nr.", kandidat: "Kandidat", kompetanse: "Kompetanse", kostnad: "Kostnad",
       timebelastning: "Timebelastning", ulempe: "Ulempe", preferanse: "Preferanse", handling: "Valg",
     },
-    kandidatMeta: (stilling: string, ansiennitet: number) => `${stilling} · ${ansiennitet} år ansiennitet`,
+    kandidatMeta: (stilling: string, ansiennitet: number) => `${stilling} · ${ansiennitet}${NBSP}år ansiennitet`,
+    // Vanlig mellomrom med vilje: nummerkolonnen har fast bredde og `overflow-wrap:
+    // anywhere`, så med NBSP ble «poeng» delt midt i ordet («poe» + «ng»).
     totalscore: (poeng: string) => `${poeng} poeng`,
     // «poeng», ikke «p»: i ulempekolonnen ved siden av betyr «p» at mer er verre.
-    preferansePoeng: (poeng: string) => `${poeng} poeng`,
+    preferansePoeng: (poeng: string) => `${poeng}${NBSP}poeng`,
     // Kategoriene fra PRD §4.5 (FR-10). Nøklene er regelmotorens `PREFERANSEPOENG`.
     preferansekategorier: {
       onsker_flere: "Ønsker flere vakter",
@@ -162,7 +169,7 @@ export const TEKSTER = {
       kvalifisert: "Kandidaten oppfyller kompetansekravet og har ingen kolliderende vakt. Prototypen har kontrollert minst 11 timers hvile før og etter vakten og minst 35 timers sammenhengende hvile i hver kalenderuke vakten berører.",
       opp: "▲ Trekker opp", ned: "▼ Trekker ned",
       sammenligning: (score: string) => `Kandidatens totalscore er ${score}. Retningen viser om faktorpoengene ligger over eller under totalscoren før avrunding.`,
-      poengnavn: { kostnad: "kostnadspoeng", timebelastning: "timebelastningspoeng", ulempe: "i ulempescore", preferanse: "preferansepoeng" },
+      poengnavn: { kostnad: "kostnadspoeng", timebelastning: "timebelastningspoeng", ulempe: `i${NBSP}ulempescore`, preferanse: "preferansepoeng" },
       laster: "Henter KI-forklaring …", reserve: "Reservetekst · KI-forklaring utilgjengelig",
       reservetekst: "Vi kunne ikke vise en kontrollert KI-forklaring. Du kan bruke nøkkeltallene nedenfor til å vurdere kandidaten.",
       // Svaret gjelder et nyere grunnlagsmerke enn visningen (retro 5, T4, R1). Ikke en KI-feil.

@@ -10,7 +10,7 @@ import { INGEN_KONTAKT, RESERVETEKST, TEKSTER, feiltekst } from "../../src/tekst
 import type { Kandidatsvar, RangertKandidat } from "../../src/api";
 import {
   INGEN_GYLDIGE, KANDIDATER_DATAFEIL, OK_MED_TOM_LISTE, TO_GYLDIGE, TO_UTELUKKET, VAKT_4127,
-  falskFetchMedReserve as falskFetch, feil, kallTil, malRegex, ok, rangering, regexTekst, type Svar,
+  falskFetchMedReserve as falskFetch, feil, kallTil, malRegex, ok, rangering, regexTekst, somSammenlignet, type Svar,
 } from "./hjelpere";
 
 const t = TEKSTER.kandidatflate;
@@ -128,22 +128,22 @@ describe("Kandidatliste (story 2.1)", () => {
     expect(within(rad("Ordinær")).getByText(t.kostnadOrdinaer, { selector: ".kostnad-ordinaer" })).toBeTruthy();
     expect(within(rad("Blandet")).getByText(t.kostnadOvertid)).toBeTruthy();
     expect(within(rad("Overtid")).getByText(t.kostnadOvertid)).toBeTruthy();
-    expect(within(rad("Blandet")).getByText(`${t.kostnadOrdinaer}: ${t.kostnadDetalj("4:00", format(300))}`)).toBeTruthy();
-    expect(within(rad("Blandet")).getByText(`${t.kostnadOvertidDel}: ${t.kostnadDetalj("4:00", format(450))}`)).toBeTruthy();
-    expect(within(rad("Overtid")).getByText(`${t.kostnadOvertidDel}: ${t.kostnadDetalj("8:00", format(450))}`)).toBeTruthy();
+    expect(within(rad("Blandet")).getByText(`${t.kostnadOrdinaer}: ${somSammenlignet(t.kostnadDetalj("4:00", format(300)))}`)).toBeTruthy();
+    expect(within(rad("Blandet")).getByText(`${t.kostnadOvertidDel}: ${somSammenlignet(t.kostnadDetalj("4:00", format(450)))}`)).toBeTruthy();
+    expect(within(rad("Overtid")).getByText(`${t.kostnadOvertidDel}: ${somSammenlignet(t.kostnadDetalj("8:00", format(450)))}`)).toBeTruthy();
     expect(within(rad("Overtid")).queryByText(/^Ordinær:/)).toBeNull();
   });
 
   test("ett minutt vises med minuttpresisjon", async () => {
     const kandidat = { ...TO_GYLDIGE.kandidater[0], kostnad: { total: 5, ordinære_timer: 1 / 60, overtidstimer: 0, ordinær_sats: 300, overtidssats: 450 } };
     const { del } = await rendreMed(ok({ ...TO_GYLDIGE, kandidater: [kandidat] }));
-    expect(within(del).getByText(`${t.kostnadOrdinaer}: ${t.kostnadDetalj("0:01", "300,00")}`)).toBeTruthy();
+    expect(within(del).getByText(`${t.kostnadOrdinaer}: ${somSammenlignet(t.kostnadDetalj("0:01", "300,00"))}`)).toBeTruthy();
   });
 
   test("varighet med sekunder merkes som avrundet", async () => {
     const kandidat = { ...TO_GYLDIGE.kandidater[0], kostnad: { total: 7.5, ordinære_timer: 1.5 / 60, overtidstimer: 0, ordinær_sats: 300, overtidssats: 450 } };
     const { del } = await rendreMed(ok({ ...TO_GYLDIGE, kandidater: [kandidat] }));
-    expect(within(del).getByText(`${t.kostnadOrdinaer}: ${t.kostnadDetalj("ca. 0:02", "300,00")}`)).toBeTruthy();
+    expect(within(del).getByText(`${t.kostnadOrdinaer}: ${somSammenlignet(t.kostnadDetalj("ca. 0:02", "300,00"))}`)).toBeTruthy();
   });
   test("hver rad viser timer i uka som t:mm, og 0:00 uten vakter (story 4.1)", async () => {
     const svar = {
@@ -165,7 +165,7 @@ describe("Kandidatliste (story 2.1)", () => {
     ]) {
       const rad = within(del).getByText(navn).closest("tr");
       expect(rad).not.toBeNull();
-      const synlig = within(rad!).getByText(t.timerIUka(verdi));
+      const synlig = within(rad!).getByText(somSammenlignet(t.timerIUka(verdi)));
       expect(synlig.getAttribute("aria-hidden")).toBe("true");
       expect(within(rad!).getByText(opplest).classList.contains("visuelt-skjult")).toBe(true);
     }
@@ -260,7 +260,7 @@ test("belastningslinja er accent under 32,4 t og warn på og over, kuttet ved 10
     }
     // 4.1-verdien og ulempeblokken er uendret.
     expect(within(rad).getByText(/ t i uka$/)).toBeTruthy();
-    expect(rad.querySelector(".kandidat-ulempe")?.textContent).toMatch(/^\d+,\d p/);
+    expect(rad.querySelector(".kandidat-ulempe")?.textContent).toMatch(/^\d+,\d\u00a0pKveld\u00a0\d+,\d\u00a0t · helg\u00a0\d+,\d\u00a0t · natt\u00a0\d+,\d\u00a0t$/);
   }
 });
 
@@ -458,19 +458,19 @@ describe("Rangeringstabellen (story 4.4)", () => {
 
     const [jonas, mette, ola, per] = rader;
     // Totalscore avrundes til én desimal bare ved visning (K-03).
-    expect(within(jonas).getByText(t.totalscore("85,7"))).toBeTruthy();
-    expect(within(ola).getByText(t.totalscore("59,1"))).toBeTruthy();
-    expect(within(jonas).getByText(t.kandidatMeta("Sykepleier", 3))).toBeTruthy();
-    expect(within(mette).getByText(t.kandidatMeta("Spesialsykepleier", 12))).toBeTruthy();
+    expect(within(jonas).getByText(somSammenlignet(t.totalscore("85,7")))).toBeTruthy();
+    expect(within(ola).getByText(somSammenlignet(t.totalscore("59,1")))).toBeTruthy();
+    expect(within(jonas).getByText(somSammenlignet(t.kandidatMeta("Sykepleier", 3)))).toBeTruthy();
+    expect(within(mette).getByText(somSammenlignet(t.kandidatMeta("Spesialsykepleier", 12)))).toBeTruthy();
     expect(within(jonas).getByText(t.nivaaTag(3), { selector: ".tag" })).toBeTruthy();
     expect(within(mette).getByText(t.nivaaTag(4), { selector: ".tag" })).toBeTruthy();
     // Preferansetaggen viser kategori eller status (UX-DR11, P-05), med poengene under.
     expect(within(jonas).getByText(t.preferansekategorier.positiv_ved_behov, { selector: ".tag" })).toBeTruthy();
-    expect(within(jonas).getByText(t.preferansePoeng("75,0"))).toBeTruthy();
+    expect(within(jonas).getByText(somSammenlignet(t.preferansePoeng("75,0")))).toBeTruthy();
     expect(within(mette).getByText(t.tolkestatuser.kunne_ikke_tolkes, { selector: ".tag" })).toBeTruthy();
     expect(within(ola).getByText(t.tolkestatuser.venter_paa_tolkning, { selector: ".tag" })).toBeTruthy();
     expect(within(per).getByText(t.tolkestatuser.ingen_registrert, { selector: ".tag" })).toBeTruthy();
-    expect(within(per).getByText(t.preferansePoeng("50,0"))).toBeTruthy();
+    expect(within(per).getByText(somSammenlignet(t.preferansePoeng("50,0")))).toBeTruthy();
     // Kostnad, timebelastning og ulempe står i raden, og Velg i siste kolonne.
     for (const rad of rader) {
       const celler = within(rad).getAllByRole("cell");

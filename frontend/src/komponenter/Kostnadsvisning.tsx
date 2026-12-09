@@ -1,6 +1,6 @@
 import type { Kostnad } from "../api";
 import { timerOgMinutter } from "../format";
-import { TEKSTER } from "../tekster";
+import { NBSP, TEKSTER } from "../tekster";
 import Varselmerke from "./Varselmerke";
 
 const t = TEKSTER.kandidatflate;
@@ -14,7 +14,7 @@ export default function Kostnadsvisning({ kostnad }: { kostnad: Kostnad }) {
     return `${Math.abs(minutter - avrundet) > 1e-8 ? "ca. " : ""}${timerOgMinutter(avrundet)}`;
   };
   return <div className="kandidat-kostnad">
-    <span>{t.kostnadOverskrift}: {penger.format(kostnad.total)} kr</span>
+    <span>{t.kostnadOverskrift}: {penger.format(kostnad.total)}{NBSP}kr</span>
     {kostnad.overtidstimer > 0
       ? <Varselmerke>{t.kostnadOvertid}</Varselmerke>
       : <span className="kostnad-ordinaer">{t.kostnadOrdinaer}</span>}

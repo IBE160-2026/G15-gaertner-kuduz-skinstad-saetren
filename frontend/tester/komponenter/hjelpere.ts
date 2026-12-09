@@ -7,6 +7,7 @@ import type {
   Godkjenningssvar, Innlogget, Kandidatsvar, RangertKandidat,
   UtelukkelsesOppsummering, Vaktdetaljer, Vaktoversikt,
 } from "../../src/api";
+import { NBSP } from "../../src/tekster";
 
 // Statuser der `Response` ikke godtar en kropp.
 const UTEN_KROPP = new Set([101, 204, 205, 304]);
@@ -14,6 +15,17 @@ const UTEN_KROPP = new Set([101, 204, 205, 304]);
 export function json(data: unknown, status = 200): Response {
   if (UTEN_KROPP.has(status)) return new Response(null, { status });
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
+}
+
+/**
+ * Forventet tekst fra TEKSTER slik `getByText` sammenligner den. Testing Library gjør
+ * harde mellomrom (NBSP) i skjermteksten om til vanlige, men ikke i teksten testen
+ * leter etter. Funksjonen bytter bare NBSP med vanlig mellomrom; tall, enheter og
+ * rekkefølge kontrolleres som før. At appen faktisk har NBSP, kontrolleres med
+ * `textContent` i egne forventninger, ikke gjennom denne.
+ */
+export function somSammenlignet(tekst: string): string {
+  return tekst.replaceAll(NBSP, " ");
 }
 
 /** Tekst brukt som bokstavelig del av et regulært uttrykk. */
