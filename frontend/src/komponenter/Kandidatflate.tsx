@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
 import {
   ApiFeil,
   gjeldendeSesjonsgenerasjon,
@@ -18,6 +18,7 @@ import {
   tilstandFraSvar, tilstandFraFeil,
   type Kandidattilstand,
 } from "../kandidater";
+import { OVERSIKT_STI } from "../navigasjon";
 import { INGEN_KONTAKT, TEKSTER, feiltekst } from "../tekster";
 import Brodsmulesti from "./Brodsmulesti";
 import Avveiningspanel from "./Avveiningspanel";
@@ -39,9 +40,11 @@ type Props = {
   onVelg: (vaktnummer: number, ansattId: number) => void;
   /** Fra `/api/meg`. Viser demomerknaden når preferanseteksten endres (story 5.9). */
   demomodus?: boolean;
+  /** Til Vaktvalg uten å godkjenne (issue #26). Uten den vises ingen tilbakelenke. */
+  onTilOversikt?: () => void;
 };
 
-export default function Kandidatflate({ vaktnummer, onVelg, demomodus = false }: Props) {
+export default function Kandidatflate({ vaktnummer, onVelg, demomodus = false, onTilOversikt }: Props) {
   const [tilstand, setTilstand] = useState<Tilstand>({ type: "laster" });
   const [forsok, setForsok] = useState(0);
   const retryknapp = useRef<HTMLButtonElement>(null);
@@ -68,6 +71,19 @@ export default function Kandidatflate({ vaktnummer, onVelg, demomodus = false }:
     if (tilstand.type === "feil") retryknapp.current?.focus();
   }, [tilstand]);
 
+  // Vanlig lenke, så den kan åpnes i ny fane. Et vanlig klikk blir i appen
+  // (samme mønster som tilbakelenken på godkjenningsflaten).
+  function tilOversiktVedKlikk(e: MouseEvent<HTMLAnchorElement>) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onTilOversikt?.();
+  }
+  const tilbakelenke = onTilOversikt && (
+    <p className="kandidatflate-tilbake">
+      <a className="lenke" href={OVERSIKT_STI} onClick={tilOversiktVedKlikk}>{t.tilbake}</a>
+    </p>
+  );
+
   if (tilstand.type === "avvist") return null;
   if (tilstand.type === "laster") return (
     <main className="innhold">
@@ -78,6 +94,7 @@ export default function Kandidatflate({ vaktnummer, onVelg, demomodus = false }:
   if (tilstand.type === "ikke_funnet") return (
     <main className="innhold"><section className="panel" role="alert">
       <h1 className="overskrift">{feiltekst("ikke_funnet")}</h1>
+      {tilbakelenke}
     </section></main>
   );
   if (tilstand.type === "feil") return (
@@ -98,6 +115,7 @@ export default function Kandidatflate({ vaktnummer, onVelg, demomodus = false }:
       { tekst: vaktBrodsmule(data.vaktnummer, data.vakttype, data.start), uthevet: true },
     ]} />
     <main className="innhold kandidatflate">
+      {tilbakelenke}
       <h1 className="overskrift">{t.overskrift(data.vaktnummer)}</h1>
       <section className="panel" aria-label={t.overskrift(data.vaktnummer)}>
         <dl className="vaktdetaljer">

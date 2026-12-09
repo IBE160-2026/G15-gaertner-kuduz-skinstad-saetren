@@ -5,6 +5,7 @@ import { act, cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Kandidatflate, { Kandidatliste } from "../../src/komponenter/Kandidatflate";
 import { datoOgKlokke } from "../../src/format";
+import { OVERSIKT_STI } from "../../src/navigasjon";
 import { ekskludertBoksTekst, ekskludertRadTekst } from "../../src/kandidater";
 import { INGEN_KONTAKT, RESERVETEKST, TEKSTER, feiltekst } from "../../src/tekster";
 import type { Kandidatsvar, RangertKandidat } from "../../src/api";
@@ -419,6 +420,46 @@ test("«Velg» sender vaktnummer og id for riktig kandidat (story 3.1)", async (
   expect(onVelg).toHaveBeenCalledWith(4127, 6);
   // Valget er bare navigasjon (story 3.1): ingen kall til API-et.
   expect(fetch.mock.calls.length).toBe(kallFoer);
+});
+
+// --- Tilbakelenke til vaktoversikten (issue #26) ---------------------------------
+
+describe("Tilbakelenken til vaktoversikten (issue #26)", () => {
+  test("står over overskriften, peker til oversikten og navigerer uten API-kall", async () => {
+    const fetch = falskFetch({ [VAKT_URL]: ok(VAKT_4127), [KANDIDATER_URL]: ok(TO_GYLDIGE) });
+    const onTilOversikt = vi.fn();
+    const bruker = userEvent.setup();
+    render(<Kandidatflate vaktnummer={4127} onVelg={vi.fn()} onTilOversikt={onTilOversikt} />);
+    const lenke = await screen.findByRole("link", { name: t.tilbake });
+    const overskrift = screen.getByRole("heading", { level: 1, name: t.overskrift(4127) });
+
+    expect(lenke.getAttribute("href")).toBe(OVERSIKT_STI);
+    // Lenken kommer før overskriften i dokumentet, så den nås først med tastaturet.
+    expect(lenke.compareDocumentPosition(overskrift) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await screen.findByText(t.avveining.reserve);
+    const kallFoer = fetch.mock.calls.length;
+
+    await bruker.click(lenke);
+
+    expect(onTilOversikt).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls.length).toBe(kallFoer);
+  });
+
+  test("vises også når vakten ikke finnes, så siden har en vei ut", async () => {
+    falskFetch({ [VAKT_URL]: feil(404, "ikke_funnet") });
+    const onTilOversikt = vi.fn();
+    const bruker = userEvent.setup();
+    render(<Kandidatflate vaktnummer={4127} onVelg={vi.fn()} onTilOversikt={onTilOversikt} />);
+
+    await bruker.click(await screen.findByRole("link", { name: t.tilbake }));
+
+    expect(onTilOversikt).toHaveBeenCalledTimes(1);
+  });
+
+  test("vises ikke uten onTilOversikt", async () => {
+    await rendreMed(ok(TO_GYLDIGE));
+    expect(screen.queryByRole("link", { name: t.tilbake })).toBeNull();
+  });
 });
 
 describe("Rangeringstabellen (story 4.4)", () => {

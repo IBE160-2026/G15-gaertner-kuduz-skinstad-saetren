@@ -707,6 +707,10 @@ button {
   margin: var(--space-3) 0 0;
 }
 
+.kandidatflate-tilbake {
+  margin: 0 0 var(--space-2);
+}
+
 .godkjenningsflate {
   overflow-wrap: anywhere;
 }

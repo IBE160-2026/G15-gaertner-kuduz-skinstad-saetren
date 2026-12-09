@@ -107,6 +107,25 @@ test("godkjenning navigerer til oppdatert Vaktvalg med konkret melding som fjern
   expect(screen.queryByText(bekreftelse)).toBeNull();
 });
 
+test("«Tilbake til vaktoversikten» på kandidatlisten viser Vaktvalg uten å godkjenne (issue #26)", async () => {
+  settSti(kandidatsti(4127));
+  const fetch = falskFetch({
+    "/api/meg": ok(MEG),
+    "/api/vakter/4127": ok(VAKT_4127),
+    "/api/vakter/4127/kandidater": ok(TO_GYLDIGE),
+    "/api/vaktoversikt": ok(VAKTOVERSIKT),
+  });
+  render(<App />);
+  const bruker = userEvent.setup();
+
+  await bruker.click(await screen.findByRole("link", { name: TEKSTER.kandidatflate.tilbake }));
+
+  expect(await screen.findByRole("button", { name: TEKSTER.vaktvalg.velgVakt })).toBeTruthy();
+  expect(window.location.pathname).toBe(OVERSIKT_STI);
+  expect(kallTil(fetch, "/api/vaktoversikt")).toBe(1);
+  expect(screen.queryByRole("link", { name: TEKSTER.kandidatflate.tilbake })).toBeNull();
+});
+
 test("demo-modus fra /api/meg gir demomerknaden i preferansefeltet (story 5.9)", async () => {
   window.history.replaceState(null, "", kandidatsti(4127));
   const jonas = TO_GYLDIGE.kandidater[0];

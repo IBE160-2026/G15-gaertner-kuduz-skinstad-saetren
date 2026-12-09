@@ -178,7 +178,7 @@ export default function App() {
               onGodkjent={godkjent}
               onTilOversikt={tilVaktvalg}
             />
-          ) : <Kandidatflate vaktnummer={aktivVakt} onVelg={velgKandidat} demomodus={bruker.demomodus} />}
+          ) : <Kandidatflate vaktnummer={aktivVakt} onVelg={velgKandidat} demomodus={bruker.demomodus} onTilOversikt={tilVaktvalg} />}
         </AvveiningerForVakt>
       )}
       {bruker && sti !== OVERSIKT_STI && vaktnummer === null && godkjenning === null && (

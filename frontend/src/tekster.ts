@@ -94,6 +94,7 @@ export const TEKSTER = {
   kandidatflate: {
     overskrift: (nummer: number) => `Vakt #${nummer}`,
     laster: "Henter vakten …",
+    tilbake: "Tilbake til vaktoversikten",
     brodsmule: (nummer: number, vakttype: string, dato: string) => `Vakt #${nummer} — ${vakttype} ${dato}`,
     avdeling: "Avdeling",
     vakttype: "Vakttype",
