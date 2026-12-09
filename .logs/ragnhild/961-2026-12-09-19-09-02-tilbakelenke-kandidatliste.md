@@ -25,9 +25,8 @@ ba så om en egen tilbakelenke på kandidatlisten i en egen branch.
   ga rød test. Mutasjonene og meldingene står i KI-loggen.
 - Generert kode ble rettet: duplikat etter en avvist redigering (TS2393).
 - Issue #26 er ikke åpnet igjen. Det er ikke laget noen PR.
+- Manuell kontroll: Ragnhild kontrollerte lenken i Safari mot ny testdata (`adaptere.lagring.testdata`, demo-modus) med plassering, klikk til oversikten, tastaturfokus, Cmd-klikk til ny fane og smalt vindu. Alt var i orden.
 
 ### Åpne punkter
-- Manuell kontroll i nettleser: plassering og fokusmarkering for lenken, og at Ctrl/Cmd-klikk
-  åpner oversikten i ny fane. jsdom kan ikke teste dette.
 - README-bildet `docs/figurer/kandidatliste-4127.png` viser ikke den nye lenken. Ta nytt
   bilde hvis endringen merges.
