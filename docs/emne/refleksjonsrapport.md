@@ -719,25 +719,26 @@ produktbriefen og på å gjennomgå og avklare PRD, design og det øvrige planve
 meg var det viktig å forstå problemet vi skulle løse, hvilke krav løsningen måtte
 oppfylle, og hvordan delene skulle henge sammen.
 
-Dette gjorde at mye av mitt tidlige arbeid handlet om avklaringer og dokumentasjon før
-jeg kom i gang med kodingen. Jeg ønsket at både vi og KI-agentene skulle ha tydelige
-føringer å arbeide etter. Senere fikk dokumentene også en funksjon i kvalitetssikringen:
-Vi kunne sammenligne det som var levert, med det vi hadde bestemt.
+Et konkret eksempel var skillet mellom manglende datagrunnlag og ingen gyldige
+kandidater. Jeg hadde vært med på å avklare at appen skulle stoppe vurderingen dersom
+nødvendig turnusgrunnlag manglet (P-08). Likevel misforstod jeg selv datafeilvisningen
+i den interne forståelsesprøven. Jeg tolket bildet som at gyldige kandidater var funnet,
+men ikke kunne velges. Appen hadde egentlig stoppet før den kunne avgjøre hvem som var
+gyldig. Overskriften «Gyldige kandidater» ble vurdert som misvisende og endret til
+«Kandidatvurdering», og meldingen ble tydeligere.
 
-KI hjalp meg med å konkretisere spørsmål og forstå forslag til løsninger. Samtidig
-måtte jeg ta stilling til forslagene og be om forklaringer når noe var uklart. Det
-viktigste læringsutbyttet mitt ble derfor kravstilling, KI-styring og kvalitetssikring.
-
-Gjennom implementeringen erfarte jeg også at et godt forarbeid må følges opp. Nye
-spørsmål oppstod, og dokumentasjonen måtte justeres. Mange dokumenter kan dessuten gjøre
-det vanskelig å holde oversikt dersom samme informasjon gjentas eller status blir
-utdatert.
+For meg viser dette at tydelige krav på papiret ikke er nok. Jeg måtte også undersøke
+om løsningen var forståelig i bruk. Selv med lite programmeringserfaring kunne jeg
+bidra til kvalitetssikringen ved å beskrive hvordan jeg oppfattet visningen. Jeg ba
+også om at en person utenfor gruppa skulle ta prøven, slik at løsningen ble sett med
+nye øyne. Min deltakelse skulle ikke alene være nok til å regne brukerprøvingen som
+ferdig (P-13).
 
 Hvis jeg skulle startet på nytt, ville jeg fortsatt prioritert et godt
-planleggingsgrunnlag. Jeg ville samtidig vært tydeligere på hva som måtte avklares før
-implementeringen, og hva vi kunne undersøke underveis. Jeg ville også koblet kravene
-tidligere til konkrete kontroller. Det kunne gjort overgangen fra planlegging til
-implementering tydeligere og gitt meg et bedre grunnlag for å vurdere KI-leveransene.
+planleggingsgrunnlag, men koblet kravene tidligere til enkle brukeroppgaver. Jeg ville
+brukt KI til å hjelpe meg med å formulere krav og kontroller, samtidig som jeg selv
+prøvde om resultatet ga mening. Den viktigste lærdommen min er at kvalitetssikring
+også handler om hva brukeren forstår av løsningen vi har laget.
 
 **Ragnhild Sætren:**
 
