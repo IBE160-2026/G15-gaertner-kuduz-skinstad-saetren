@@ -160,7 +160,7 @@ KI-en brukes til to ting: å tolke de ansattes preferanser i fritekst og å fork
 avveiningen for én kandidat. Rangeringen gjør aldri selv et KI-kall. Den bruker bare
 tolkninger som er lagret.
 
-![Avveiningen for Jonas Bakke på vakt #4127: tekst om at de harde reglene er oppfylt, og hvordan vaktkostnad, timebelastning, ulempebelastning og preferanse trekker totalscoren opp eller ned. Nederst står «Forhåndsgenerert KI-forklaring · openai/gpt-6-luna».](docs/figurer/avveining-4127.png)
+![Avveiningen for Jonas Bakke på vakt #4127, med lenken «Tilbake til vaktoversikten» øverst: tekst om at de harde reglene er oppfylt, og hvordan vaktkostnad, timebelastning, ulempebelastning og preferanse trekker totalscoren opp eller ned. Nederst står «Forhåndsgenerert KI-forklaring · openai/gpt-6-luna».](docs/figurer/avveining-4127.png)
 
 - **Demo-modus (standard uten nøkkel).** Appbaren viser «Demo-modus». Svarene er
   laget på forhånd med samme modell og prompt som live
