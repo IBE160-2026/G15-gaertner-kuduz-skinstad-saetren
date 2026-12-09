@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { nySesjonsgenerasjon, type RangertKandidat } from "../../src/api";
@@ -29,7 +29,7 @@ function godkjenning() {
 
 /** Hold igjen akkurat det første svaret fra en rute, slik at neste visning kan fullføres først. */
 function forsinkFørste(fetch: FalskFetch, sti: string, metode = "GET") {
-  let send!: (svar: Response) => void;
+  let send: ((svar: Response) => void) | undefined;
   let tatt = false;
   const vanlig = fetch.getMockImplementation()!;
   fetch.mockImplementation((input, init) => {
@@ -39,7 +39,12 @@ function forsinkFørste(fetch: FalskFetch, sti: string, metode = "GET") {
     }
     return vanlig(input, init);
   });
-  return async (svar: object, status = 200) => act(async () => { send(json(svar, status)); });
+  return async (svar: object, status = 200) => act(async () => {
+    // Tydelig feil i stedet for «send is not a function» når testen sender svaret
+    // før appen har bedt om det.
+    if (send === undefined) throw new Error(`${metode} ${sti} er ikke kalt ennå, så det forsinkede svaret kan ikke sendes.`);
+    send(json(svar, status));
+  });
 }
 
 test.each(["venter", "ferdig"])("samme forklaringskall følger kandidaten til godkjenning når svaret er %s", async (status) => {
@@ -468,6 +473,10 @@ test("forsinket svar etter sesjonsbytte vises aldri", async () => {
   const fullfør = forsinkFørste(fetch, forklaring(JONAS));
   render(godkjenning());
   await screen.findByText(t.laster);
+  // «Henter …» vises før panelet ber om forklaringen. Byttes sesjonen i den luka,
+  // sender panelet aldri kallet, og testen prøver uten denne ventingen
+  // av og til et annet tilfelle (sjelden feil i full kjøring 2026-12-09).
+  await waitFor(() => expect(kallTil(fetch, forklaring(JONAS))).toBe(1));
   nySesjonsgenerasjon();
   await fullfør(live(JONAS, "Svar fra gammel sesjon."));
   expect(screen.queryByText("Svar fra gammel sesjon.")).toBeNull();
