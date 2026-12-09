@@ -1,11 +1,11 @@
 # Sjekkliste for innlevering: live KI for sensor (story 5.8) og andre oppgaver
 
 > **Gjeldende status 2026-12-09:** Oppsettet i story 5.8 er levert. ÅB-8 er
-> avgjort med AV-21: sensor får den felles utviklingsnøkkelen, og Johannes er
-> ansvarlig for levering og senere bytte. Mellomkontroller av nøkkelhistorikken
+> avgjort med AV-21, men nøkkelleveransen er bortfalt etter faglærers krav
+> 09.12: ingen API-nøkkel leveres, og sensor lager sin egen etter README.
+> Mellomkontroller av nøkkelhistorikken
 > og sporede `.env` er dokumentert 02.12. Sluttkontroll på innleveringsversjonen,
-> ren klone med demo/live, avtalte manuelle kontroller og faktisk nøkkellevering
-> gjenstår. Rapporten har gruppetekst og alle fire personlige bidrag, men er ikke
+> ren klone med demo/live og avtalte manuelle kontroller gjenstår. Rapporten har gruppetekst og alle fire personlige bidrag, men er ikke
 > sluttført. Nåstatus er samordnet med [vurderingsmatrisen](../emne/vurderingsmatrise.md#gjeldende-status-2026-12-09)
 > og [beslutningsreferatet §14](../beslutninger/avklaringspunkter.md#14-statuskontroll-2026-11-29).
 
@@ -20,22 +20,21 @@ Nøkkelen settes i terminalen (AV-20); backend leser ikke `.env`.
 
 Det er ingen innsending av prosjektet. Faglærer har tilgang til repoet og henter hele
 prosjektet selv, og sensor vurderer siste commit før fristen 2026-12-15. «Innleveringscommiten»
-under er derfor siste commit på `main` før fristen. Bare API-nøkkelen leveres utenom
-repoet, av Johannes (presisert 2026-12-02, AV-21).
+under er derfor siste commit på `main` før fristen. Ingen API-nøkkel leveres, verken i
+repoet eller utenom (faglærer 2026-12-09, se §11 i avklaringspunktene).
 
-Punktene har ingen fast ansvarlig, bortsett fra nøkkelen. Den som har tid, tar et punkt,
+Punktene har ingen fast ansvarlig. Den som har tid, tar et punkt,
 krysser av først når hele oppgaven er utført, og noterer dato, full commit-ID,
 operativsystem/skall og resultat. Ingen nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller
 kredittbeløp skal inn i denne filen.
 
 ## Før innlevering
 
-- [x] **Avgjør ÅB-8.** Avgjort 28.11.2026 av Johannes W. Gaertner på vegne av
-  gruppa (AV-21): sensor får den felles utviklingsnøkkelen med egen kredittgrense.
-  Valget er ført i [beslutningsreferatet](../beslutninger/avklaringspunkter.md#2026-11-28--sensor-bruker-utviklingsnøkkelen-av-21-åb-8-story-58).
-  Johannes eier nøkkelen og leverer den på e-post og i direktemelding i Teams;
-  selve leveringen står fortsatt åpen nedenfor. Alternativet med egen sensornøkkel
-  ble ikke valgt. Utviklingsbruken stopper ved fristen, og nøkkelen byttes etter sensur.
+- [x] **Avgjør ÅB-8.** Gruppa valgte 28.11.2026 den felles utviklingsnøkkelen
+  (AV-21), men dette opplegget er bortfalt etter faglærers krav 09.12. Ingen nøkkel
+  sendes på e-post, i Teams eller i repoet; sensor lager sin egen OpenRouter-nøkkel.
+  Kravet om å stoppe utviklingsbruken ved fristen og bytte nøkkelen etter sensur
+  bortfaller også. [Føringen og konsekvensene står i beslutningsreferatet](../beslutninger/avklaringspunkter.md#2026-12-09--ingen-nøkkel-til-sensor-readme-dokumenterer-nøkkelen-av-21-bortfalt).
   - Forbruksgrunnlag: Backend tolker bare tekster som mangler en gyldig lagret
     tolkning. Rett etter nyinnlasting av testdata gjelder det alle 19 tekster;
     senere oppstarter gjenbruker lagrede tolkninger, også fra demo-modus. Åpnede
@@ -87,7 +86,7 @@ kredittbeløp skal inn i denne filen.
     forklaringer merket «Forhåndsgenerert KI-forklaring».
     Resultat: ______
   - [ ] **Live:** Stopp backend etter demo-kontrollen, last testdataene på nytt
-    etter README steg 2, og sett sensornøkkelen i samme terminal som backend startes
+    etter README steg 2, og sett en OpenRouter-nøkkel i samme terminal som backend startes
     fra. Fjern eventuell `KI_MODUS=demo`, eller sett `KI_MODUS=openrouter`.
     Nyinnlastede testdata gjør at de 19 preferansene faktisk tolkes live;
     demotolkninger som allerede er lagret, skal ikke brukes som live-bevis. Appbaren
@@ -158,24 +157,14 @@ har felles ansvar for før innlevering, står ett sted.
 
 ## Nøkkelen til sensor
 
-Ansvarlig: Johannes W. Gaertner (AV-21). Nøkkelen står aldri i repoet.
+Ingen nøkkel leveres (faglærer 2026-12-09). Sensor lager sin egen OpenRouter-nøkkel. Det
+som trengs, er at README dokumenterer nøkkelen.
 
-- [ ] **Kontroller at kreditten holder for sensor** på den valgte nøkkelen med
-  kredittgrense. Noter dato og om kontrollen er utført, uten nøkkel eller kredittbeløp.
-- [ ] **Send nøkkelen til sensor på e-post og i direktemelding i Teams.** Teksten under
-  kan brukes i meldingen. Lenker virker ikke i e-post, så den viser til README med navn.
-- [ ] **Stopp utviklingsbruken av nøkkelen** fra fristen, slik at kreditten er til sensor.
+- [x] **Dokumenter i README hvilken nøkkel som trengs.** «Forutsetninger» og «KI: demo-modus
+  eller live» sier at live KI bare krever én OpenRouter-nøkkel (`sk-or-v1-…`), hvordan den
+  lages, omtrent hva den koster, og at nye kontoer kan ha en grense på 20 kall i minuttet.
+  Gjort 2026-12-09.
 
-> **Live KI i Turnushjelperen.** Appen kjører uten nøkkel i demo-modus. For live KI mot
-> OpenRouter bruker du denne nøkkelen: `<nøkkel>`. Sett den som `OPENROUTER_API_KEY` i
-> samme terminal som du starter backend fra, slik README viser under «KI: demo-modus
-> eller live». Backend leser ikke `.env`. Live er aktiv når appbaren ikke viser
-> «Demo-modus», og forklaringene merkes «KI-generert · openai/gpt-6-luna». Er kreditten
-> brukt opp, viser appen reservetekst i stedet for KI-forklaringer, og resten virker
-> som før. Innlogging og oppstart står i README under «Kom i gang». Nøkkelen byttes
-> etter sensur. Ansvarlig for det: Johannes W. Gaertner.
-
-## Etter sensur
-
-- [ ] **Bytt utviklingsnøkkelen i OpenRouter** (utfall 1, AV-21). Ansvarlig: Johannes
-  W. Gaertner
+Punktene om å sende nøkkelen på e-post og i Teams, stoppe utviklingsbruken ved fristen og
+bytte utviklingsnøkkelen etter sensur er bortfalt. De ble innført fordi sensor skulle bruke
+utviklingsnøkkelen (AV-21). Om Johannes vil bytte nøkkelen likevel, er hans valg.

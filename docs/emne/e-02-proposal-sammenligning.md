@@ -42,8 +42,9 @@ Leveringsavklaringer, oppdatert 29.11.2026:
 - Alle stories i epic 1–5 er `done`: 5.4 (PR #37), 5.5 (PR #39), 5.6 (PR #36),
   5.7 (PR #38), 5.8 (PR #41) og 5.9 (PR #42, P-10B). Ingen planlagt story er utelatt.
   Innleveringsoppgavene i 5.8 er utsatt til fristen etter AV-22 (`deferred-work.md`).
-- Sensornøkkelen er avgjort med AV-21: sensor får den felles utviklingsnøkkelen.
-  Leveransen og nøkkelsjekken skjer ved fristen etter
+- Sensornøkkelen ble avgjort med AV-21, men leveransen er bortfalt 2026-12-09: Faglærer
+  krever at ingen nøkler leveres, og sensor lager sin egen OpenRouter-nøkkel etter README.
+  Nøkkelsjekken skjer ved fristen etter
   [sjekklisten for live KI](../innlevering/sjekkliste-live-ki.md).
 - Ekstern P-13 er gjennomført 25.11. Deltakeren løste alle tre oppgavene uten hint, og
   datafeilteksten ble rettet ([protokoll](../testing/2026-11-22/p13-protokoll.md)).

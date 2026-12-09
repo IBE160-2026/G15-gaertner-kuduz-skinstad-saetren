@@ -26,8 +26,9 @@ Alle data er fiktive, og de fire reglene er ingen garanti for full juridisk ette
 
 - Python 3.12 eller nyere
 - Node.js 22.12 eller nyere
-- Ingen API-nøkkel. Uten nøkkel kjører appen i demo-modus med ferdiglagde KI-svar
-  (se [KI: demo-modus eller live](#ki-demo-modus-eller-live)).
+- Ingen API-nøkkel er nødvendig. Uten nøkkel kjører appen i demo-modus med ferdiglagde
+  KI-svar. For live KI trengs én egen nøkkel fra OpenRouter (se
+  [KI: demo-modus eller live](#ki-demo-modus-eller-live)). Gruppa leverer ingen nøkkel.
 
 Appen er testet på Windows og macOS, og testene kjøres på Linux i CI. Kommandoene under
 er for Windows PowerShell. På macOS og Linux bytter du `.venv\Scripts\python` med
@@ -166,8 +167,20 @@ tolkninger som er lagret.
   ([`demoinnhold.json`](backend/adaptere/ki/demoinnhold.json)). Forklaringene finnes for
   de fire kandidatene på #4127 og merkes «Forhåndsgenerert KI-forklaring». Endres
   tallene, vises en tekst satt sammen av kode i stedet, og den merkes slik.
-- **Live mot OpenRouter.** Sett nøkkelen i samme terminal som du starter backend fra.
-  Backend leser ikke `.env`.
+- **Live mot OpenRouter.** Live KI krever bare én nøkkel: en API-nøkkel fra
+  [OpenRouter](https://openrouter.ai), som begynner med `sk-or-v1-`. Andre nøkler trengs
+  ikke. Nøkkelen som signerer innloggingen, lager backend selv ved oppstart.
+
+  1. Opprett en konto på openrouter.ai, kjøp kreditt og lag en API-nøkkel. Sett gjerne
+     en kredittgrense på nøkkelen.
+  2. Det koster lite. Første oppstart etter at testdataene er lastet gjør 19 kall, og
+     hver forklaring som åpnes gjør omtrent ett kall. 218 kall til samme modell kostet
+     til sammen USD 0,021 i gruppas test
+     ([KI-logg](docs/ki-logg/2026-10-16-robusthet-luna.md)).
+  3. Nye OpenRouter-kontoer kan ha en grense på 20 kall i minuttet. Backend venter selv
+     når grensen er nådd, så tolkningen ved oppstart kan ta litt lenger tid.
+
+  Sett nøkkelen i samme terminal som du starter backend fra. Backend leser ikke `.env`.
 
   PowerShell:
 
