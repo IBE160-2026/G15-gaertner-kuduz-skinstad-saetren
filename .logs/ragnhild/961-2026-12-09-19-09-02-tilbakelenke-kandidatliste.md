@@ -30,7 +30,9 @@ ba så om en egen tilbakelenke på kandidatlisten i en egen branch.
   [kommentar](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/issues/26#issuecomment-7561335617)
   om at det er gjort i v1.
 - Manuell kontroll: Ragnhild kontrollerte lenken i Safari mot ny testdata (`adaptere.lagring.testdata`, demo-modus) med plassering, klikk til oversikten, tastaturfokus, Cmd-klikk til ny fane og smalt vindu. Alt var i orden.
+- README-bildet `docs/figurer/kandidatliste-4127.png` er tatt på nytt med lenken. Det er tatt i
+  hodeløs Chrome via CDP med 1280 × 714 piksler, demo-modus og begrunnelsene lukket, slik som
+  forrige bilde. Ragnhild godkjente bildet. Alt-teksten i README nevner lenken.
 
 ### Åpne punkter
-- README-bildet `docs/figurer/kandidatliste-4127.png` viser ikke den nye lenken. Ta nytt
-  bilde hvis endringen merges.
+Ingen.
