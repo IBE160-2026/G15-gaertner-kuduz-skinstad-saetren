@@ -57,5 +57,8 @@ til, og linjen i «vakten finnes ikke» manglet. `npm run build` stoppet på dup
   - M4: `App` sender ikke `onTilOversikt`. App-testen blir rød:
     `Unable to find role="link" and name "Tilbake til vaktoversikten"`.
 - At klikk med Ctrl/Cmd eller midtknappen åpner lenken i ny fane, er ikke testet
-  automatisk. jsdom kan ikke navigere. Det må kontrolleres manuelt i nettleseren,
-  sammen med plassering og fokusmarkering.
+  automatisk. jsdom kan ikke navigere.
+- Manuell kontroll: Ragnhild sjekket lenken i Safari på macOS 2026-12-09. Appen hadde
+  nye testdata og kjørte i demo-modus. Hun sjekket plasseringen over overskriften, at
+  klikk fører til vaktoversikten uten godkjenning, fokus med Tab, at Cmd-klikk åpner
+  ny fane, og smalt vindu. Alt var i orden.
