@@ -33,12 +33,11 @@ vedtatt i PRD §4.3, UX-DR28 og story 4.5, 4.7 og 5.3.
   brutt.
 - Lokal database lastet på nytt med testdata (gjelder bare Ragnhilds maskin).
 - KI-logg: [docs/ki-logg/2026-12-09-hardt-mellomrom-enheter.md](../../docs/ki-logg/2026-12-09-hardt-mellomrom-enheter.md).
-- Nye README-bilder er tatt, men ligger foreløpig utenfor repoet og venter på
-  Ragnhilds godkjenning.
-- Kodeendringene er ikke committet. Ragnhild velger mellom `main` og branch.
+- README-bildene `docs/figurer/kandidatliste-4127.png` og `avveining-4127.png` er
+  byttet ut etter Ragnhilds godkjenning. Avveiningsbildet er 800 piksler høyt,
+  så kildelinja som alt-teksten nevner, kommer med.
+- Kode, tester, bilder og KI-logg er committet på `main` i `af83597` (Ragnhilds valg).
 
 ### Åpne punkter
-- Bytte README-bildene `docs/figurer/kandidatliste-4127.png` og
-  `avveining-4127.png`. Det gamle avveiningsbildet viser selve feilen.
 - Komponenttesten «forsinket svar etter sesjonsbytte vises aldri» feilet én gang
   i en hel kjøring, men besto i alle senere kjøringer. Den kan være ustabil.
