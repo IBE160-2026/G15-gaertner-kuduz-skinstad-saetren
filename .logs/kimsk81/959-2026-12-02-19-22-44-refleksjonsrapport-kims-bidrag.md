@@ -133,7 +133,11 @@ Tredje alternativ er omfangsprioritering i P-07/P-10/P-12: Kim støttet å vente
 
 Ingen personlig opplevelse er skrevet på Kims vegne, og rapporten er ikke endret. Ingen nye apptester er relevante. Eksempelforslagene gir grunnlag for neste egenredigering av 7.4; de erstatter ikke hans egen vurdering av hva han faktisk opplevde. Ingen nye åpne prosjektpunkter; eksisterende rapportpunkt er supplert med kildehenvisning til denne vurderingen.
 
+**Innarbeiding 2026-12-09 — Kims valg av eksempel 1.** Kim ba uttrykkelig om å erstatte den generelle midtdelen i egen 7.4 med refleksjon rundt P-08/P-13. Innledningen om hans utgangspunkt og prioritering av forarbeid er bevart. Den nye teksten beskriver hans tolkning av datafeilbildet i den interne prøven, endringen av overskriften og hans krav om en ekstern prøve. Lærdommen og avslutningen knytter dette til forståelig bruk og tidligere kobling av krav til brukeroppgaver. Teksten er skrevet med KI-hjelp etter Kims valgte vinkling; ingen nye følelser eller selvstendig teknisk oppdagelse er tilskrevet ham.
+
+Hendelsen er kontrollert mot den interne P-13-protokollen og de tidligere leste beslutningene. Teksten omtaler bildet, uten å påstå observert knappbruk eller en ny prøve uten hint. Kims bidrag er nå 274 ord mot 250 før, etter enkel mellomromsbasert telling. Sammenligning med HEAD, med normaliserte linjeskift, bekrefter at innledningen og all rapporttekst utenfor Kims bidrag er identisk. Diffen er lest og `git diff --check` er uten feil; ingen apptester er relevante. Skrivehjelpen og den ordrette instruksen er ført som datert oppfølging i `docs/ki-logg/2026-12-02-refleksjonsrapport-kims-bidrag.md`. Rapport og KI-logg inngår ikke i loggcommiten. Konkretiseringsforslaget for Kim er innarbeidet; øvrige rapportpunkter videreføres.
+
 ### Åpne punkter
 
 - Eksisterende sluttføringspunkter for rapporten videreføres: besvar eller fjern de gjenværende arbeidsmerknadene, fyll tomme felt og kontroller omfang og prosesspåstander. Status for Johannes' bidrag og 4.2 er oppdatert i issues.md.
-- Ved siste egenlesing anbefales særlig ett konkret, selvformulert erfaringspunkt hos Kim og en vurdering av bastante utsagn hos Johannes. Dette inngår i eksisterende punkt om presisjon og drøfting, uten krav om mer tekst eller like personlige konklusjoner.
+- Kims konkrete erfaringspunkt er innarbeidet etter hans beskjed. Øvrige forslag under eksisterende punkt om presisjon og drøfting, blant annet vurderingen av bastante utsagn hos Johannes, videreføres. Ingen nye åpne punkter.
