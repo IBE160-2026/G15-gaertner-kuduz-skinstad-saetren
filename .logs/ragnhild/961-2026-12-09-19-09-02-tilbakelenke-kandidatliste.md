@@ -33,6 +33,10 @@ ba så om en egen tilbakelenke på kandidatlisten i en egen branch.
 - README-bildet `docs/figurer/kandidatliste-4127.png` er tatt på nytt med lenken. Det er tatt i
   hodeløs Chrome via CDP med 1280 × 714 piksler, demo-modus og begrunnelsene lukket, slik som
   forrige bilde. Ragnhild godkjente bildet. Alt-teksten i README nevner lenken.
+- Ragnhild oppdaget at README-bildet `docs/figurer/avveining-4127.png` heller ikke viste
+  lenken. Det er tatt på nytt med avveiningen for Jonas åpen, 1280 × 840 piksler. Det er 40
+  piksler høyere enn før, så kildelinja som alt-teksten nevner, kommer med. Ragnhild
+  godkjente bildet.
 
 ### Åpne punkter
 Ingen.
