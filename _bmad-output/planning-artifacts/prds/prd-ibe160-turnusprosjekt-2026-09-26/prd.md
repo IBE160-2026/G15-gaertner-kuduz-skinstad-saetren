@@ -458,7 +458,7 @@ Per 2026-12-02 er det ingen åpne produktspørsmål. Spørsmålene som sto her, 
 
 | Spørsmål | Avgjort |
 |---|---|
-| Hvilken OpenRouter-nøkkel får sensor, hvem betaler, og hvor mye kreditt får den? | 2026-11-28 (AV-21): Sensor bruker den felles utviklingsnøkkelen, som har egen kredittgrense. Johannes sender den på e-post og i Teams og bytter den etter sensur. |
+| Hvilken OpenRouter-nøkkel får sensor, hvem betaler, og hvor mye kreditt får den? | 2026-11-28 (AV-21): Sensor bruker den felles utviklingsnøkkelen, som har egen kredittgrense. Johannes sender den på e-post og i Teams og bytter den etter sensur. Bortfalt 2026-12-09: Faglærer krever at ingen nøkler leveres. Sensor lager sin egen OpenRouter-nøkkel, og README dokumenterer hvilken som trengs. |
 | Feilregler for preferansetolkning ved nettverks- og serverfeil og 429 (P-05) | 2026-11-16 (AV-19): 3 nye forsøk etter 2, 4 og 8 s ved 5xx og nettverksfeil, 429 teller ikke som forsøk, 90 s per tekst og sluttstatus `kunne_ikke_tolkes` med feiltype. |
 
 ### 8.1 Gjennomføring og kontroll (ikke krav)

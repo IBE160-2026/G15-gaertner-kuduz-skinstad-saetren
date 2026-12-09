@@ -520,8 +520,8 @@ la mappen til i `.gitignore` for å unngå at det skulle skje igjen. Dette viser
 må være bevisst på hvilke filer KI oppretter og legger inn i repoet.
 
 Vi har også vært bevisste på håndteringen av API-nøkler, og på at de ikke skal lagres i
-koden. Sensor får nøkkelen på e-post og i Teams, aldri gjennom repoet, og nøkkelen byttes
-etter sensuren (AV-21). Ved bruk av reelle data ville det i tillegg vært viktig å
+koden. Sensor lager sin egen nøkkel etter faglærers krav, og README dokumenterer hvilken
+nøkkel som trengs. Ingen nøkler leveres. Ved bruk av reelle data ville det i tillegg vært viktig å
 undersøke hvordan KI-leverandøren behandler og lagrer informasjonen vi sender inn, og å
 begrense mengden informasjon som deles.
 

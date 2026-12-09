@@ -3,8 +3,10 @@
 > **Status:** utkast 2026-11-23, skrevet av Claude Code for Ragnhild Sætren. Oppgavene er
 > utsatt til nær innleveringsfristen
 > ([deferred-work.md](../../_bmad-output/implementation-artifacts/deferred-work.md),
-> 2026-11-23). ÅB-8 ble avgjort 2026-11-28: sensor får den felles utviklingsnøkkelen (AV-21 i
-> [avklaringspunktene](../beslutninger/avklaringspunkter.md)). De andre punktene er ikke
+> 2026-11-23). ÅB-8 ble avgjort 2026-11-28 (AV-21 i
+> [avklaringspunktene](../beslutninger/avklaringspunkter.md)), men nøkkelleveransen er
+> bortfalt 2026-12-09. Faglærer krever at ingen API-nøkler leveres, og sensor lager sine
+> egne. README dokumenterer hvilken nøkkel som trengs. De andre punktene er ikke
 > gjennomført. Sensor følger
 > [README: KI: demo-modus eller live](../../README.md#ki-demo-modus-eller-live), og
 > nøkkelen settes i terminalen (AV-20 i
@@ -12,10 +14,10 @@
 
 Det er ingen innsending av prosjektet. Faglærer har tilgang til repoet og henter hele
 prosjektet selv, og sensor vurderer siste commit før fristen 2026-12-15. «Innleveringscommiten»
-under er derfor siste commit på `main` før fristen. Bare API-nøkkelen leveres utenom
-repoet, av Johannes (presisert 2026-12-02, AV-21).
+under er derfor siste commit på `main` før fristen. Ingen API-nøkkel leveres, verken i
+repoet eller utenom (faglærer 2026-12-09, se §11 i avklaringspunktene).
 
-Punktene har ingen fast ansvarlig, bortsett fra nøkkelen. Den som har tid, tar et punkt,
+Punktene har ingen fast ansvarlig. Den som har tid, tar et punkt,
 krysser av og noterer resultatet. Ingen nøkkel, nøkkelprefiks utover `sk-or-v1-…` eller
 kredittbeløp skal inn i denne filen.
 
@@ -28,6 +30,8 @@ kredittbeløp skal inn i denne filen.
     eier nøkkelen og sender den til sensor på e-post og i direktemelding i Teams.
     Utviklingsbruken på nøkkelen stopper ved innlevering. Presisert 2026-12-02: det
     finnes ingen innleveringstekst, så e-post og Teams er den eneste leveransen.
+  - **Bortfalt 2026-12-09:** Faglærer krever at ingen nøkler leveres. Sensor lager sin
+    egen OpenRouter-nøkkel etter README. Utviklingsnøkkelen brukes ikke av sensor.
   - Grunnlag: én kjøring hos sensor gir opptil 19 tolkekall hver gang backend startes
     med nøkkel (alle 19 etter at testdataene er lastet), og ett kall per forklaring som
     åpnes. Kostnaden per kall leses i aktivitetsoversikten.
@@ -71,7 +75,7 @@ kredittbeløp skal inn i denne filen.
   mulig, fordi sensor ikke har Mac (OP-05).
   - Demo-modus: start backend uten nøkkel. Appbaren viser «Demo-modus», og #4127 viser
     forklaringer merket «Forhåndsgenerert KI-forklaring».
-  - Live: sett sensornøkkelen etter README og start backend i samme terminal. Appbaren
+  - Live: sett en OpenRouter-nøkkel etter README og start backend i samme terminal. Appbaren
     viser ikke «Demo-modus», og forklaringene merkes «KI-generert · openai/gpt-6-luna».
     Begge deler må stemme: uten KI i det hele tatt mangler også demomerket. Kontroller
     også at terminalen viser fremdriften fra preferansetolkningen ved oppstart (INFO-linjer
@@ -122,22 +126,14 @@ har felles ansvar for før innlevering, står ett sted.
 
 ## Nøkkelen til sensor
 
-Ansvarlig: Johannes W. Gaertner (AV-21). Nøkkelen står aldri i repoet.
+Ingen nøkkel leveres (faglærer 2026-12-09). Sensor lager sin egen OpenRouter-nøkkel. Det
+som trengs, er at README dokumenterer nøkkelen.
 
-- [ ] **Send nøkkelen til sensor på e-post og i direktemelding i Teams.** Teksten under
-  kan brukes i meldingen. Lenker virker ikke i e-post, så den viser til README med navn.
-- [ ] **Stopp utviklingsbruken av nøkkelen** fra fristen, slik at kreditten er til sensor.
+- [x] **Dokumenter i README hvilken nøkkel som trengs.** «Forutsetninger» og «KI: demo-modus
+  eller live» sier at live KI bare krever én OpenRouter-nøkkel (`sk-or-v1-…`), hvordan den
+  lages, omtrent hva den koster, og at nye kontoer kan ha en grense på 20 kall i minuttet.
+  Gjort 2026-12-09.
 
-> **Live KI i Turnushjelperen.** Appen kjører uten nøkkel i demo-modus. For live KI mot
-> OpenRouter bruker du denne nøkkelen: `<nøkkel>`. Sett den som `OPENROUTER_API_KEY` i
-> samme terminal som du starter backend fra, slik README viser under «KI: demo-modus
-> eller live». Backend leser ikke `.env`. Live er aktiv når appbaren ikke viser
-> «Demo-modus», og forklaringene merkes «KI-generert · openai/gpt-6-luna». Er kreditten
-> brukt opp, viser appen reservetekst i stedet for KI-forklaringer, og resten virker
-> som før. Innlogging og oppstart står i README under «Kom i gang». Nøkkelen byttes
-> etter sensur. Ansvarlig for det: Johannes W. Gaertner.
-
-## Etter sensur
-
-- [ ] **Bytt utviklingsnøkkelen i OpenRouter** (utfall 1, AV-21). Ansvarlig: Johannes
-  W. Gaertner
+Punktene om å sende nøkkelen på e-post og i Teams, stoppe utviklingsbruken ved fristen og
+bytte utviklingsnøkkelen etter sensur er bortfalt. De ble innført fordi sensor skulle bruke
+utviklingsnøkkelen (AV-21). Om Johannes vil bytte nøkkelen likevel, er hans valg.

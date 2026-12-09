@@ -106,7 +106,7 @@ Story 5.5 avklarte transporten for progressiv lasting. Hver åpnet rad henter si
 
 ### Åpne beslutninger
 
-> **Status 2026-11-10:** ÅB-1–ÅB-6 er avklart som produktvalg, inkludert P-01–P-04/P-10 og AV-04. ÅB-7 (mobil/nettbrett) er avklart 2026-11-14 (AV-17); ÅB-8 (sensornøkkel) er avklart 2026-11-28 (AV-21). Avklarte krav er ikke dermed implementert eller testet.
+> **Status 2026-11-10:** ÅB-1–ÅB-6 er avklart som produktvalg, inkludert P-01–P-04/P-10 og AV-04. ÅB-7 (mobil/nettbrett) er avklart 2026-11-14 (AV-17); ÅB-8 (sensornøkkel) er avklart 2026-11-28 (AV-21), og nøkkelleveransen er bortfalt 2026-12-09 etter krav fra faglærer. Avklarte krav er ikke dermed implementert eller testet.
 
 | ID | Beslutning | Kilde | Blokkerer | Status |
 |---|---|---|---|---|
@@ -1218,6 +1218,8 @@ So that jeg kan vurdere Turnushjelperen uten gruppens tjenester (NFR14, SM-9).
 > Lagt til 2026-10-14 (sprint-change-proposal-2026-10-14.md). Bygger på story 5.7. Delen om levering av nøkkel avhenger av ÅB-8.
 
 > **ÅB-8 avgjort 2026-11-28 (AV-21):** Sensor får den felles utviklingsnøkkelen, som har egen kredittgrense. Den står i innleveringsteksten og sendes i tillegg på e-post og i Teams. Johannes W. Gaertner eier nøkkelen og bytter den etter sensur. Kriteriene under er ikke endret. Presisert 2026-12-02: det finnes ingen innleveringstekst, fordi faglærer henter prosjektet fra repoet. «Innleveringsteksten» og «innleveringen» i kriteriene leses som meldingen med nøkkelen på e-post og i Teams (§11 i avklaringspunktene). Oppgavene for innlevering og sensur gjenstår ([sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md)).
+
+> **Nøkkelleveransen er bortfalt 2026-12-09:** Faglærer krever at ingen API-nøkler leveres. Sensor lager sin egen OpenRouter-nøkkel, og README dokumenterer hvilken nøkkel som trengs. Kriteriene om å levere nøkkelen og bytte den etter sensur gjelder derfor ikke. Sjekken av git-historikken og testen fra ren klone gjelder fortsatt (§11 i avklaringspunktene, 2026-12-09).
 
 > **Delvis levert, delt ut etter AV-22 (2026-11-28):** Storyen står som `done`, men kriteriene om nøkkelleveranse, nøkkelsjekk av git-historikken, test fra ren klone og bytte av nøkkelen etter sensur er ikke oppfylt. De er delt ut til `deferred-work.md` fordi de hører til innleveringen og sensuren.
 

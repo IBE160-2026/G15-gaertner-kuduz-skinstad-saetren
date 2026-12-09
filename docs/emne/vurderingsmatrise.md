@@ -53,7 +53,8 @@ er bevis for kriterium 1, 4 og 6. E-02s sluttkontroll gjenstår.
 - **Rettet etter den interne gjennomgangen 23.11:** README sier når de 19 betalte
   tolkekallene skjer, og at lagrede tolkninger, også fra demo-modus, gjenbrukes.
   P-13 med ekstern deltaker ble gjennomført 25.11. Sensorutkastet med den brutte
-  lenken er slettet. ÅB-8 er avgjort (AV-21).
+  lenken er slettet. ÅB-8 er avgjort (AV-21), men nøkkelleveransen er bortfalt 2026-12-09:
+  sensor lager sin egen OpenRouter-nøkkel etter README (faglærers krav).
 - **Gjenstår før fristen 2026-12-15:**
   - T4: merget i [PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/44)
     (`f5a83f4`, rettet 2026-12-02) og `done`. Den manuelle kontrollen gjøres i de avsluttende
