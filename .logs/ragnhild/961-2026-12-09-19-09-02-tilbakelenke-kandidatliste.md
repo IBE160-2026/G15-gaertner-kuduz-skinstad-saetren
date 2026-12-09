@@ -24,7 +24,11 @@ ba så om en egen tilbakelenke på kandidatlisten i en egen branch.
 - `npm run build` er grønn, og 151 av 151 komponenttester består. Alle fire mutasjonene
   ga rød test. Mutasjonene og meldingene står i KI-loggen.
 - Generert kode ble rettet: duplikat etter en avvist redigering (TS2393).
-- Issue #26 er ikke åpnet igjen. Det er ikke laget noen PR.
+- Ragnhild valgte å gå rett på `main` uten PR. De andre er opptatt med eksamener, og
+  endringen er avgrenset og lett å etterprøve (Policy i AGENTS.md). Branchen ble
+  fast-forward-merget og pushet. Issue #26 ble ikke åpnet igjen. Det fikk i stedet en
+  [kommentar](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/issues/26#issuecomment-7561335617)
+  om at det er gjort i v1.
 - Manuell kontroll: Ragnhild kontrollerte lenken i Safari mot ny testdata (`adaptere.lagring.testdata`, demo-modus) med plassering, klikk til oversikten, tastaturfokus, Cmd-klikk til ny fane og smalt vindu. Alt var i orden.
 
 ### Åpne punkter
