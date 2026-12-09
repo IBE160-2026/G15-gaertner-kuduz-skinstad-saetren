@@ -13,7 +13,7 @@ fritekst og forklarer avveiningene mellom kandidatene. KI beregner aldri regler,
 arbeidstid eller kostnad, og den endelige beslutningen tas alltid av turnusansvarlig.
 Alle data er fiktive, og de fire reglene er ingen garanti for full juridisk etterlevelse.
 
-![Kandidatlisten for vakt #4127 i demo-modus: fire gyldige kandidater rangert med totalpoeng, og kolonner for kompetanse, kostnad, timebelastning, ulempe og tolket preferanse. Hver kandidat har knappene «Velg», «Endre» og «Vis begrunnelse».](docs/figurer/kandidatliste-4127.png)
+![Kandidatlisten for vakt #4127 i demo-modus, med lenken «Tilbake til vaktoversikten» øverst: fire gyldige kandidater rangert med totalpoeng, og kolonner for kompetanse, kostnad, timebelastning, ulempe og tolket preferanse. Hver kandidat har knappene «Velg», «Endre» og «Vis begrunnelse».](docs/figurer/kandidatliste-4127.png)
 
 ## Medlemmer
 
