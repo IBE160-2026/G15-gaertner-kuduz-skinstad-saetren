@@ -1,5 +1,7 @@
 # Åpne punkter
 
+- [x] 2026-12-13 [Tidsløp på godkjenningsstien](955-2026-12-13-20-30-34-tidslop-godkjenningssti.md) — Frontend-CI på nyeste LTS feilet fordi testen navigerte før første forklaringskall var sendt. Løst med eksplisitt venting, rød/grønn feilinnsprøyting og full lokal frontendtest/bygg (løst 2026-12-13).
+
 - [x] 2026-12-13 [Liveprøve ved innlevering](957-2026-12-13-17-49-00-liveprove-ved-innlevering.md) — T2: «Prøv igjen» under oppstart med ekte backend ble ikke gjenskapt. Alle fire kandidatene ventet på tolkning uten knapp. (løst 2026-12-13 med styrt venting i demoadapter, se [sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md))
 - [x] 2026-12-13 [Sluttkontroll del 1](956-2026-12-13-18-06-00-sluttkontroll-del-1.md) — T4 på kandidat- og godkjenningsflaten ved 680 px, og story 5.9s fokus, farger og plassering av «Prøv igjen» må kontrolleres mot ekte backend i tilgjengelig nettleser. (løst 2026-12-13; godkjenningsflaten med styrt forsinkelse, se sjekklisten)
 
