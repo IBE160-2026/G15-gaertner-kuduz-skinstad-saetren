@@ -82,9 +82,14 @@ kredittbeløp skal inn i denne filen.
   noter dato, full commit-ID, operativsystem/skall og resultat under hver.
   Hovedpunktet krysses først av når alle delkontrollene er fullført. «Ikke gjenskapt»
   er en dokumentert begrensning, ikke en bestått kontroll; delpunktet står da åpent.
-  - [ ] **Demo-modus:** Start backend uten nøkkel. Appbaren viser «Demo-modus», og #4127 viser
+  - [x] **Demo-modus:** Start backend uten nøkkel. Appbaren viser «Demo-modus», og #4127 viser
     forklaringer merket «Forhåndsgenerert KI-forklaring».
-    Resultat: ______
+    **Bestått 2026-12-13.** Codex for Kimsk81, Windows 10.0.26300 og Windows
+    PowerShell 5.1, ren klone av `e6c364e730995306d3103d7fa8b7f27b69a02ee8`.
+    README steg 1–4 med nytt virtuelt miljø, tilfeldig testpassord (2B) og egen
+    database i klonen. Backend meldte at nøkkelen manglet. I Chrome 158 viste
+    appbaren «Demo-modus». På #4127 viste Jonas Bakkes åpne rad
+    «Forhåndsgenerert KI-forklaring · openai/gpt-6-luna, 2026-11-22».
   - [ ] **Live:** Stopp backend etter demo-kontrollen, last testdataene på nytt
     etter README steg 2, og sett en OpenRouter-nøkkel i samme terminal som backend startes
     fra. Fjern eventuell `KI_MODUS=demo`, eller sett `KI_MODUS=openrouter`.
