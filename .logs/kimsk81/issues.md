@@ -1,7 +1,7 @@
 # Åpne punkter
 
-- [ ] 2026-12-13 [Liveprøve ved innlevering](957-2026-12-13-17-49-00-liveprove-ved-innlevering.md) — T2: «Prøv igjen» under oppstart med ekte backend ble ikke gjenskapt. Alle fire kandidatene ventet på tolkning uten knapp. Delkontrollen i innleveringssjekklisten står åpen.
-- [ ] 2026-12-13 [Sluttkontroll del 1](956-2026-12-13-18-06-00-sluttkontroll-del-1.md) — T4 på kandidat- og godkjenningsflaten ved 680 px, og story 5.9s fokus, farger og plassering av «Prøv igjen» må kontrolleres mot ekte backend i tilgjengelig nettleser. Nettleserautomatiseringen hadde ingen tilgjengelig profil.
+- [x] 2026-12-13 [Liveprøve ved innlevering](957-2026-12-13-17-49-00-liveprove-ved-innlevering.md) — T2: «Prøv igjen» under oppstart med ekte backend ble ikke gjenskapt. Alle fire kandidatene ventet på tolkning uten knapp. (løst 2026-12-13 med styrt venting i demoadapter, se [sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md))
+- [x] 2026-12-13 [Sluttkontroll del 1](956-2026-12-13-18-06-00-sluttkontroll-del-1.md) — T4 på kandidat- og godkjenningsflaten ved 680 px, og story 5.9s fokus, farger og plassering av «Prøv igjen» må kontrolleres mot ekte backend i tilgjengelig nettleser. (løst 2026-12-13; godkjenningsflaten med styrt forsinkelse, se sjekklisten)
 
 **Gruppeavklaringer 2026-12-04:** Kim O. Skinstad bekreftet på vegne av gruppa at
 eksakte versjonslåser videreføres (AV-23), og at dagens begrensede behovsbevis er
