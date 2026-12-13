@@ -1,12 +1,13 @@
 # Åpne punkter
 
 - [ ] 2026-12-13 [Liveprøve ved innlevering](957-2026-12-13-17-49-00-liveprove-ved-innlevering.md) — T2: «Prøv igjen» under oppstart med ekte backend ble ikke gjenskapt. Alle fire kandidatene ventet på tolkning uten knapp. Delkontrollen i innleveringssjekklisten står åpen.
+- [ ] 2026-12-13 [Sluttkontroll del 1](956-2026-12-13-18-06-00-sluttkontroll-del-1.md) — T4 på kandidat- og godkjenningsflaten ved 680 px, og story 5.9s fokus, farger og plassering av «Prøv igjen» må kontrolleres mot ekte backend i tilgjengelig nettleser. Nettleserautomatiseringen hadde ingen tilgjengelig profil.
 
 **Gruppeavklaringer 2026-12-04:** Kim O. Skinstad bekreftet på vegne av gruppa at
 eksakte versjonslåser videreføres (AV-23), og at dagens begrensede behovsbevis er
 tilstrekkelig for prototypen (AV-24). Begge punktene er lukket nedenfor og i
 [referatet §11](../../docs/beslutninger/avklaringspunkter.md#2026-12-04--versjonslåser-og-behovsbevis-avklart-av-23av-24).
-**Av de tre prosjektpunktene står bare E-02 igjen**, utsatt til sluttkontrollen på
+**Historisk status 2026-12-04:** Av de tre prosjektpunktene sto bare E-02 igjen, utsatt til sluttkontrollen på
 innleveringsversjonen etter Kims beskjed. De tre rapportpunktene nedenfor er
 separate og fortsatt åpne. Tidligere daterte opptellinger er historikk.
 
@@ -163,7 +164,7 @@ Oppfølging 2026-11-07 kl. 23:07: Kostnadsavklaringen er gjenopptatt i PRD-logge
 - [x] 2026-11-10 [PRD-samordning](983-2026-11-10-18-10-07-prd-samordning-gruppevedtak.md) — P-10B: Gjennomfør backlog-story 5.9 etter fungerende kjerneflyt, eller dokumenter den som utsatt. Valgfri to-kandidatsammenligning i P-07 er strekkmål; P-12B er ikke v1-krav. (løst 2026-11-29 ved etterkontroll; story 5.9 merget 28.11 i `c6817df`)
   **Kontroll 2026-11-29.** Johannes godkjente [PR #42](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/42) på vegne av gruppa etter rettelsene i `9293157`. 5.9 og P-10B er `done` i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). Forslaget fra 22.11 om utsettelse ble ikke vedtatt; storyen er levert.
   **Status 2026-11-22.** 5.9 står i backlog som planlagt v1-tillegg. Endelig utsettelse er ikke registrert. [Sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml)
-- [ ] 2026-11-10 [PRD-samordning](983-2026-11-10-18-10-07-prd-samordning-gruppevedtak.md) — E-02: Sammenhold avvikslisten fra godkjent proposal `ee6d798` med faktisk levert app og tester ved innlevering; begrunn eventuelle utelatelser.
+- [x] 2026-11-10 [PRD-samordning](983-2026-11-10-18-10-07-prd-samordning-gruppevedtak.md) — E-02: Sammenhold avvikslisten fra godkjent proposal `ee6d798` med faktisk levert app og tester ved innlevering; begrunn eventuelle utelatelser. (løst 2026-12-13; samlet sluttkontroll har separate manuelle restpunkter)
   **Dokumentstatus 2026-12-09.** [BMAD-rettingen av innleveringsdokumentene](958-2026-12-09-20-43-00-entydig-status-innleveringsdokumenter.md) skiller gjeldende leveranse, historiske milepæler, mellomkontroller og åpne sluttoppgaver i vurderingsmatrisen og sjekklisten. Nøkkelvalget er avgjort, men nøkkelleveranse og sluttkontroller er åpne. Ren klone har egne delstatuser for demo/live, T2, T4, 5.9 og tester/bygg. Ingen ny sluttkontroll er utført eller lukket; E-02/T6 og rapportpunktene videreføres uten nye dubletter.
   **Kontroll 2026-12-02.** E-02-filen sier fortsatt «ikke sluttkontroll» og mangler innleveringscommit, rent miljø og endelig avviksvurdering. Innleveringssjekklisten har nå daterte mellomkontroller av nøkkelhistorikk og sporede `.env` på `4830213`; dette er fremgang, men historikksjekken skal gjentas på innleveringscommiten. Ren klone med demo/live og de avtalte manuelle kontrollene gjenstår. Det er ingen egen innsending av prosjektet: innleveringsversjonen er siste commit på `main` før 15.12, og nøkkelen sendes separat av Johannes (AV-21, presisert 02.12).
   **Kontroll 2026-11-29.** [Sammenligningen](../../docs/emne/e-02-proposal-sammenligning.md) er oppdatert 29.11 med alle leverte stories, AV-21/22 og ekstern P-13. Den er uttrykkelig en forberedelse: endelig commit-ID, rent miljø, tester, faktisk flyt og avviksvurdering på innleveringsversjonen gjenstår. Levering av nøkkel, historikksjekk, ren klone med live/demo og senere nøkkelbytte følges også i [sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md) og T6, selv om selve nøkkelvalget er lukket nedenfor.
