@@ -41,7 +41,7 @@ Behovssamtalen er ett lokalt signal, ikke bred validering (AV-24). Ingen planlag
 story er utelatt. Ingen ubegrunnet manglende proposal-funksjon er identifisert;
 dette fjerner ikke restpunktene i kontrollen nedenfor.
 
-E-02s sammenligning er utført, men **samlet leveringskontroll er åpen** så lenge de
-avtalte kontrollene i [sjekklisten](../innlevering/sjekkliste-live-ki.md) står åpne.
-T2 ble ikke gjenskapt, og er ikke bestått. Se sjekklisten for konkret konsekvens og
-neste handling.
+E-02 og den avtalte samlede leveringskontrollen er fullført 13.12. T2 og
+godkjenningsflatens T4 ble fremkalt med kontrollert tidsstyring mot ekte
+demo-backend, ikke ved observert naturlig timing. Metode og resultat for hver
+delkontroll står i [sjekklisten](../innlevering/sjekkliste-live-ki.md).

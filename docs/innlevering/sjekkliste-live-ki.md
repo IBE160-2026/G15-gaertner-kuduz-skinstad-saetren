@@ -3,8 +3,8 @@
 **Kontroll 2026-12-13.** Appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8`
 er prøvd fra ren Windows-klone med demo, live KI, redigering og godkjenning.
 Full backendtest, frontendtest og bygg bestod. Nøkkelsøk og sporede filer er
-kontrollert, og Git Bash-inntasting er prøvd. T2 ble ikke gjenskapt, og T4 og 5.9s farge-/fokuskontroll
-står åpne. Samlet kontroll kan derfor ikke lukkes. Senere commits med bare
+kontrollert, og Git Bash-inntasting er prøvd. T2, T4 og 5.9s avtalte manuelle
+kontroller er fullført med kontrollert tidsstyring som beskrevet nedenfor. Senere commits med bare
 kontrollkvitteringer endrer ikke den prøvde appversjonen.
 
 > **Historisk status 2026-12-09:** Oppsettet i story 5.8 er levert. ÅB-8 er
@@ -89,8 +89,9 @@ kredittbeløp skal inn i denne filen.
   Windows PowerShell og Python: ingen sporet fil med navnet `.env`; eneste
   sporede navn med `.env` er `.env.example`. Ingen sporet database, venv,
   node_modules, dist eller `__pycache__` ble funnet ved navnesøk.
-- [ ] **Test fra en ren klone, bare etter README.** Én person kloner repoet til en ny
-  mappe og følger README fra steg 1 uten annen hjelp. Bruk Windows med PowerShell hvis
+- [x] **Test fra en ren klone, bare etter README.** Én person kloner repoet til en ny
+  mappe og følger README fra steg 1 uten annen hjelp. De senere målrettede
+  tidsstyrte manuelle kontrollene er tilleggsforsøk beskrevet i delpunktene. Bruk Windows med PowerShell hvis
   mulig, fordi sensor ikke har Mac (OP-05). Kryss av delkontrollene hver for seg og
   noter dato, full commit-ID, operativsystem/skall og resultat under hver.
   Hovedpunktet krysses først av når alle delkontrollene er fullført. «Ikke gjenskapt»
@@ -120,7 +121,7 @@ kredittbeløp skal inn i denne filen.
     `openai/gpt-6-luna` og to ventet. Før redigeringen var alle 19 ferdigbehandlet.
     Chrome viste #4127 uten demomerke og «KI-generert · openai/gpt-6-luna» i
     forklaringen. Det var én live-oppstart. Ingen modelltestskript ble kjørt.
-  - [ ] **«Prøv igjen» mot ekte backend** (retro 5, T2, utsatt hit av Johan 2026-11-29): «Prøv
+  - [x] **«Prøv igjen» mot ekte backend** (retro 5, T2, utsatt hit av Johan 2026-11-29): «Prøv
     igjen» mens oppstartstolkningen pågår, skal gi «tolkes allerede» uten at tabellen
     forsvinner. Prøv dette mens den nye live-oppstarten over tolker tekstene.
     I demo-modus er tolkningen ferdig nesten med en gang, så det kan være vanskelig
@@ -130,10 +131,14 @@ kredittbeløp skal inn i denne filen.
     **Ikke gjenskapt 2026-12-13.** På samme oppstart viste alle fire kandidatradene
     på #4127 «Preferanse venter på tolkning». Ingen rad hadde «Prøv igjen».
     Dermed kunne vi ikke observere «tolkes allerede» eller tabellen etter et trykk.
-    Konsekvens: samspillet med ekte backend er ikke manuelt verifisert. Neste handling:
-    gjenskap en kandidat med endelig tolkefeil samtidig som oppstarten behandler samme
-    tekst, og prøv knappen; dokumenter dersom tilstanden fortsatt ikke lar seg fremkalle.
-  - [ ] **Endret grunnlag i forklaringspanelet** (retro 5, T4): Stopp live-backend,
+    **Bestått i kontrollert forsøk 13.12:** Kimsk81 i nettleser, Codex for oppsett
+    og serverkontroll, Windows, samme appcommit og prøveklone. En ikke-forhåndsdefinert
+    demotekst ga lagret feilstilstand for Jonas. Ved omstart holdt en midlertidig
+    testadapter demotolkningen åpen inne i den reelle backendens oppstartslås; ingen
+    appkode ble endret og ingen livekall ble gjort. «Prøv igjen» ga HTTP 409, raden
+    viste «Tolkes allerede», og Kim bekreftet at kandidattabellen ble stående.
+    Dette er et kontrollert samtidighetsforsøk, ikke observasjon av naturlig timing.
+  - [x] **Endret grunnlag i forklaringspanelet** (retro 5, T4): Stopp live-backend,
     last testdataene på nytt og start backend i demo-modus. Åpne
     #4127 i to faner. Endre preferanseteksten til en kandidat i fane 2. Åpne en lukket rad
     i fane 1. Panelet skal si «Grunnlaget er endret …», ikke vise reserveteksten, og
@@ -142,11 +147,16 @@ kredittbeløp skal inn i denne filen.
     (AV-17). Lar det seg ikke gjenskape, noter det her. Komponenttestene i
     `avveining.test.tsx` dekker frontenddelen
     ([spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-retro-5-t4-endret-grunnlag.md)).
-    **Ikke utført 2026-12-13:** Chrome-profilen var opptatt for nettleserautomatiseringen,
-    og computer-use fant ingen tilgjengelig nettleser. Konsekvens: verken to-faneflyten,
-    fokus eller 680 px er observert på de to flatene. Neste handling: frigjør en
-    nettleserprofil og utfør hele punktet mot demo-backend.
-  - [ ] **Redigering av preferansetekst** (story 5.9, OP-16): Åpne #4127, trykk «Endre» på en
+    **Bestått 13.12:** Kimsk81 gjennomførte kontrollen i nettleser, Codex satte opp
+    prøveklonen og kontrollerte serverloggen. På kandidatflaten viste en tidligere
+    uåpnet rad meldingen, og «Last på nytt» ga forklaring i samme rad. Ved 680 px
+    bekreftet Kim lesbar tekst, tilgjengelig knapp og synlig fokusramme; Enter ga
+    forklaringen tilbake. På godkjenningsflaten ble samme tilstand og oppdatering
+    observert ved 680 px med synlig fokus og lesbar layout. For å treffe tidsvinduet
+    der ble forklaringsforespørselen forsinket 30 sekunder med et midlertidig
+    testomslag foran ekte demo-backend. Tidligere forsøk uten styrt timing er ikke
+    regnet som bestått. Nettleserversjon ble ikke notert.
+  - [x] **Redigering av preferansetekst** (story 5.9, OP-16): Åpne #4127, trykk «Endre» på en
     kandidat og kontroller farger og fokusramme etter punkt 2 og 3 i «Manuell sjekkliste
     for nye flater» i [testing.md](../testing.md). Kontroller også at «Prøv igjen» står
     riktig i en rad med «kunne ikke tolkes». Tastatur, smalt vindu, live og demo-modus er
@@ -158,9 +168,9 @@ kredittbeløp skal inn i denne filen.
     ekstravakter» og 0,0 preferansepoeng. Jonas stod nå som nr. 2 med 66,9
     totalpoeng, bak Mette Solberg med 78,7. Prøvebasen hadde 19 Luna-tolkninger
     uten feil, 18 på opprinnelig tekstversjon og én på versjon 1.
-    Farger, fokusramme og plasseringen av «Prøv igjen» gjenstår i dette delpunktet.
-    Nettlesertilgangen beskrevet under T4 hindret kontrollen 13.12. Neste handling:
-    prøv disse delene i tilgjengelig nettleser mot ekte backend.
+    **Visuell kontroll 13.12:** Kim bekreftet synlig fokusramme ved «Endre», fokus
+    i redigeringen og tilbake til «Endre» etter Avbryt, helhetlige farger og lesbarhet.
+    «Prøv igjen» ved Jonas' feilede demopreferanse var tydelig og ryddig plassert.
 
     **Valg og godkjenning bestått 2026-12-13.** Vi valgte Mette i den oppdaterte
     listen og trykket «Godkjenn erstatning». Appen viste «Mette Solberg er godkjent
@@ -189,7 +199,7 @@ har felles ansvar for før innlevering, står ett sted.
   i [proposal-sammenligningen](../emne/e-02-proposal-sammenligning.md),
   koble til ren-klone-/testresultatene og kontroller faktisk leverte funksjoner,
   avgrensninger og avvik mot godkjent proposal. Sammenligningen er dokumentert
-  13.12; samlet leveringskontroll har fortsatt de åpne punktene over.
+  13.12; de avtalte manuelle delkontrollene er senere fullført som dokumentert over.
 - [x] **Skjult inntasting i Git Bash.** På Windows: åpne Git Bash og kjør linjen for
   passord fra README steg 2 (bash og zsh). Det du skriver, skal ikke vises. Linjene ble
   endret 2026-11-26 (`cc84eb4`) og er bare prøvd interaktivt i zsh på macOS. Gjelder også

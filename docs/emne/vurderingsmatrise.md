@@ -12,17 +12,17 @@ bestod. Nøkkelmønsteret ga ingen treff, og ingen `.env` er sporet. Se
 [kontrollkvitteringen](../innlevering/sjekkliste-live-ki.md).
 
 [E-02](e-02-proposal-sammenligning.md) sammenligner hvert løfte med faktisk
-leveranse og vedtatte avgrensninger. T2 ble ikke gjenskapt; T4 på begge flater
-og 5.9s fokus/farger er ikke ferdig kontrollert. Dermed er samlet
-leveringskontroll fortsatt åpen. Refleksjonsrapporten leveres separat og inngår
-ikke i denne kontrollen.
+leveranse og vedtatte avgrensninger. T2, T4 og 5.9s avtalte manuelle kontroller
+er fullført 13.12; T2 og T4 på godkjenningsflaten brukte kontrollert tidsstyring
+mot demo-backend. Samlet leveringskontroll er fullført. Refleksjonsrapporten
+leveres separat og inngår ikke i denne kontrollen.
 
 | Kriterium | Vekt | Bevis og gjeldende begrensning |
 | --- | ---: | --- |
 | Prosess og KI-styring | 30 % | [K-05](../beslutninger/avklaringspunkter.md#143-k-05-kontroll-og-kvittering-2026-12-02) sporer et utvalg gjennom plan, kode, gjennomgang og tester. Originalpromptene fra september er ikke gjenfunnet; prosessporene er ikke en fullstendighetsgaranti. |
 | Funksjonalitet og omfang | 20 % | [E-02](e-02-proposal-sammenligning.md) knytter løftene til bevis; alle 30 stories er levert. Liveprøven viser #4127 frem til varig godkjenning. Fire regler er en prototype, ikke full lovgaranti. |
-| Kvalitetssikring og testing | 15 % | [Testplanen](../testing.md), regel-/integrasjonstester og KI-logger dokumenterer tester og rettinger. Full suite og bygg er kjørt på appcommiten; manuelle restkontroller står i [sjekklisten](../innlevering/sjekkliste-live-ki.md). |
-| Design og brukeropplevelse | 10 % | [Nettleserkontrollen](../testing/2026-11-22/kontroll.md) og [P-13](../testing/2026-11-22/p13-protokoll.md) dokumenterer tidligere kontroller. Ny datafeiltekst er ikke prøvd på ny deltaker. Avtalte T4- og 5.9-kontroller gjenstår. |
+| Kvalitetssikring og testing | 15 % | [Testplanen](../testing.md), regel-/integrasjonstester og KI-logger dokumenterer tester og rettinger. Full suite og bygg er kjørt på appcommiten; de avtalte manuelle kontrollene er dokumentert i [sjekklisten](../innlevering/sjekkliste-live-ki.md). |
+| Design og brukeropplevelse | 10 % | [Nettleserkontrollen](../testing/2026-11-22/kontroll.md) og [P-13](../testing/2026-11-22/p13-protokoll.md) dokumenterer tidligere kontroller. Ny datafeiltekst er ikke prøvd på ny deltaker. T4 og 5.9 er kontrollert manuelt 13.12; se [sjekklisten](../innlevering/sjekkliste-live-ki.md). |
 | Kodekvalitet og arkitektur | 10 % | [Arkitekturen](../../_bmad-output/planning-artifacts/architecture/architecture-ibe160-turnusprosjekt-2026-09-29/ARCHITECTURE-SPINE.md) skiller domenet fra adaptere; import-linter og ruff kjøres i backendtesten. [Utsatt arbeid](../../_bmad-output/implementation-artifacts/deferred-work.md) dokumenterer T5s tekniske gjeld og begrunnelse. |
 | README og kjørbarhet | 10 % | [README](../../README.md) er prøvd fra ren klone med demo og live på Windows. Skjult inntasting er prøvd interaktivt med Git for Windows' bash. |
 | Ryddighet i repoet | 5 % | [Gitignore](../../.gitignore) og [nøkkelsjekken](../innlevering/sjekkliste-live-ki.md) dokumenterer navne- og mønsterkontrollen; den er ingen garanti for alle mulige hemmeligheter. |
