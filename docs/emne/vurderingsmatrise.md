@@ -4,6 +4,11 @@ Arbeidsdokument for gruppen, opprettet 2026-10-12. Tiltakene er vår anvendelse 
 
 ## Gjeldende status 2026-12-09
 
+**Tillegg 2026-12-13.** På `e6c364e730995306d3103d7fa8b7f27b69a02ee8`
+bestod demo og live KI fra ren Windows-klone, redigering med ny rangering og
+godkjenning. T2 ble ikke gjenskapt. Testtallene i matrisen gjelder fortsatt
+tidligere kjøringer. [Kontrollbevis i innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md).
+
 Statusen er kontrollert mot [beslutningsreferatet §14](../beslutninger/avklaringspunkter.md#14-statuskontroll-2026-11-29),
 [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml),
 nyere KI-logger og dokumentene lenket nedenfor. Dette er en dokumentkontroll på

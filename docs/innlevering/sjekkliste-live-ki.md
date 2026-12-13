@@ -1,5 +1,10 @@
 # Sjekkliste for innlevering: live KI for sensor (story 5.8) og andre oppgaver
 
+**Kontroll 2026-12-13.** Demo, live KI, ny tolkning etter redigering og
+godkjenning er prøvd på Windows. Resultatene står under «Test fra en ren
+klone». T2 ble ikke gjenskapt. De øvrige innleveringskontrollene står åpne
+som angitt nedenfor.
+
 > **Gjeldende status 2026-12-09:** Oppsettet i story 5.8 er levert. ÅB-8 er
 > avgjort med AV-21, men nøkkelleveransen er bortfalt etter faglærers krav
 > 09.12: ingen API-nøkkel leveres, og sensor lager sin egen etter README.
@@ -90,7 +95,7 @@ kredittbeløp skal inn i denne filen.
     database i klonen. Backend meldte at nøkkelen manglet. I Chrome 158 viste
     appbaren «Demo-modus». På #4127 viste Jonas Bakkes åpne rad
     «Forhåndsgenerert KI-forklaring · openai/gpt-6-luna, 2026-11-22».
-  - [ ] **Live:** Stopp backend etter demo-kontrollen, last testdataene på nytt
+  - [x] **Live:** Stopp backend etter demo-kontrollen, last testdataene på nytt
     etter README steg 2, og sett en OpenRouter-nøkkel i samme terminal som backend startes
     fra. Fjern eventuell `KI_MODUS=demo`, eller sett `KI_MODUS=openrouter`.
     Nyinnlastede testdata gjør at de 19 preferansene faktisk tolkes live;
@@ -98,8 +103,15 @@ kredittbeløp skal inn i denne filen.
     viser ikke «Demo-modus», og forklaringene merkes «KI-generert · openai/gpt-6-luna».
     Begge deler må stemme: uten KI i det hele tatt mangler også demomerket. Kontroller
     også at terminalen viser fremdriften fra preferansetolkningen ved oppstart (INFO-linjer
-    fra loggoppsettet, 2026-11-23). Det er ikke prøvd live, bare dekket av tester.
-    Resultat: ______
+    fra loggoppsettet, 2026-11-23).
+    **Bestått 2026-12-13.** Kimsk81 (skjult inntasting og terminalobservasjon)
+    og Codex (nettleser og lesekontroll i SQLite), samme commit, OS og skall som
+    demoprøven over. Etter stopp og ny innlasting viste prøvebasen 19 tekster,
+    null lagrede kategorier og null feil. Kimsk81 så «Preferansetolkning: 19
+    tekster venter» og INFO-linjer per ansatt. Underveis var 17 tolket med
+    `openai/gpt-6-luna` og to ventet. Før redigeringen var alle 19 ferdigbehandlet.
+    Chrome viste #4127 uten demomerke og «KI-generert · openai/gpt-6-luna» i
+    forklaringen. Det var én live-oppstart. Ingen modelltestskript ble kjørt.
   - [ ] **«Prøv igjen» mot ekte backend** (retro 5, T2, utsatt hit av Johan 2026-11-29): «Prøv
     igjen» mens oppstartstolkningen pågår, skal gi «tolkes allerede» uten at tabellen
     forsvinner. Prøv dette mens den nye live-oppstarten over tolker tekstene.
@@ -107,7 +119,9 @@ kredittbeløp skal inn i denne filen.
     å gjenskape. Lar det seg ikke gjøre, noter det her. Komponenttestene i
     `kandidatflate.test.tsx` dekker frontenddelen
     ([spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-retro-5-t2-t3-feilhandtering.md)).
-    Resultat: ______
+    **Ikke gjenskapt 2026-12-13.** På samme oppstart viste alle fire kandidatradene
+    på #4127 «Preferanse venter på tolkning». Ingen rad hadde «Prøv igjen».
+    Dermed kunne vi ikke observere «tolkes allerede» eller tabellen etter et trykk.
   - [ ] **Endret grunnlag i forklaringspanelet** (retro 5, T4): Stopp live-backend,
     last testdataene på nytt og start backend i demo-modus. Åpne
     #4127 i to faner. Endre preferanseteksten til en kandidat i fane 2. Åpne en lukket rad
@@ -123,7 +137,19 @@ kredittbeløp skal inn i denne filen.
     for nye flater» i [testing.md](../testing.md). Kontroller også at «Prøv igjen» står
     riktig i en rad med «kunne ikke tolkes». Tastatur, smalt vindu, live og demo-modus er
     testet på macOS 2026-11-26. «Endret grunnlag» med to faner dekkes av punktet over.
-    Resultat: ______
+    **Funksjonskontroll 2026-12-13**, samme Windows-klone og utførere som over.
+    I listen som var åpnet under oppstart, stod Jonas Bakke først med 79,4
+    totalpoeng og midlertidig 50 preferansepoeng. Vi lagret «Jeg vil unngå alle
+    ekstravakter.» via «Endre». Raden viste «Lagret og tolket nå», «Vil unngå
+    ekstravakter» og 0,0 preferansepoeng. Jonas stod nå som nr. 2 med 66,9
+    totalpoeng, bak Mette Solberg med 78,7. Prøvebasen hadde 19 Luna-tolkninger
+    uten feil, 18 på opprinnelig tekstversjon og én på versjon 1.
+    Farger, fokusramme og plasseringen av «Prøv igjen» gjenstår i dette delpunktet.
+
+    **Valg og godkjenning bestått 2026-12-13.** Vi valgte Mette i den oppdaterte
+    listen og trykket «Godkjenn erstatning». Appen viste «Mette Solberg er godkjent
+    for vakt #4127. Vakten er bemannet.» I prøvebasen var #4127 tildelt Mette
+    med `mangler_bemanning = 0`.
   - [ ] **Tester og bygg:** Kjør backendtestene, frontendtestene og frontendbygget
     etter README på samme versjon. Noter resultater og antall; eldre grønne
     kjøringer erstatter ikke dette.
