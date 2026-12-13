@@ -20,5 +20,7 @@ Kontroll: lest de tre åpne punktene, relevante deler av rapport, mal, sensorvei
 
 Kim avklarte etter gjennomgangen at rapportarbeidet fullføres utenfor GitHub, og at rapporten leveres i Wiseflow. Han bekreftet deretter at de tre punktene kan lukkes nå. De er markert lukket på grunnlag av hans bekreftelse; Wiseflow er ikke kontrollert her, og rapportfilene i repoet er ikke endret.
 
+På Kims etterfølgende oppdrag ble også rapportpunktene i Mithads og Ragnhilds punktlister lukket på samme grunnlag, i `ce41caf`. Kontroll av alle tre gruppemedlemmenes lister fant ingen åpne avkryssinger hos Johannes, ett rapportpunkt hos Ragnhild og fire punkter hos Mithad før endringen. Etter endringen står tre eldre punkter hos Mithad igjen: en personlig påminnelse, nøkkelsjekk på selve innleveringscommiten og en sammensatt innleveringssjekkliste. Sjekklisten dokumenterer utførte kontroller og at sensornøkkelen er bortfalt; siste innleveringscommit er ennå ikke kjent. Disse punktene ble ikke endret.
+
 ### Åpne punkter
 Ingen.
