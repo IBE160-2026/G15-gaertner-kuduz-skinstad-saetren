@@ -108,16 +108,18 @@ Story 5.5 avklarte transporten for progressiv lasting. Hver åpnet rad henter si
 
 > **Status 2026-11-10:** ÅB-1–ÅB-6 er avklart som produktvalg, inkludert P-01–P-04/P-10 og AV-04. ÅB-7 (mobil/nettbrett) er avklart 2026-11-14 (AV-17); ÅB-8 (sensornøkkel) er avklart 2026-11-28 (AV-21), og nøkkelleveransen er bortfalt 2026-12-09 etter krav fra faglærer. Avklarte krav er ikke dermed implementert eller testet.
 
+> **Gjennomføringsstatus 2026-12-13:** Story 2.3, 2.4 og 4.6 er ferdige. Grensetester og kontroll av smale vinduer er dokumentert i [sprintstatus](../implementation-artifacts/sprint-status.yaml) og [beslutningsreferatet §14](../../docs/beslutninger/avklaringspunkter.md#14-statuskontroll-2026-11-29). ÅB-8s opprinnelige nøkkelvalg bortfalt 09.12; sensor lager sin egen nøkkel.
+
 | ID | Beslutning | Kilde | Blokkerer | Status |
 |---|---|---|---|---|
 | **ÅB-1** | ~~Innbyrdes vekting mellom Myke faktorer i Rangeringen~~ — **løst 2026-10-06, oppdatert 2026-10-15 og 2026-10-30.** Poengbasert modell (0–100 poeng per faktor, vektet sum): Kostnad 40 %, Arbeidsbelastning 35 %, Ansattpreferanse 25 %. Arbeidsbelastningen er delt i Timebelastning 20 % og Ulempebelastning 15 % (2026-10-30, se ÅB-3). Kompetanse vurderes bare som et hardt minstekrav og gir ingen rangeringspoeng. Se PRD §4.4 for full tabell og poengsettingsregler. | Product brief og PRD §4.4 (oppdatert) | FR9 og alle stories som implementerer Rangering | **Løst 2026-10-06, oppdatert 2026-10-15 og 2026-10-30** |
 | **ÅB-2** | ~~Kostnadsmodellen: hvilke satser og betingelser som skiller ordinær sats fra overtidssats~~ — **løst 2026-10-06.** Individuell timelønn per Ansatt. Ordinær terskel 36 t/uke (addendum §2). Timer utover: 150 % sats. Se PRD §4.3. | PRD §4.3 (oppdatert) | FR7 og stories som implementerer kostnadsberegning | **Løst 2026-10-06** |
 | **ÅB-3** | 36-timers normaluke; eksisterende timer i startuken uten vurdert Vakt ÷ 36. «Høy belastning» fra minst **32,4 t** før visningsavrunding (P-04/K-02). Ulempemodellen og vektene følger AV-11. | PRD §4.3, §4.4 | FR8, FR14, UX-DR9/28, story 4.2/4.7 | **Løst; presisert 2026-11-09** |
 | **ÅB-4** | Faste preferanser i testdata for kjerneflyten. P-10B er story 5.9 etter fungerende kjerneflyt; manuell kategorioverstyring er ikke valgt. | PRD §2.2, P-10 | Kjerneflyten blokkeres ikke. | **Avklart 2026-11-09; B implementert i story 5.9 (PR #42, merget 2026-11-28)** |
-| **ÅB-5** | Avgrenset prototypetolkning: minst 11 t hvile både før og etter vurdert Vakt. | AV-04, PRD FR-4 | Grensetester i story 2.3 gjenstår. | Vedtatt 2026-11-02; implementasjon gjenstår |
-| **ÅB-6** | Avgrenset prototypetolkning: minst 35 t sammenhengende fri i hver berørt kalenderuke. | AV-04, PRD FR-5 | Grensetester i story 2.4 gjenstår. | Vedtatt 2026-11-02; implementasjon gjenstår |
-| **ÅB-7** | ~~Responsiv tilpasning: breakpoints og stablingsmønster for nettbrett og mobil~~ — **avklart 2026-11-14 (AV-17).** Mobil og nettbrett er v2. V1 skal fungere godt i smale nettleservinduer på en datamaskin (skjerm på høykant, flere vinduer side om side). Story 4.6 er skrevet om tilsvarende. | DESIGN.md, EXPERIENCE.md § Responsive & Platform, arkitektur § Deferred, referatet §11 | Ingenting. | **Avklart 2026-11-14; implementasjon i story 4.6 gjenstår** |
-| **ÅB-8** | Hvilken nøkkel sensor bruker for live KI: (1) den felles utviklingsnøkkelen, hvis det som er igjen av kreditt holder, eller (2) en egen sensornøkkel med kredittgrense. Avgjøres nær innlevering, når modellen er valgt etter modelltesten og gruppa kjenner det faktiske forbruket. Velges (1), må utviklingsnøkkelen byttes ut etter sensur, og utviklingsbruken på den stoppes etter innlevering. Forbruket per nøkkel kan leses i OpenRouters aktivitetsoversikt. | Faglærers tilbakemelding pkt. 3, PRD §8 | Bare den delen av story 5.8 som gjelder levering av nøkkel. Demo-modus (5.7) og README-oppsettet blokkeres ikke. | **Avklart 2026-11-28 (AV-21):** utfall 1, den felles utviklingsnøkkelen med egen kredittgrense. Johannes W. Gaertner eier og bytter den etter sensur. |
+| **ÅB-5** | Avgrenset prototypetolkning: minst 11 t hvile både før og etter vurdert Vakt. | AV-04, PRD FR-4 | Opprinnelig: grensetester i story 2.3. | Vedtatt 2026-11-02; implementasjon og grensetester levert i 2.3. |
+| **ÅB-6** | Avgrenset prototypetolkning: minst 35 t sammenhengende fri i hver berørt kalenderuke. | AV-04, PRD FR-5 | Opprinnelig: grensetester i story 2.4. | Vedtatt 2026-11-02; implementasjon og grensetester levert i 2.4. |
+| **ÅB-7** | ~~Responsiv tilpasning: breakpoints og stablingsmønster for nettbrett og mobil~~ — **avklart 2026-11-14 (AV-17).** Mobil og nettbrett er v2. V1 skal fungere godt i smale nettleservinduer på en datamaskin (skjerm på høykant, flere vinduer side om side). Story 4.6 er skrevet om tilsvarende. | DESIGN.md, EXPERIENCE.md § Responsive & Platform, arkitektur § Deferred, referatet §11 | Ingenting. | **Avklart 2026-11-14; story 4.6 er levert og kontrollert.** |
+| **ÅB-8** | Opprinnelig valg: felles utviklingsnøkkel eller egen sensornøkkel med kredittgrense. | Faglærers tilbakemelding pkt. 3, PRD §8 | Nøkkelleveranse er bortfalt. | AV-21 valgte utviklingsnøkkelen 2026-11-28. Faglærer avklarte 2026-12-09 at ingen nøkkel skal leveres; sensor lager sin egen. Se referatet §11. |
 
 ### UX-designkrav
 
@@ -500,7 +502,7 @@ So that jeg ikke foreslår en erstatning som bryter kravet om daglig hvile (FR4)
 
 **Acceptance Criteria:**
 
-> **Vedtatt AV-04:** Prototypen krever minst 11 timer mellom forrige Vakts slutt og vurdert Vakts start, og mellom vurdert Vakts slutt og neste Vakts start. Dette er ikke full juridisk kontroll. Grensetester gjenstår.
+> **Vedtatt AV-04:** Prototypen krever minst 11 timer mellom forrige Vakts slutt og vurdert Vakts start, og mellom vurdert Vakts slutt og neste Vakts start. Dette er ikke full juridisk kontroll. Grensetestene som opprinnelig gjensto, er levert i story 2.3.
 
 **Given** en Kandidat hvis forrige vakt slutter nøyaktig 11 timer 0 minutter før Vakten starter
 **When** regelen kjører
@@ -536,7 +538,7 @@ So that jeg ikke foreslår en erstatning som bryter kravet om ukentlig fri (FR5)
 
 **Acceptance Criteria:**
 
-> **Vedtatt AV-04:** Prototypen krever minst 35 timer sammenhengende fri i hver berørt kalenderuke (mandag 00:00 til neste mandag 00:00 i `Europe/Oslo`). Dette er ikke full juridisk kontroll. Grensetester gjenstår.
+> **Vedtatt AV-04:** Prototypen krever minst 35 timer sammenhengende fri i hver berørt kalenderuke (mandag 00:00 til neste mandag 00:00 i `Europe/Oslo`). Dette er ikke full juridisk kontroll. Grensetestene som opprinnelig gjensto, er levert i story 2.4.
 
 **Given** en Kandidat som etter at Vakten er lagt til, har en lengste sammenhengende friperiode i uka på nøyaktig 35 timer 0 minutter
 **When** regelen kjører
@@ -1215,13 +1217,15 @@ So that jeg kan vurdere Turnushjelperen uten gruppens tjenester (NFR14, SM-9).
 
 ### Story 5.8: Sensor kan kjøre live KI
 
-> Lagt til 2026-10-14 (sprint-change-proposal-2026-10-14.md). Bygger på story 5.7. Delen om levering av nøkkel avhenger av ÅB-8.
+> Lagt til 2026-10-14 (sprint-change-proposal-2026-10-14.md). Bygger på story 5.7. Den opprinnelige nøkkelleveransen avhang av ÅB-8 og er senere bortfalt.
 
-> **ÅB-8 avgjort 2026-11-28 (AV-21):** Sensor får den felles utviklingsnøkkelen, som har egen kredittgrense. Den står i innleveringsteksten og sendes i tillegg på e-post og i Teams. Johannes W. Gaertner eier nøkkelen og bytter den etter sensur. Kriteriene under er ikke endret. Presisert 2026-12-02: det finnes ingen innleveringstekst, fordi faglærer henter prosjektet fra repoet. «Innleveringsteksten» og «innleveringen» i kriteriene leses som meldingen med nøkkelen på e-post og i Teams (§11 i avklaringspunktene). Oppgavene for innlevering og sensur gjenstår ([sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md)).
+> **Historisk vedtak 2026-11-28 (AV-21):** Sensor skulle få den felles utviklingsnøkkelen med egen kredittgrense, og Johannes W. Gaertner skulle eie og bytte den etter sensur. Presisert 2026-12-02: prosjektet hentes fra repoet og har ingen innleveringstekst; nøkkelen skulle sendes på e-post og i Teams. Dette opplegget bortfalt 09.12 (§11 i avklaringspunktene).
 
 > **Nøkkelleveransen er bortfalt 2026-12-09:** Faglærer krever at ingen API-nøkler leveres. Sensor lager sin egen OpenRouter-nøkkel, og README dokumenterer hvilken nøkkel som trengs. Kriteriene om å levere nøkkelen og bytte den etter sensur gjelder derfor ikke. Sjekken av git-historikken og testen fra ren klone gjelder fortsatt (§11 i avklaringspunktene, 2026-12-09).
 
-> **Delvis levert, delt ut etter AV-22 (2026-11-28):** Storyen står som `done`, men kriteriene om nøkkelleveranse, nøkkelsjekk av git-historikken, test fra ren klone og bytte av nøkkelen etter sensur er ikke oppfylt. De er delt ut til `deferred-work.md` fordi de hører til innleveringen og sensuren.
+> **Historikk og status:** Etter AV-22 ble innleveringsoppgavene 28.11 delt ut til `deferred-work.md` mens storyen ble satt til `done`. Nøkkelleveranse og bytte bortfalt 09.12. Historikksøk og ren klone med demo og live er kontrollert 13.12 på dokumenterte versjoner; se [sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md). Siste commit før fristen er ennå ikke kjent.
+
+> **Historisk storytekst:** Brukerhistorien og akseptkriteriene under beskriver det opprinnelige opplegget. Kravene om å gi sensor nøkkel gjelder ikke etter avklaringen 09.12.
 
 As a sensor,
 I want en nøkkel med kreditt og en README som forklarer hvordan jeg bruker den,

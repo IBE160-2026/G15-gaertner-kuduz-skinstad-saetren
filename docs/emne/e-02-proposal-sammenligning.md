@@ -5,6 +5,8 @@
 [beslutningsreferatet](../beslutninger/avklaringspunkter.md)). Appversjonen som er
 kontrollert er `e6c364e730995306d3103d7fa8b7f27b69a02ee8`. Senere commits
 `27c3f69`, `8c940b0` og `8933ebf` endrer bare kontrollkvitteringer og sesjonslogg.
+En senere endring retter også en komponenttest; den ble kontrollert separat med
+frontendtester og bygg ([sesjonslogg](../../.logs/kimsk81/955-2026-12-13-20-30-34-tidslop-godkjenningssti.md)).
 Senere dokumentasjonscommits krever ikke ny appkontroll med mindre appkode,
 avhengigheter, installasjon eller prøvde flyter endres. Sensor vurderer likevel siste
 commit på main før fristen, ikke nødvendigvis denne appcommiten.

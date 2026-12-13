@@ -2,7 +2,7 @@
 title: "PRD: Turnushjelperen"
 status: final
 created: 2026-09-26
-updated: 2026-12-02
+updated: 2026-12-13
 ---
 
 # PRD: Turnushjelperen
@@ -12,7 +12,7 @@ updated: 2026-12-02
 
 Denne PRD-en er skrevet for prosjektgruppen selv (4 medlemmer) og bygger videre på `product-brief.md` og dens `addendum.md`. Den definerer *hva* Turnushjelperen skal gjøre og *hvorfor*, som grunnlag for arkitektur, epics/stories og den godkjente proposalen til IBE160. Krav er gruppert per funksjon med globalt nummererte FR-er; antakelser er merket `[ASSUMPTION]` inline og samlet i §9.
 
-**Hva `status: final` betyr:** Vedtatte krav og suksessmål endres bare etter gruppevedtak. Implementasjonen er ikke ferdig. Status for hver story står i `sprint-status.yaml`, og kontroller som gjenstår, står i epics. De få spørsmålene som fortsatt er åpne, står i §8 med eier og frist.
+**Hva `status: final` betyr:** Vedtatte krav og suksessmål endres bare etter gruppevedtak. Ved tidligere dokumentstatus var implementasjonen ikke ferdig. Per 2026-12-13 er alle 30 stories ferdige; status står i `sprint-status.yaml`. Se [innleveringssjekklisten](../../../../docs/innlevering/sjekkliste-live-ki.md) for utførte kontroller og deres avgrensning, og §8 for beslutninger og historikk.
 
 **Lesemåte:** Kravene skal kunne leses uten andre filer. Hvor kravene kommer fra (beslutnings-ID-er, stories og arkitekturvalg), står samlet i §10. Hvert FR er merket med prioritet:
 - **Kjerne:** må virke for at produktet virker.

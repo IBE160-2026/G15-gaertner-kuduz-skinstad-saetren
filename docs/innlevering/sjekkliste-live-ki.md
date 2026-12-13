@@ -5,7 +5,9 @@ er prøvd fra ren Windows-klone med demo, live KI, redigering og godkjenning.
 Full backendtest, frontendtest og bygg bestod. Nøkkelsøk og sporede filer er
 kontrollert, og Git Bash-inntasting er prøvd. T2, T4 og 5.9s avtalte manuelle
 kontroller er fullført med kontrollert tidsstyring som beskrevet nedenfor. Senere commits med bare
-kontrollkvitteringer endrer ikke den prøvde appversjonen.
+kontrollkvitteringer og en komponenttest endrer ikke appkode, avhengigheter eller
+installasjon. Den endrede testen er kontrollert separat, se
+[sesjonsloggen](../../.logs/kimsk81/955-2026-12-13-20-30-34-tidslop-godkjenningssti.md).
 
 > **Historisk status 2026-12-09:** Oppsettet i story 5.8 er levert. ÅB-8 er
 > avgjort med AV-21, men nøkkelleveransen er bortfalt etter faglærers krav
@@ -18,7 +20,8 @@ kontrollkvitteringer endrer ikke den prøvde appversjonen.
 
 Sjekklisten ble opprettet 23.11.2026. `[x]` betyr at den navngitte oppgaven er
 utført med dokumentert resultat. Daterte mellomkontroller beholdes som bevis,
-men oppgaver som skal gjentas på innleveringsversjonen står fortsatt `[ ]`.
+og angir hvilken versjon som er kontrollert. Siste commit før fristen er ennå ikke kjent;
+gjenta nøkkel- og filkontrollen nær fristen, og vurder øvrige senere endringer.
 Resultatene nedenfor angir nøyaktig hva som er prøvd og hva som gjenstår.
 
 Sensor følger [README: KI: demo-modus eller live](../../README.md#ki-demo-modus-eller-live).
@@ -46,9 +49,9 @@ kredittbeløp skal inn i denne filen.
     senere oppstarter gjenbruker lagrede tolkninger, også fra demo-modus. Åpnede
     forklaringer gjør egne kall, med gjenbruk som beskrevet i
     [teknisk referanse](../teknisk-referanse.md#ki-integrasjonen).
-- [x] **Sluttkontroller git-historikken for nøkler.** Mellomkontrollen 02.12 er
-  dokumentert nedenfor; dette punktet krysses først av etter ny kontroll på
-  innleveringscommiten. Kjør fra roten av repoet. Kommandoene er de samme i PowerShell og bash:
+- [x] **Kontroller git-historikken for nøkler.** Kontrollene 02.12 og 13.12 er
+  dokumentert nedenfor. Gjenta kontrollen nær fristen på siste tilgjengelige commit.
+  Kjør fra roten av repoet. Kommandoene er de samme i PowerShell og bash:
 
   ```
   git fetch origin "+refs/pull/*/head:refs/remotes/origin/pr/*"
@@ -77,8 +80,8 @@ kredittbeløp skal inn i denne filen.
   `8933ebf09544626cb03c82029d38d9046f86bda6`. PR-referanser ble hentet fra origin;
   begge historikksøkene ble kjørt med argumenter via Python og ga null treff.
   Dette dekker søkemønsteret i oppskriften, ikke alle mulige typer hemmeligheter.
-- [x] **Sluttkontroller at ingen `.env` er sporet.** Mellomkontrollen 02.12
-  er bevart nedenfor; gjenta kontrollen på innleveringscommiten før avkryssing.
+- [x] **Kontroller at ingen `.env` er sporet.** Kontrollene 02.12 og 13.12
+  er bevart nedenfor; gjenta kontrollen nær fristen på siste tilgjengelige commit.
   `git ls-files` skal ikke vise noen fil som heter `.env`. `.env.example` er ment
   å være sporet.
 
