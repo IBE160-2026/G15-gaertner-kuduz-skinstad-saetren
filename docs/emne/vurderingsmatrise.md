@@ -2,69 +2,32 @@
 
 Arbeidsdokument for gruppen, opprettet 2026-10-12. Tiltakene er vår anvendelse av [sensorveiledningen](sensorveiledning-del-1.md), ikke nye emnekrav. Vektene er veiledende innenfor del 1, som teller 70 % av samlet karakter. Matrisen gir ingen karaktergaranti.
 
-## Gjeldende status 2026-12-09
+## Gjeldende status 2026-12-13
 
-**Tillegg 2026-12-13.** På `e6c364e730995306d3103d7fa8b7f27b69a02ee8`
-bestod demo og live KI fra ren Windows-klone, redigering med ny rangering og
-godkjenning. T2 ble ikke gjenskapt. Testtallene i matrisen gjelder fortsatt
-tidligere kjøringer. [Kontrollbevis i innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md).
+Appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8` er kontrollert i ren
+Windows-klone. Senere commits lagrer kontrollbevis og logg og endrer ikke appkode,
+avhengigheter eller installasjon. Demo, live KI, redigering, ny rangering og
+godkjenning er observert. Full backendtest (945), frontendtest (52 + 151) og bygg
+bestod. Nøkkelmønsteret ga ingen treff, og ingen `.env` er sporet. Se
+[kontrollkvitteringen](../innlevering/sjekkliste-live-ki.md).
 
-Statusen er kontrollert mot [beslutningsreferatet §14](../beslutninger/avklaringspunkter.md#14-statuskontroll-2026-11-29),
-[sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml),
-nyere KI-logger og dokumentene lenket nedenfor. Dette er en dokumentkontroll på
-`072dc8ddf78fa4e3703bbc0a57c8286828e0b93e`, med nøkkelopplegget samordnet mot
-faglærers føring i `b036177df8930b3fdfd3fc73d2f58b4ab7966ad3`. Dette er ikke
-sluttkontroll av innleveringsversjonen.
-Tabellen nedenfor viser gjeldende leveranse og restarbeid. Daterte milepæler etter
-«Historiske milepæler» bevarer hva som var kjent da og brukes ikke som nåstatus.
+[E-02](e-02-proposal-sammenligning.md) sammenligner hvert løfte med faktisk
+leveranse og vedtatte avgrensninger. T2 ble ikke gjenskapt; T4 på begge flater
+og 5.9s fokus/farger er ikke ferdig kontrollert. Dermed er samlet
+leveringskontroll fortsatt åpen. Refleksjonsrapporten leveres separat og inngår
+ikke i denne kontrollen.
 
-- **Levert:** Alle 30 stories i epic 1–5 er `done`. Story 5.8s oppsett er levert i
-  [PR #41](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/41),
-  men innleverings- og sensuroppgavene er skilt ut etter AV-22. T4 er implementert
-  i [PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/44).
-- **Fortsatt åpent:** E-02s sammenligning med godkjent proposal `ee6d798`, full
-  testkjøring og ren klone med demo/live på innleveringsversjonen, T2/T4/5.9s
-  avtalte manuelle sluttkontroller. Mellomkontroller av
-  nøkkelhistorikk og sporede `.env` fra 02.12 erstatter ikke sluttkontrollene.
-- **API-nøkkel:** Nøkkelleveransen i AV-21 er bortfalt etter faglærers krav
-  09.12. Sensor lager sin egen OpenRouter-nøkkel; README dokumenterer oppsettet.
-- **Rapporten:** Gruppetekst og alle fire personlige bidrag finnes. Ferdigstilling,
-  tomme felt, arbeidsmerknader og kontrollert ordantall gjenstår.
-- **Vedtatte avgrensninger:** P-13 er lukket 25.11, AV-23/24 er lukket 04.12,
-  og T5 er avsluttet som kjent teknisk gjeld uten refaktorering. Manglende
-  septemberprompter og den ikke gjentatte prøven av ny datafeiltekst er kjente
-  begrensninger, ikke gjennomførte kontroller.
+| Kriterium | Vekt | Bevis og gjeldende begrensning |
+| --- | ---: | --- |
+| Prosess og KI-styring | 30 % | [K-05](../beslutninger/avklaringspunkter.md#143-k-05-kontroll-og-kvittering-2026-12-02) sporer et utvalg gjennom plan, kode, gjennomgang og tester. Originalpromptene fra september er ikke gjenfunnet; prosessporene er ikke en fullstendighetsgaranti. |
+| Funksjonalitet og omfang | 20 % | [E-02](e-02-proposal-sammenligning.md) knytter løftene til bevis; alle 30 stories er levert. Liveprøven viser #4127 frem til varig godkjenning. Fire regler er en prototype, ikke full lovgaranti. |
+| Kvalitetssikring og testing | 15 % | [Testplanen](../testing.md), regel-/integrasjonstester og KI-logger dokumenterer tester og rettinger. Full suite og bygg er kjørt på appcommiten; manuelle restkontroller står i [sjekklisten](../innlevering/sjekkliste-live-ki.md). |
+| Design og brukeropplevelse | 10 % | [Nettleserkontrollen](../testing/2026-11-22/kontroll.md) og [P-13](../testing/2026-11-22/p13-protokoll.md) dokumenterer tidligere kontroller. Ny datafeiltekst er ikke prøvd på ny deltaker. Avtalte T4- og 5.9-kontroller gjenstår. |
+| Kodekvalitet og arkitektur | 10 % | [Arkitekturen](../../_bmad-output/planning-artifacts/architecture/architecture-ibe160-turnusprosjekt-2026-09-29/ARCHITECTURE-SPINE.md) skiller domenet fra adaptere; import-linter og ruff kjøres i backendtesten. [Utsatt arbeid](../../_bmad-output/implementation-artifacts/deferred-work.md) dokumenterer T5s tekniske gjeld og begrunnelse. |
+| README og kjørbarhet | 10 % | [README](../../README.md) er prøvd fra ren klone med demo og live på Windows. Skjult inntasting er prøvd interaktivt med Git for Windows' bash. |
+| Ryddighet i repoet | 5 % | [Gitignore](../../.gitignore) og [nøkkelsjekken](../innlevering/sjekkliste-live-ki.md) dokumenterer navne- og mønsterkontrollen; den er ingen garanti for alle mulige hemmeligheter. |
 
-[Innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md) samler utførbare
-sluttoppgaver. [E-02](e-02-proposal-sammenligning.md) er fortsatt en forberedelse;
-innleveringscommit, utfører og endelig kontrollkvittering gjenstår. Nye kontroller
-skal ha dato, versjon og resultat før en sluttoppgave krysses av.
-
-**Kontrollkvittering 2026-12-02 (K-05):** [Kontrollen i beslutningsreferatet §14.3](../beslutninger/avklaringspunkter.md#143-k-05-kontroll-og-kvittering-2026-12-02)
-viser oppgave-/instruksjons-, leveranse-, rettings-, gjennomgangs- og kontrollspor
-for et utvalg på åtte leveranser fra alle fem epics, samt ÅB-3 og begrunnelsen for
-tak 300. Regneeksemplene er kjørt på nytt. K-05s kontrolloppgave er lukket med
-kjente hull: blant annet manglende originalprompter fra september, forkortede
-instruksjoner og variasjon i gjennomgangsform. Dette er bevis for kriterium 1 og 3,
-ikke en fullstendighetsgaranti eller en ny kjøring av appens tester. E-02 består.
-
-**Gruppeavklaringer 2026-12-04 (AV-23/AV-24):** Kim O. Skinstad bekreftet på vegne
-av gruppa at eksakte versjonslåser videreføres, med kontrollerte oppdateringer og
-relevante tester, bygg og CI på støttede versjoner. Dagens behovsbevis godtas for
-prototypen: MJs erfaring er ett begrenset lokalt signal, uten bred problemvalidering
-eller målt tidsbesparelse. P-13 og positive regelkontroller foreligger. Begge
-avklaringspunktene er lukket; [vedtak og avgrensning](../beslutninger/avklaringspunkter.md#2026-12-04--versjonslåser-og-behovsbevis-avklart-av-23av-24)
-er bevis for kriterium 1, 4 og 6. E-02s sluttkontroll gjenstår.
-
-| Kriterium | Vekt | Forventet leveranse i turnusprosjektet | Bevis / grunnlag nå | Gjenstår / neste tiltak |
-|---|---:|---|---|---|
-| Prosess og KI-styring | 30 % | Sporbar sammenheng mellom krav, stories, endringer, prompts, kvalitetssikring og begrunnede beslutninger. | [Produktbrief](../../product-brief.md), [PRD](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/prd.md), [arkitektur](../../_bmad-output/planning-artifacts/architecture/architecture-ibe160-turnusprosjekt-2026-09-29/ARCHITECTURE-SPINE.md) og [epics](../../_bmad-output/planning-artifacts/epics.md) er oppdatert gjennom prosjektet og samordnet med [beslutningsreferatet](../beslutninger/avklaringspunkter.md) (se avsnittene om PRD, dokumentsamordning og arkitektur under). Modellvalget bygger på forhåndsregistrerte tester: [beslutningstest](../ki-logg/2026-10-16-beslutningstest-haiku-luna.md) og [robusthetstest](../ki-logg/2026-10-16-robusthet-luna.md). Leveransene kan spores gjennom [KI-logger](../ki-logg/), spesifikasjonenes Review Triage Log og menneskelige PR-gjennomganger; koblingene står i milepælsavsnittene under. Gjennomgangsformen varierer: 1.1 dokumenterer egentest, og enkelte oppfølginger gikk rett på main. K-05-kvitteringen over angir utvalg og begrensninger. Fremdrift i [sprintstatus](../../_bmad-output/implementation-artifacts/sprint-status.yaml). | [Retroen for epic 5](../../_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md): T1–T4, T7 og T8 er levert; T5 er avsluttet som dokumentert teknisk gjeld uten refaktorering. T4s manuelle kontroll av forklaringspanelet og T2s «Prøv igjen» mot ekte backend gjenstår i [sjekklisten](../innlevering/sjekkliste-live-ki.md). T6 og [E-02](e-02-proposal-sammenligning.md) er åpne. [Refleksjonsrapporten](refleksjonsrapport.md) har gruppetekst og alle fire personlige bidrag, men er ikke sluttført. |
-| Funksjonalitet og omfang | 20 % | Komplett flyt fra valgt vakt til filtrerte og rangerte kandidater, forklaring og menneskelig valg. | Kjerneflyten er implementert og merget: innlogging og vaktvalg (Epic 1), de fire harde reglene med Ekskludert-boks og tomtilstand (Epic 2), godkjenning med ny regelkontroll (Epic 3), timer, belastning, kostnad, ulempe og rangering (Epic 4), og KI-tolkning av preferanser, faktakontrollert avveining og reservetekst (story 5.1–5.6). Datamangler stopper vurderingen ([P-08](../ki-logg/2026-11-22-p-08-periodekantvakter.md)). Endret grunnlag og dobbel godkjenning gir tydelig avvisning (story 3.2). | Alle planlagte stories er levert som kode og oppsett; sluttkontrollene er åpne. Det gjelder også demo-modus (5.7, [PR #38](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/38)), live KI for sensor (5.8, [PR #41](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/41)) og redigering av preferansetekst (5.9, [PR #42](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pull/42), P-10B). Nøkkelleveransen i AV-21 er bortfalt etter faglærers krav 09.12; sensor lager sin egen OpenRouter-nøkkel etter README ([sjekkliste](../innlevering/sjekkliste-live-ki.md)). Kjerneflyten må kjøres på innleveringscommiten, og avgrensningene står i [E-02](e-02-proposal-sammenligning.md). |
-| Kvalitetssikring og testing | 15 % | Meningsfulle tester av harde regler, kostnad og sentrale integrasjoner, samt dokumentert gjennomgang. | Siste sporede bevis gjelder ulike kjøringer: [T4-loggen](../ki-logg/2026-11-29-retro-5-t4.md) dokumenterer 945 backendtester og grønt bygg etter rettelsene; [tidsløpsrettingen 09.12](../ki-logg/2026-12-09-tidslop-test-sesjonsbytte.md) dokumenterer 52 modultester, og [tilbakelenken 09.12](../ki-logg/2026-12-09-tilbakelenke-kandidatliste.md) dokumenterer 151 komponenttester og grønt bygg. Dette er daterte kontrollbevis, ikke én samlet kjøring på innleveringscommiten. Hver hard regel har grensetester i [`tester/regelmotor/`](../../backend/tester/regelmotor/); konkrete mutasjoner er dokumentert i de tilhørende KI-loggene. KI-adapteren testes med falsk transport, og [lekkasjetesten](../../backend/tester/api/test_lekkasjeinvariant.py) kontrollerer at utelukkede ikke når forklaringsporten, mot både live-adapter med falsk transport og demoadapter. [Testplan og manuelle kontroller](../testing.md). | Full backend-/frontendtest og bygg på innleveringscommiten, ren klone med demo/live og avtalte manuelle kontroller i [sjekklisten](../innlevering/sjekkliste-live-ki.md). Historiske testtall nedenfor gjelder datoen og versjonen som er angitt der. |
-| Design og brukeropplevelse | 10 % | Forståelig kandidatoversikt, begrunnelser og tilbakemeldinger til turnusansvarlig. | [DESIGN](../../_bmad-output/planning-artifacts/ux-designs/ux-ibe160-turnusprosjekt-2026-09-26/DESIGN.md) og [EXPERIENCE](../../_bmad-output/planning-artifacts/ux-designs/ux-ibe160-turnusprosjekt-2026-09-26/EXPERIENCE.md) beskriver UX-valgene, og designtokens ligger samlet i `frontend/src/stil/tokens.css` (AV-13). [Nettleserkontrollen 2026-11-22](../testing/2026-11-22/kontroll.md) dekker 680, 960, 1080 og 1600 px, Chrome «Stor», kontrast, tastaturfokus og tom- og feiltilstander mot ekte backend. Mobil og nettbrett er v2 ([AV-17](../beslutninger/avklaringspunkter.md)). Robusthetstesten av Luna fant ingen brudd på kjønn, helse, injeksjon eller metaspråk i begrunnelsene ([logg](../ki-logg/2026-10-16-robusthet-luna.md)). Den interne P-13-prøven førte til en UX-retting ([protokoll](../testing/2026-11-22/p13-protokoll.md), [KI-logg](../ki-logg/2026-11-22-p-13-datafeil-og-neste-steg.md)). Den eksterne prøven 25.11 med en ressursplanlegger utenfor gruppa løste alle tre oppgavene uten hint og førte til en ny datafeiltekst ([protokoll](../testing/2026-11-22/p13-protokoll.md), [KI-logg](../ki-logg/2026-11-25-p-13-ekstern-prove-datafeiltekst.md)). | P-13 er lukket 2026-11-25 etter gruppas designvurdering. Den nye datafeilteksten er ikke prøvd på en ny deltaker. |
-| Kodekvalitet og arkitektur | 10 % | Tydelig skille mellom regelmotor, rangering, KI-forklaringer og brukergrensesnitt. | Koden følger [arkitekturen](../../_bmad-output/planning-artifacts/architecture/architecture-ibe160-turnusprosjekt-2026-09-29/ARCHITECTURE-SPINE.md): regelmotor og rangering i en ren domenekjerne uten KI (`backend/domene/`), lagring, API og KI som adaptere (`backend/adaptere/`), og React-frontend i `frontend/src/`. Import-linter-kontrakten i `backend/pyproject.toml` hindrer domenet i å importere adaptere og kjøres som test (AD-1, AD-2). Uavhengige kodegjennomganger står i spesifikasjonenes Review Triage Log. Linteren ruff kjøres i hver `pytest`-kjøring, og `npm run build` avviser ubrukte variabler og parametre (innført 2026-11-23). | Ingen formatterer: bevisst utsatt, fordi den ville skrevet om 40–48 av 70 backendfiler midt i arbeidet med Epic 5. |
-| README og kjørbarhet | 10 % | Verifiserte kommandoer, versjoner, konfigurasjon, testdata og testinstruksjoner. | [README](../../README.md) har versjonskrav, installasjon, testdata, oppstart og tester for både PowerShell og bash, og [.env.example](../../.env.example) dokumenterer variablene uten verdier. Kontrollert fra ren klone på macOS 2026-11-12 (se [Test på macOS og fra ren klone](#test-på-macos-og-fra-ren-klone-2026-11-11-og-2026-11-12)) og i CI på Linux. | README har beskrivelse øverst, demo-modus uten nøkkel (5.7) og mappeoversikt. Den sier nå at de 19 tolkekallene bare skjer rett etter at testdataene er lastet (2026-11-29, punkt fra den interne gjennomgangen 23.11). README har kandidat- og avveiningsbilder; kandidatbildet er oppdatert 09.12. Ny kontroll fra ren klone på innleveringscommiten, både demo og live, gjenstår. |
-| Ryddighet i repoet | 5 % | Tydelig skille mellom kode, dokumentasjon og ressurser; ingen hemmeligheter eller byggeartefakter. | [Gitignore](../../.gitignore), [original sensorveiledning](sensorveiledning-del-1.pdf), [agentinstruksjoner](../../AGENTS.md). Historisk kontroll av sporede filer er datert 23.11. Mellomkontroll 02.12 på `4830213` fant ingen treff på OpenRouter-nøkkelmønsteret i git-historikken og bare `.env.example` blant env-filene; omfang og begrensninger står i [sjekklisten](../innlevering/sjekkliste-live-ki.md). | [Faglærers tilbakemelding på produktbriefen](tilbakemelding-product-brief.md) er flyttet fra roten til `docs/emne/` 2026-12-02 (Ragnhilds valg), med lenke fra README. README forklarer i mappeoversikten hvorfor `.claude/`, `.agents/`, `_bmad/` og `.logs/` er sporet. Kontroller sporede filer og historikk før innlevering etter [sjekklisten for live KI](../innlevering/sjekkliste-live-ki.md) (hent PR-referanser, søk i filendringer og commit-meldinger, og kontroller sporede `.env` på innleveringscommiten). |
+Historiske milepæler nedenfor beholder status og testtall fra sine datoer.
 
 ## Historiske milepæler
 

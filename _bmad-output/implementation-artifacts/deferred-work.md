@@ -176,7 +176,7 @@
 
 - source_spec: `_bmad-output/implementation-artifacts/epic-5-retro-2026-11-28.md`
   summary: "Refaktoreringen i T5 gjøres ikke i v1: én funksjon for tolkningsflyten og én for «gyldig kandidat» i `main.py` (A3), svarmodellene ut av `main.py` (A5), `generer_demoinnhold.py` importerer `_poeng` og referanseregelen fra appen (A4), og `forklaringsnøkkel` avgrenses til det påstandene bygger på og tar med en hash av prompten (R7)."
-  evidence: Johan valgte 2026-11-29 å føre dette som kjent teknisk gjeld i stedet for å refaktorere før innlevering. Begrunnelse og konsekvenser står i `docs/emne/refleksjonsrapport-stoffgrunnlag.md` §6.1. Endres prompten i `adaptere/ki/avveining.py`, må `KONTRAKTSVERSJON` i `adaptere/forklaringsgrunnlag.py` økes, ellers merkes gamle svar fortsatt «Forhåndsgenerert».
+    evidence: Johan valgte 2026-11-29 å føre dette som kjent teknisk gjeld i stedet for å refaktorere før innlevering. Tre stories la til hvert sitt inngangspunkt; dupliseringen ble først synlig i retroen. Refaktorering rett før innlevering ville berørt alle KI-flytene uten synlig brukerendring. Endringer i tolkningsflyten må nå gjøres flere steder; kopierte demoregler kan gi stille tilbakefall til maltekst; stor API-fil gjør vedlikehold vanskeligere. Demonøkkelen hasher mer enn påstandene trenger, men ikke prompten. Endres prompten i `adaptere/ki/avveining.py`, må `KONTRAKTSVERSJON` i `adaptere/forklaringsgrunnlag.py` økes, ellers merkes gamle svar fortsatt «Forhåndsgenerert».
 
 ## Deferred from: gjennomgang av åpne punkter (2026-12-02)
 

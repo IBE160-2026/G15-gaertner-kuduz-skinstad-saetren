@@ -1,24 +1,25 @@
 # Sjekkliste for innlevering: live KI for sensor (story 5.8) og andre oppgaver
 
-**Kontroll 2026-12-13.** Demo, live KI, ny tolkning etter redigering og
-godkjenning er prøvd på Windows. Resultatene står under «Test fra en ren
-klone». T2 ble ikke gjenskapt. De øvrige innleveringskontrollene står åpne
-som angitt nedenfor.
+**Kontroll 2026-12-13.** Appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8`
+er prøvd fra ren Windows-klone med demo, live KI, redigering og godkjenning.
+Full backendtest, frontendtest og bygg bestod. Nøkkelsøk og sporede filer er
+kontrollert, og Git Bash-inntasting er prøvd. T2 ble ikke gjenskapt, og T4 og 5.9s farge-/fokuskontroll
+står åpne. Samlet kontroll kan derfor ikke lukkes. Senere commits med bare
+kontrollkvitteringer endrer ikke den prøvde appversjonen.
 
-> **Gjeldende status 2026-12-09:** Oppsettet i story 5.8 er levert. ÅB-8 er
+> **Historisk status 2026-12-09:** Oppsettet i story 5.8 er levert. ÅB-8 er
 > avgjort med AV-21, men nøkkelleveransen er bortfalt etter faglærers krav
 > 09.12: ingen API-nøkkel leveres, og sensor lager sin egen etter README.
 > Mellomkontroller av nøkkelhistorikken
 > og sporede `.env` er dokumentert 02.12. Sluttkontroll på innleveringsversjonen,
-> ren klone med demo/live og avtalte manuelle kontroller gjenstår. Rapporten har gruppetekst og alle fire personlige bidrag, men er ikke
-> sluttført. Nåstatus er samordnet med [vurderingsmatrisen](../emne/vurderingsmatrise.md#gjeldende-status-2026-12-09)
+> ren klone med demo/live og avtalte manuelle kontroller gjenstår. Denne statusen
+> er senere oppdatert i [vurderingsmatrisen](../emne/vurderingsmatrise.md#gjeldende-status-2026-12-13)
 > og [beslutningsreferatet §14](../beslutninger/avklaringspunkter.md#14-statuskontroll-2026-11-29).
 
 Sjekklisten ble opprettet 23.11.2026. `[x]` betyr at den navngitte oppgaven er
 utført med dokumentert resultat. Daterte mellomkontroller beholdes som bevis,
 men oppgaver som skal gjentas på innleveringsversjonen står fortsatt `[ ]`.
-Ingen ny installasjon, live-kjøring eller sluttkontroll er utført i denne
-statusoppdateringen.
+Resultatene nedenfor angir nøyaktig hva som er prøvd og hva som gjenstår.
 
 Sensor følger [README: KI: demo-modus eller live](../../README.md#ki-demo-modus-eller-live).
 Nøkkelen settes i terminalen (AV-20); backend leser ikke `.env`.
@@ -45,7 +46,7 @@ kredittbeløp skal inn i denne filen.
     senere oppstarter gjenbruker lagrede tolkninger, også fra demo-modus. Åpnede
     forklaringer gjør egne kall, med gjenbruk som beskrevet i
     [teknisk referanse](../teknisk-referanse.md#ki-integrasjonen).
-- [ ] **Sluttkontroller git-historikken for nøkler.** Mellomkontrollen 02.12 er
+- [x] **Sluttkontroller git-historikken for nøkler.** Mellomkontrollen 02.12 er
   dokumentert nedenfor; dette punktet krysses først av etter ny kontroll på
   innleveringscommiten. Kjør fra roten av repoet. Kommandoene er de samme i PowerShell og bash:
 
@@ -71,7 +72,12 @@ kredittbeløp skal inn i denne filen.
   tre kommandoene, inkludert hentede PR-brancher (`refs/remotes/origin/pr/*`, PR 5–9
   hentet, ingen nyere åpne). Gjenta denne sjekken på selve innleveringscommiten rett før
   fristen, og gjerne i PowerShell også, siden den er bare prøvd i bash så langt.
-- [ ] **Sluttkontroller at ingen `.env` er sporet.** Mellomkontrollen 02.12
+  **Sluttkontroll 2026-12-13:** Codex for Kimsk81, Windows PowerShell 5.1,
+  appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8`, dokumentstatus
+  `8933ebf09544626cb03c82029d38d9046f86bda6`. PR-referanser ble hentet fra origin;
+  begge historikksøkene ble kjørt med argumenter via Python og ga null treff.
+  Dette dekker søkemønsteret i oppskriften, ikke alle mulige typer hemmeligheter.
+- [x] **Sluttkontroller at ingen `.env` er sporet.** Mellomkontrollen 02.12
   er bevart nedenfor; gjenta kontrollen på innleveringscommiten før avkryssing.
   `git ls-files` skal ikke vise noen fil som heter `.env`. `.env.example` er ment
   å være sporet.
@@ -79,8 +85,10 @@ kredittbeløp skal inn i denne filen.
   **Resultat (mellomkontroll):** 2026-12-02, commit `4830213`, Git Bash: `git ls-files | grep -i "\.env"`
   viser bare `.env.example`. Ingen `.env` sporet da.
 
-  **Sluttkontroll:** dato ______, full commit-ID ______, operativsystem og skall
-  ______, resultat ______.
+  **Sluttkontroll:** 2026-12-13, `8933ebf09544626cb03c82029d38d9046f86bda6`,
+  Windows PowerShell og Python: ingen sporet fil med navnet `.env`; eneste
+  sporede navn med `.env` er `.env.example`. Ingen sporet database, venv,
+  node_modules, dist eller `__pycache__` ble funnet ved navnesøk.
 - [ ] **Test fra en ren klone, bare etter README.** Én person kloner repoet til en ny
   mappe og følger README fra steg 1 uten annen hjelp. Bruk Windows med PowerShell hvis
   mulig, fordi sensor ikke har Mac (OP-05). Kryss av delkontrollene hver for seg og
@@ -122,6 +130,9 @@ kredittbeløp skal inn i denne filen.
     **Ikke gjenskapt 2026-12-13.** På samme oppstart viste alle fire kandidatradene
     på #4127 «Preferanse venter på tolkning». Ingen rad hadde «Prøv igjen».
     Dermed kunne vi ikke observere «tolkes allerede» eller tabellen etter et trykk.
+    Konsekvens: samspillet med ekte backend er ikke manuelt verifisert. Neste handling:
+    gjenskap en kandidat med endelig tolkefeil samtidig som oppstarten behandler samme
+    tekst, og prøv knappen; dokumenter dersom tilstanden fortsatt ikke lar seg fremkalle.
   - [ ] **Endret grunnlag i forklaringspanelet** (retro 5, T4): Stopp live-backend,
     last testdataene på nytt og start backend i demo-modus. Åpne
     #4127 i to faner. Endre preferanseteksten til en kandidat i fane 2. Åpne en lukket rad
@@ -131,7 +142,10 @@ kredittbeløp skal inn i denne filen.
     (AV-17). Lar det seg ikke gjenskape, noter det her. Komponenttestene i
     `avveining.test.tsx` dekker frontenddelen
     ([spesifikasjonen](../../_bmad-output/implementation-artifacts/spec-retro-5-t4-endret-grunnlag.md)).
-    Resultat: ______
+    **Ikke utført 2026-12-13:** Chrome-profilen var opptatt for nettleserautomatiseringen,
+    og computer-use fant ingen tilgjengelig nettleser. Konsekvens: verken to-faneflyten,
+    fokus eller 680 px er observert på de to flatene. Neste handling: frigjør en
+    nettleserprofil og utfør hele punktet mot demo-backend.
   - [ ] **Redigering av preferansetekst** (story 5.9, OP-16): Åpne #4127, trykk «Endre» på en
     kandidat og kontroller farger og fokusramme etter punkt 2 og 3 i «Manuell sjekkliste
     for nye flater» i [testing.md](../testing.md). Kontroller også at «Prøv igjen» står
@@ -145,46 +159,46 @@ kredittbeløp skal inn i denne filen.
     totalpoeng, bak Mette Solberg med 78,7. Prøvebasen hadde 19 Luna-tolkninger
     uten feil, 18 på opprinnelig tekstversjon og én på versjon 1.
     Farger, fokusramme og plasseringen av «Prøv igjen» gjenstår i dette delpunktet.
+    Nettlesertilgangen beskrevet under T4 hindret kontrollen 13.12. Neste handling:
+    prøv disse delene i tilgjengelig nettleser mot ekte backend.
 
     **Valg og godkjenning bestått 2026-12-13.** Vi valgte Mette i den oppdaterte
     listen og trykket «Godkjenn erstatning». Appen viste «Mette Solberg er godkjent
     for vakt #4127. Vakten er bemannet.» I prøvebasen var #4127 tildelt Mette
     med `mangler_bemanning = 0`.
-  - [ ] **Tester og bygg:** Kjør backendtestene, frontendtestene og frontendbygget
+  - [x] **Tester og bygg:** Kjør backendtestene, frontendtestene og frontendbygget
     etter README på samme versjon. Noter resultater og antall; eldre grønne
     kjøringer erstatter ikke dette.
-    Resultat: ______
+    **Bestått 2026-12-13:** Codex for Kimsk81, ren klone av appcommit
+    `e6c364e730995306d3103d7fa8b7f27b69a02ee8`, Windows PowerShell, Python 3.14.7,
+    Node 24.19.0: `pytest -q` 945 bestått, `npm run test` 52 modultester og
+    151 komponenttester bestått, `npm run build` bestått. Ingen livekall i testene.
 
 ## Andre oppgaver før innlevering
 
 Samlet her 2026-12-02 fra åpne punkter i `.logs/ragnhild/issues.md`, slik at alt gruppa
 har felles ansvar for før innlevering, står ett sted.
 
-- [ ] **Ferdigstill og sluttkontroller refleksjonsrapporten** i
-  [refleksjonsrapport.md](../emne/refleksjonsrapport.md) etter
-  [malen](../emne/refleksjonsrapport-mal.md) (forventet 3000–5000 ord).
-  Gruppetekst og alle fire personlige bidrag i §7.4 finnes nå. Fyll gruppeinformasjon,
-  dato og sluttfelt, fjern arbeidsmerknader, kontroller omfanget og før faktisk
-  ordantall. Kontroller at Bårds to refleksjonsspørsmål er besvart (§7 i
-  [PRD-tilbakemeldingen](../../_bmad-output/planning-artifacts/prds/prd-ibe160-turnusprosjekt-2026-09-26/tilbakemelding-prd.md)).
-  [Stoffgrunnlaget](../emne/refleksjonsrapport-stoffgrunnlag.md) er historisk
-  materiale fra 23.11, ikke oppdatert nåstatus; kontroller tall mot daterte bevis før bruk.
-- [x] **Beskriv samarbeidsverktøyene utenom GitHub.** Rapportens §2.2 beskriver
-  Teams-møter og Teams-chat, og at vedtak er ført i beslutningsreferatet.
+- Refleksjonsrapporten leveres separat og er utenfor denne del 1-kontrollen.
 - **Kjent kildehull, ikke gjenfunnet:** Originalpromptene fra planleggingen i
-  september mangler fortsatt. Rapportens §2.4 beskriver mangelen og skillet mot
-  memlog-/beslutningsspor. [K-05](../beslutninger/avklaringspunkter.md#143-k-05-kontroll-og-kvittering-2026-12-02)
+  september mangler fortsatt. [K-05](../beslutninger/avklaringspunkter.md#143-k-05-kontroll-og-kvittering-2026-12-02)
   er lukket som dokumentkontroll med dette forbeholdet, ikke som gjenfinning av
   originalmaterialet. Eventuelle gjenfunne originaler må kildebelegges; ikke
   rekonstruer dem som historiske sitater.
-- [ ] **Fullfør E-02 på innleveringsversjonen.** Før full commit-ID, dato og utfører
-  i [proposal-sammenligningen](../emne/e-02-proposal-sammenligning.md#sluttkontroll-ved-levering),
+- [x] **Fullfør E-02 på kontrollert appversjon.** Før full commit-ID, dato og utfører
+  i [proposal-sammenligningen](../emne/e-02-proposal-sammenligning.md),
   koble til ren-klone-/testresultatene og kontroller faktisk leverte funksjoner,
-  avgrensninger og avvik mot godkjent proposal. E-02 står åpen til dette er gjort.
-- [ ] **Skjult inntasting i Git Bash.** På Windows: åpne Git Bash og kjør linjen for
+  avgrensninger og avvik mot godkjent proposal. Sammenligningen er dokumentert
+  13.12; samlet leveringskontroll har fortsatt de åpne punktene over.
+- [x] **Skjult inntasting i Git Bash.** På Windows: åpne Git Bash og kjør linjen for
   passord fra README steg 2 (bash og zsh). Det du skriver, skal ikke vises. Linjene ble
   endret 2026-11-26 (`cc84eb4`) og er bare prøvd interaktivt i zsh på macOS. Gjelder også
   linjen for nøkkelen, som bruker samme `read -rs`.
+  **Bestått 13.12:** Codex for Kimsk81 kjørte Git for Windows' bash i en interaktiv
+  pseudoterminal. README-linjen leste en ufarlig teststreng med `IFS= read -rs`
+  uten ekko; en underprosess sammenlignet eksportert verdi med teststrengen og
+  returnerte 0. Dette prøver
+  samme skjulte `read` som nøkkellinjen, uten å bruke en nøkkel.
 
 ## Nøkkelen til sensor
 
