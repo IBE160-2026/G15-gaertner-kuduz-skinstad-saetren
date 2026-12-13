@@ -1,5 +1,8 @@
 # Åpne punkter
 
+- [ ] 2026-12-13 [Sluttkontroll av plan og avklaringer](953-2026-12-13-20-55-23-sluttkontroll-plan-og-avklaringer.md) — Samordne utdaterte statuser i sprintstatus T6, PRD, epics, arkitektur, UX, utsatt arbeid og referat med gjeldende vedtak og kontrollbevis; bevar historikken.
+- [ ] 2026-12-13 [Sluttkontroll av plan og avklaringer](953-2026-12-13-20-55-23-sluttkontroll-plan-og-avklaringer.md) — Vurder og dokumenter nøkkelhistorikk og sporede `.env`-filer nær siste innleveringscommit, og avstem eventuelle senere endringer mot E-02 og sjekklisten.
+
 - [x] 2026-12-13 [Tidsløp på godkjenningsstien](955-2026-12-13-20-30-34-tidslop-godkjenningssti.md) — Frontend-CI på nyeste LTS feilet fordi testen navigerte før første forklaringskall var sendt. Løst med eksplisitt venting, rød/grønn feilinnsprøyting og full lokal frontendtest/bygg (løst 2026-12-13).
 
 - [x] 2026-12-13 [Liveprøve ved innlevering](957-2026-12-13-17-49-00-liveprove-ved-innlevering.md) — T2: «Prøv igjen» under oppstart med ekte backend ble ikke gjenskapt. Alle fire kandidatene ventet på tolkning uten knapp. (løst 2026-12-13 med styrt venting i demoadapter, se [sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md))
