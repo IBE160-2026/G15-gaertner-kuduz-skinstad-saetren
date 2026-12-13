@@ -5,8 +5,9 @@ Arbeidsdokument for gruppen, opprettet 2026-10-12. Tiltakene er vår anvendelse 
 ## Gjeldende status 2026-12-13
 
 Appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8` er kontrollert i ren
-Windows-klone. Senere commits lagrer kontrollbevis og logg og endrer ikke appkode,
-avhengigheter eller installasjon. Demo, live KI, redigering, ny rangering og
+Windows-klone. Senere commits lagrer kontrollbevis og logg og endrer én komponenttest,
+men ikke appkode, avhengigheter eller installasjon. Testendringen er kontrollert separat
+([sesjonslogg](../../.logs/kimsk81/955-2026-12-13-20-30-34-tidslop-godkjenningssti.md)). Demo, live KI, redigering, ny rangering og
 godkjenning er observert. Full backendtest (945), frontendtest (52 + 151) og bygg
 bestod. Nøkkelmønsteret ga ingen treff, og ingen `.env` er sporet. Se
 [kontrollkvitteringen](../innlevering/sjekkliste-live-ki.md).
