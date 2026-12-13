@@ -239,6 +239,8 @@ test.each([4127, 4189])("ny sesjonskontroll på godkjenningsstien for vakt %i de
   const fullfør = forsinkFørste(fetch, forklaring(JONAS));
   render(<App />);
   await screen.findByText(t.laster);
+  // Lasteteksten vises før effekten ber om forklaringen; kallet må være sendt før navigasjon.
+  await waitFor(() => expect(kallTil(fetch, forklaring(JONAS))).toBe(1));
   await act(async () => {
     window.history.replaceState(null, "", godkjenningssti(vakt, JONAS.id));
     window.dispatchEvent(new PopStateEvent("popstate"));
