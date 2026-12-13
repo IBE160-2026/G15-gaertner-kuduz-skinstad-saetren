@@ -15,7 +15,7 @@ Fjern denne kommentaren før innlevering.
 
 **Gruppemedlemmer:**
 - Johannes W. Gaertner – ______
-- Mithad Kuduz – ______
+- Mithad Kuduz – kandidatnr. 90, Mithad.kuduz@himolde.no
 - Kim O. Skinstad – ______
 - Ragnhild Sætren – ______
 
