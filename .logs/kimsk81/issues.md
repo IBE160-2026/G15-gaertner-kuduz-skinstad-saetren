@@ -1,5 +1,7 @@
 # Åpne punkter
 
+- [ ] 2026-12-13 [Liveprøve ved innlevering](957-2026-12-13-17-49-00-liveprove-ved-innlevering.md) — T2: «Prøv igjen» under oppstart med ekte backend ble ikke gjenskapt. Alle fire kandidatene ventet på tolkning uten knapp. Delkontrollen i innleveringssjekklisten står åpen.
+
 **Gruppeavklaringer 2026-12-04:** Kim O. Skinstad bekreftet på vegne av gruppa at
 eksakte versjonslåser videreføres (AV-23), og at dagens begrensede behovsbevis er
 tilstrekkelig for prototypen (AV-24). Begge punktene er lukket nedenfor og i
