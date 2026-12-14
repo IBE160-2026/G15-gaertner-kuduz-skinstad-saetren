@@ -56,3 +56,28 @@ erstattere? Og stemmer det med planen at bare to vakter mangler bemanning?
   ikke av testdataene.
 - Det står ikke uttrykkelig i noe ikke-mål at registrering av fravær eller markering av
   vakt som ubemannet er utenfor v1. Vurder én setning i README eller PRD §5 før fristen.
+
+## 2026-12-14 kl. 21:16 — johagartnerHimolde
+
+### Oppgave
+Johannes ba om de to README-endringene. Han presiserte at gruppa allerede har avklart at
+registrering av fravær er utenfor v1 (OP-01). Det sto bare ikke tydelig nok.
+
+### Plan
+- Presiser omfanget øverst i «Slik bruker du appen».
+- Si at datafeil ikke kan vises med testdataene og er dekket av tester (P-08).
+
+### Resultat
+- `README.md`, innledningen til «Slik bruker du appen»: sykemeldingene er lagt inn i
+  testdataene. Appen kan ikke registrere fravær eller gjøre en bemannet vakt ledig, fordi
+  v1 ikke har noen fraværsmodell (OP-01). Bare vakter som mangler bemanning, kan velges.
+- `README.md`, avsnittet om manglende turnusgrunnlag: ingen av de to vaktene gir
+  meldingen, så den vises ikke når man prøver appen. Den er dekket av automatiske tester
+  (P-08), med lenke til `docs/testing.md`.
+- Påstandene er kontrollert mot story 1.6 (bemannet vakt gir 404 og har ingen knapp),
+  mot `MANGLER_BEMANNING` i `testdata.py` (begge vaktene har grunnen «sykemeldt») og mot
+  P-08 i `docs/testing.md`.
+- README-endringen var ikke committet da dette ble skrevet.
+
+### Åpne punkter
+Ingen.
