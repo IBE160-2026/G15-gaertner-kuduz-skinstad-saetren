@@ -60,7 +60,7 @@ Et grunnprinsipp var at KI aldri skal beregne harde regler, arbeidstid eller kos
 
 Hva vi gjorde: Vi fulgte BMAD-rekkefølgen produktbrief, PRD, UX, arkitektur og epics og stories. Et endringsforslag 14.10 la til demo-modus, en nøkkel til sensor og to nye stories. KI-modellen i produktet ble valgt etter fire tester 15.–16.10: Haiku alene, sammenligning med Luna og Gemma, beslutningstest av Haiku mot Luna og robusthetstest av Luna. Forsøkene med Mistral ble stoppet av kvotegrensen. Beslutningskriteriene var bestemt før de respektive kjøringene. Faglærers tilbakemelding på PRD-en 12.11 ble innarbeidet.
 
-Hvordan vi brukte KI: Brief, PRD, UX og arkitektur ble laget i samtaler med en BMAD-agent. KI stilte spørsmål og foreslo løsninger, mens vi diskuterte og tok valgene. Slik måtte vi ta stilling til ting vi kanskje ikke ville tenkt på selv, og flere beslutninger ble endret etter hvert som forståelsen økte. Beslutningsspor finnes i dokumentene og loggene, og for epics og stories også i PR-en. Originalpromptene fra september mangler. Rutinen fra 23.09 gjaldt KI-generert kode, og fra 15.10 har vi mer systematiske KI-logger. Kontrollen i K-05 den 02.12 viste likevel forkortede instruksjoner og andre hull. Nå når vi skriver rapporten, merker vi at manglene gjør det vanskeligere å se hvordan vi kom fram til valgene, og hva KI bidro med.
+Hvordan vi brukte KI: Brief, PRD, UX og arkitektur ble laget i samtaler med en BMAD-agent. KI stilte spørsmål og foreslo løsninger, mens vi diskuterte og tok valgene. Slik måtte vi ta stilling til ting vi kanskje ikke ville tenkt på selv, og flere beslutninger ble endret etter hvert som forståelsen økte. Beslutningsspor finnes i dokumentene og loggene, og for epics og stories også i PR-en. Rutinen fra 23.09 gjaldt KI-generert kode, og fra 15.10 har vi mer systematiske KI-logger. Beslutningene er dokumentert, men promptene fra september mangler, så det er vanskeligere å se hvordan vi kom fram til valgene og hva KI bidro med.
 
 **Fase 2: Utvikling (19.10 – desember)**
 
@@ -310,4 +310,4 @@ BMAD legger opp til mye dokumentasjon, og når KI oppdaterer dokumentene etter h
 
 - [Testresultater 29.11.2026: KI-logg for T4 og PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/blob/483021374b1b3789385a4605febe2d71f746bf53/docs/ki-logg/2026-11-29-retro-5-t4.md)
 
-**Ordantall:** 5005 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
+**Ordantall:** 4989 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
