@@ -293,21 +293,3 @@ Ga en håndregning et annet svar enn skriptet, ville vi kontrollert utregningene
 Vi har vært mer opptatt av om innholdet var riktig, enn av om det hørte hjemme i dokumentet. Kravet om at taket på Ulempepoeng skal være konfigurerbart, kom med en teknisk løsning: en navngitt parameter i domenekjernen, ikke en miljøvariabel. Det godtok vi, selv om det hørte hjemme i arkitekturen. Henvisninger til skript og konkrete testdata burde stått i testplanen.
 
 BMAD legger opp til mye dokumentasjon, og når KI oppdaterer dokumentene etter hver beslutning, er det lett å miste oversikten. Vi har ikke vært kritiske nok til hvor KI plasserer informasjonen, eller hvor detaljert den er. PRD-en vokste til og med fra rundt 6 500 til 7 300 ord etter at vi rettet den etter tilbakemeldingen. Neste gang ville vi vært bevisste på formålet med hvert dokument, gitt KI tydeligere føringer for hva som skal stå hvor, og satt av tid til å rydde i stedet for å bare legge til.
-
-## 8. Vedlegg
-
-- [GitHub-repo: G15 – Turnushjelperen](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren)
-
-- [Planleggingsdokumenter](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/tree/main/_bmad-output/planning-artifacts)
-
-- [KI-logger](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/tree/main/docs/ki-logg)
-
-- [Beslutningsreferat](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/blob/main/docs/beslutninger/avklaringspunkter.md)
-
-- [Historisk grunnlag: sprintstatus og KI-loggmappe per 30.11.2026 (commit 4830213)](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/tree/483021374b1b3789385a4605febe2d71f746bf53)
-
-- [PR-grunnlag: merget før 01.12.2026; metadata og review-tidspunkt kontrollert 13.12.2026](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/pulls?q=is%3Apr+is%3Amerged+merged%3A%3C2026-12-01)
-
-- [Testresultater 29.11.2026: KI-logg for T4 og PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/blob/483021374b1b3789385a4605febe2d71f746bf53/docs/ki-logg/2026-11-29-retro-5-t4.md)
-
-**Ordantall:** 4995 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
