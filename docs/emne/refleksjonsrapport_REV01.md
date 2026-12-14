@@ -14,7 +14,7 @@
 
 - Ragnhild Sætren – kandidatnr. 106, Ragnhild.saetren@himolde.no
 
-**Dato:** ______
+**Dato:** 14.12.2026
 
 ## 2. Utviklingsprosessen
 
@@ -236,7 +236,7 @@ Vi tror utvikling i større grad vil handle om å styre KI-agenter. Da blir det 
 
 ### 7.4 Personlig refleksjon (individuelt)
 
-**Johannes W. Gaertner:**
+**Johannes W. Gärtner:**
 
 Jeg tar med meg mange lærdommer fra emnet. Her trekker jeg fram tre.
 
