@@ -1,7 +1,7 @@
 # Stoffgrunnlag for refleksjonsrapporten
 
 Dette er ikke refleksjonsrapporten. Dokumentet samler fakta, eksempler og kilder fra
-repoet, ordnet etter seksjonene i [malen](refleksjonsrapport-mal.md), slik at gruppa kan
+repoet, ordnet etter seksjonene i den tidligere rapportmalen, slik at gruppa kan
 skrive rapporten selv. Refleksjonene, vurderingene og meningene skal komme fra gruppa.
 
 - Refleksjonsrapporten teller 30 % av karakteren, og del 1 (repoet) teller 70 %
