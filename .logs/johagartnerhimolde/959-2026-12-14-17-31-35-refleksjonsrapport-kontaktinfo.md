@@ -68,6 +68,14 @@ refleksjonsrapporten.
   agenten kan selv lese nøkkelen, AGENTS.md forbyr å lese `.env` (`4623dee`), CI får aldri
   nøkkelen (`89cfee4`), og regelen er en instruks, ikke en teknisk sperre (kontrollert i
   `.claude/settings.json`). Committet i `bf1317d`. Ordtallet er nå 4 988 (+23).
+- §6.3: Johannes spurte om å spisse avsnittet mot teorien om kontekstvindu og tenkeinnsats.
+  Claude fant støtte for kontekstvinduet (handoff-notatet 14.11, T8 i retroen for epic 5),
+  men ingen dokumentert begrunnelse for at resonnering er slått av for Luna, og ingen
+  målinger av tenkeinnsats. Johannes valgte å la avsnittet stå på grunn av ordgrensen.
+- §7.1 er vurdert mot originalen. Punkt 4 om «det først ulagrede beregningsskriptet» er
+  omformulert, slik at skriptet bak taket på 300 Ulempepoeng er navngitt som i originalen.
+  Punkt 5 om fagkunnskap sier nå hva den gjorde mulig, ikke bare at den «var nyttig».
+  Punkt 1–3 står uendret. Committet i `e94c1ec`. Ordtallet er nå 4 995 (+7).
 
 ### Åpne punkter
 Ingen. Gruppa samordner den siste gjennomgangen av rapporten i chat i kveld 14.12, så det
