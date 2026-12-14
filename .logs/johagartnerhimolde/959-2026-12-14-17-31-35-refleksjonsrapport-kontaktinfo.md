@@ -22,11 +22,14 @@ refleksjonsrapporten.
   - Kim O. Skinstad – kandidatnr. 81, kim.o.skinstad@himolde.no
   - Ragnhild Sætren – kandidatnr. 106, Ragnhild.saetren@himolde.no (oppgitt av Johannes;
     originalen hadde ingen info om henne)
-- Datoen står fortsatt tom. Originalen `refleksjonsrapport.md` er ikke
-  endret og har bare Mithads info. Rapportendringen er committet sammen med denne loggen og pushet.
+- Originalen `refleksjonsrapport.md` er ikke endret og har bare Mithads info. Rapporten er
+  committet i `6ff982c` og pushet.
+- Gjennomgang av REV01 med Johannes. Funn: navnet var stavet ulikt i §1 og §7.4,
+  §7.4 er omformulert av Kim, ordtallet ligger på grensen (oppgitt 5 005, malen sier
+  3 000–5 000), datoen manglet, og tallene er fra 29.–30.11. Johannes står for
+  formuleringene i §7.4 og tok ordtallet og tallgrunnlaget til etterretning.
+- Overskriften i §7.4 er endret til «Johannes W. Gärtner», og datoen er satt til 14.12.2026.
 
 ### Åpne punkter
-- Les og godkjenn den omskrevne §7.4 i `refleksjonsrapport_REV01.md`. Den er kortere og
-  omformulert, for eksempel er «de ser bare delen de arbeider med» blitt «de kunne likevel
-  overse sammenhengen mellom delene». Avklar i gruppa at REV01 er versjonen som leveres, og
-  fyll inn datoen.
+- Avklar i gruppa at `refleksjonsrapport_REV01.md` er versjonen som leveres i Wiseflow.
+  Originalen har ikke kontaktinfo for Johannes, Kim og Ragnhild. (§7.4 og datoen er løst.)
