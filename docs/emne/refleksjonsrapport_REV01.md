@@ -182,7 +182,7 @@ Ansatte og turnusdata i appen er fiktive. Utviklingsagentene kunne likevel lese 
 
 Ut fra Ragnhilds erfaring som ressursplanlegger ser vi utfordringer med å la KI tolke preferansetekster. Ansatte kan skrive personlig og sensitiv informasjon i fritekstfeltet, og selv om navnene ikke sendes til KI, har vi ingen kontroll over hva som skrives der. Med reelle ansatte måtte dette vært grundig vurdert, sammen med hvordan KI-leverandøren behandler og lagrer det vi sender, og hvor lite som kan deles.
 
-Filer fra nettleserverktøyet KI-agenten brukte, havnet ved en feil i repoet. De inneholdt ingen hemmeligheter, ble fjernet, og mappen ble satt på listen over filer Git ignorerer. Man må altså følge med på hvilke filer KI legger inn. API-nøkler lagres ikke i koden, og ingen nøkler leveres. Sensor lager sin egen etter faglærers krav, og README beskriver hvilken som trengs.
+Filer fra nettleserverktøyet KI-agenten brukte, havnet ved en feil i repoet. De inneholdt ingen hemmeligheter, ble fjernet, og mappen ble satt på listen over filer Git ignorerer. Man må altså følge med på hvilke filer KI legger inn. Det gjelder også API-nøkkelen. En KI-agent med tilgang til repoet kan lese en nøkkel og få den inn i en logg eller commit. Agentinstruksene sier derfor at agenten aldri skal lese `.env`, og CI får aldri nøkkelen. Regelen er en instruks, ikke en teknisk sperre.
 
 ## 6. Teknologiske implikasjoner
 
@@ -310,4 +310,4 @@ BMAD legger opp til mye dokumentasjon, og når KI oppdaterer dokumentene etter h
 
 - [Testresultater 29.11.2026: KI-logg for T4 og PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/blob/483021374b1b3789385a4605febe2d71f746bf53/docs/ki-logg/2026-11-29-retro-5-t4.md)
 
-**Ordantall:** 4965 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
+**Ordantall:** 4988 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
