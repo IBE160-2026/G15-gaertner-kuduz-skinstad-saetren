@@ -168,7 +168,7 @@ I appen skal brukeren kunne skille KI-forklaringer fra informasjon fra regelmoto
 
 Hvordan KI påvirker læringen, avhenger av hva man kan fra før. De av oss uten programmeringsbakgrunn har ikke lært å programmere, men hva som kreves for å lage en applikasjon: hvordan frontend, backend og database henger sammen, og hvordan utviklingen går fra kravspesifikasjon til implementering, testing og kvalitetssikring.
 
-Programmeringen er ferdigheten man risikerer å ikke utvikle. Vi hadde nok lært mer av å skrive koden selv, men det var ikke målet, og uten KI hadde det tekniske stoppet noen av oss før vi kom i gang. Det er lett å la KI gjøre ting uten å sette seg inn i dem, særlig med en frist. Vi har derfor bedt om forklaringer, særlig før beslutninger og godkjenning. Man trenger ikke forstå hver kodelinje, men hva koden skal gjøre, og hvordan man kontrollerer at den fungerer.
+Programmeringen er ferdigheten vi risikerer å ikke utvikle, og vi ville trengt KI også for å videreutvikle appen med fornuftig fremdrift. Samtidig gjorde KI det mulig for alle å komme i gang. Det er lett å la KI gjøre ting uten å sette seg inn i dem, særlig med en frist. Vi har forsøkt å balansere dette ved å be om forklaringer før beslutninger og godkjenning.
 
 ### 5.4 Arbeidsmarkedet
 
@@ -310,4 +310,4 @@ BMAD legger opp til mye dokumentasjon, og når KI oppdaterer dokumentene etter h
 
 - [Testresultater 29.11.2026: KI-logg for T4 og PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/blob/483021374b1b3789385a4605febe2d71f746bf53/docs/ki-logg/2026-11-29-retro-5-t4.md)
 
-**Ordantall:** 4985 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
+**Ordantall:** 4965 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
