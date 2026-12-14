@@ -1,7 +1,7 @@
 # Åpne punkter
 
 - [x] 2026-12-13 [Sluttkontroll av plan og avklaringer](953-2026-12-13-20-55-23-sluttkontroll-plan-og-avklaringer.md) — Samordne utdaterte statuser i sprintstatus T6, PRD, epics, arkitektur, UX, utsatt arbeid og referat med gjeldende vedtak og kontrollbevis; bevar historikken. (løst 2026-12-13)
-- [ ] 2026-12-13 [Sluttkontroll av plan og avklaringer](953-2026-12-13-20-55-23-sluttkontroll-plan-og-avklaringer.md) — Gjenta og dokumenter kontroll av nøkkelhistorikk og sporede `.env`-filer nær siste innleveringscommit, og avstem eventuelle senere endringer mot E-02 og sjekklisten.
+- [x] 2026-12-13 [Sluttkontroll av plan og avklaringer](953-2026-12-13-20-55-23-sluttkontroll-plan-og-avklaringer.md) — Gjenta og dokumenter kontroll av nøkkelhistorikk og sporede `.env`-filer nær siste innleveringscommit, og avstem eventuelle senere endringer mot E-02 og sjekklisten. (løst 2026-12-14 på `076b95975f3eca70c64a21d599986a11bd916ce5`, se [sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md); senere endringer må vurderes ved behov)
 
 - [x] 2026-12-13 [Tidsløp på godkjenningsstien](955-2026-12-13-20-30-34-tidslop-godkjenningssti.md) — Frontend-CI på nyeste LTS feilet fordi testen navigerte før første forklaringskall var sendt. Løst med eksplisitt venting, rød/grønn feilinnsprøyting og full lokal frontendtest/bygg (løst 2026-12-13).
 
