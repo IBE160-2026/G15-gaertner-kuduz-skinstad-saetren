@@ -248,7 +248,7 @@ i roten, PRD, UX, arkitektur og epics under `_bmad-output/planning-artifacts/`.
 - I Windows PowerShell med standardpolicyen stoppes `npm` med `UnauthorizedAccess`
   («running scripts is disabled»), fordi `npm` der er skriptet `npm.ps1`. Bruk
   `npm.cmd install` og `npm.cmd run dev`. Funnet av Johannes 2026-11-07 ved den
-  manuelle testen av story 1.3. Det gjelder trolig flere i gruppa. README-steg 4 sier
+  manuelle testen av story 1.3. Det gjelder trolig flere i gruppa. README-steg 5 sier
   det samme.
 - `bmad-build` kompilerer `epic-<N>-context.md` på nytt når en fil i planverket er
   nyere. Den nye filen kan miste bindende detaljer: `dca2c3f` mistet rundt 15, blant

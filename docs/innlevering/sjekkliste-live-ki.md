@@ -35,7 +35,7 @@ og angir hvilken versjon som er kontrollert. Siste commit før fristen er ennå 
 kontrollen nær fristen er dokumentert ovenfor, og senere endringer må vurderes.
 Resultatene nedenfor angir nøyaktig hva som er prøvd og hva som gjenstår.
 
-Sensor følger [README: KI: demo-modus eller live](../../README.md#ki-demo-modus-eller-live).
+Sensor følger [README: steg 3, Legg inn API-nøkkel (valgfritt)](../../README.md#3-legg-inn-api-nøkkel-valgfritt).
 Nøkkelen settes i terminalen (AV-20); backend leser ikke `.env`.
 
 Det er ingen innsending av prosjektet. Faglærer har tilgang til repoet og henter hele

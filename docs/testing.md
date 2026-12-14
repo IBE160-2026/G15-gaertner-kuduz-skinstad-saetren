@@ -217,7 +217,7 @@ Automatisk dekkede flyter trenger ikke samme manuelle kontroll (OP-16, alternati
 
 «Manual checks» i nye spesifikasjoner tar med relevante punkter herfra og eventuelle
 målrettede kontroller av flyter som ennå ikke har komponenttest. Kontrollen gjøres i
-nettleseren mot ekte backend med testdata (README steg 2–4), før PR.
+nettleseren mot ekte backend med testdata (README steg 2–5), før PR.
 Egne akseptkriterier i storyen kontrolleres i tillegg. For story 4.6 gjelder blant
 annet synlig kandidatidentitet ved vannrett rulling i rangeringstabellen, bevaring av
 valgt vakt, åpne begrunnelser og valgt kandidat ved vindusendring, og skjermbilder ved

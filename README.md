@@ -28,7 +28,7 @@ Alle data er fiktive, og de fire reglene er ingen garanti for full juridisk ette
 - Node.js 22.12 eller nyere
 - Ingen API-nøkkel er nødvendig. Uten nøkkel kjører appen i demo-modus med ferdiglagde
   KI-svar. For live KI trengs én egen nøkkel fra OpenRouter (se
-  [KI: demo-modus eller live](#ki-demo-modus-eller-live)). Gruppa leverer ingen nøkkel.
+  [steg 3](#3-legg-inn-api-nøkkel-valgfritt)). Gruppa leverer ingen nøkkel.
 
 Appen er testet på Windows og macOS, og testene kjøres på Linux i CI. Kommandoene under
 er for Windows PowerShell. På macOS og Linux bytter du `.venv\Scripts\python` med
@@ -96,7 +96,36 @@ Siste linje i utskriften viser passordet. Noter det: neste kjøring lager et nyt
 Innloggingskortet viser hvilken variant som gjelder, men aldri passordet: «Personlig
 passord» eller «Testpassord». Står det «Ingen bruker», er steg 2 ikke kjørt.
 
-### 3. Start backend
+### 3. Legg inn API-nøkkel (valgfritt)
+
+Live KI krever bare én nøkkel: en API-nøkkel fra
+[OpenRouter](https://openrouter.ai), som begynner med `sk-or-v1-`. Andre nøkler trengs
+ikke. Nøkkelen som signerer innloggingen, lager backend selv ved oppstart.
+
+1. Opprett en konto på openrouter.ai, kjøp kreditt og lag en API-nøkkel. Sett gjerne
+   en kredittgrense på nøkkelen.
+2. Det koster lite. Første oppstart etter at testdataene er lastet gjør 19 kall, og
+   hver forklaring som åpnes gjør omtrent ett kall. 218 kall til samme modell kostet
+   til sammen USD 0,021 i gruppas test
+   ([KI-logg](docs/ki-logg/2026-10-16-robusthet-luna.md)).
+3. Nye OpenRouter-kontoer kan ha en grense på 20 kall i minuttet. Backend venter selv
+   når grensen er nådd, så tolkningen ved oppstart kan ta litt lenger tid.
+
+Sett nøkkelen i samme terminal som du starter backend fra. Backend leser ikke `.env`.
+
+Windows (PowerShell):
+
+```powershell
+$env:OPENROUTER_API_KEY = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'OpenRouter-nøkkel')).Password
+```
+
+macOS og Linux (bash/zsh):
+
+```bash
+printf 'OpenRouter-nøkkel: '; IFS= read -rs OPENROUTER_API_KEY && export OPENROUTER_API_KEY; echo
+```
+
+### 4. Start backend
 
 Fra `backend/`:
 
@@ -107,7 +136,18 @@ Fra `backend/`:
 Uten API-nøkkel skriver backend `Preferansetolkning kjører i demo-modus: OPENROUTER_API_KEY er ikke satt.`
 Det er forventet. Helsesjekken svarer på http://127.0.0.1:8000/api/helse.
 
-### 4. Start frontend
+Modellen er `openai/gpt-6-luna`. Ved oppstart tolker backend i bakgrunnen bare de
+preferansetekstene som mangler en gyldig lagret tolkning. Rett etter
+[steg 2](#2-last-testdata-og-velg-passord) gjelder det alle 19, altså 19 betalte kall
+på 1–2 minutter. Senere oppstarter gjenbruker lagrede tolkninger, også de fra
+demo-modus, og gjør bare kall for tekster som er endret eller feilet. Vil du se
+tolkningen live, kjører du steg 2 på nytt før du starter backend. Fremdriften vises i
+terminalen, og appen kan brukes imens. Live er aktiv når forklaringene merkes
+«KI-generert · openai/gpt-6-luna», appbaren ikke viser «Demo-modus», og terminalen ikke
+skriver demo-linjen fra steg 4. Står det «Demo-modus» likevel, eller viser forklaringene
+reservetekst, se [Feilsøking](#feilsøking).
+
+### 5. Start frontend
 
 Fra `frontend/`, i en ny terminal:
 
@@ -167,45 +207,6 @@ tolkninger som er lagret.
   ([`demoinnhold.json`](backend/adaptere/ki/demoinnhold.json)). Forklaringene finnes for
   de fire kandidatene på #4127 og merkes «Forhåndsgenerert KI-forklaring». Endres
   tallene, vises en tekst satt sammen av kode i stedet, og den merkes slik.
-- **Live mot OpenRouter.** Live KI krever bare én nøkkel: en API-nøkkel fra
-  [OpenRouter](https://openrouter.ai), som begynner med `sk-or-v1-`. Andre nøkler trengs
-  ikke. Nøkkelen som signerer innloggingen, lager backend selv ved oppstart.
-
-  1. Opprett en konto på openrouter.ai, kjøp kreditt og lag en API-nøkkel. Sett gjerne
-     en kredittgrense på nøkkelen.
-  2. Det koster lite. Første oppstart etter at testdataene er lastet gjør 19 kall, og
-     hver forklaring som åpnes gjør omtrent ett kall. 218 kall til samme modell kostet
-     til sammen USD 0,021 i gruppas test
-     ([KI-logg](docs/ki-logg/2026-10-16-robusthet-luna.md)).
-  3. Nye OpenRouter-kontoer kan ha en grense på 20 kall i minuttet. Backend venter selv
-     når grensen er nådd, så tolkningen ved oppstart kan ta litt lenger tid.
-
-  Sett nøkkelen i samme terminal som du starter backend fra. Backend leser ikke `.env`.
-
-  Windows (PowerShell):
-
-  ```powershell
-  $env:OPENROUTER_API_KEY = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'OpenRouter-nøkkel')).Password
-  .venv\Scripts\python -m uvicorn adaptere.api.main:app
-  ```
-
-  macOS og Linux (bash/zsh):
-
-  ```bash
-  printf 'OpenRouter-nøkkel: '; IFS= read -rs OPENROUTER_API_KEY && export OPENROUTER_API_KEY; echo
-  .venv/bin/python -m uvicorn adaptere.api.main:app
-  ```
-
-  Modellen er `openai/gpt-6-luna`. Ved oppstart tolker backend i bakgrunnen bare de
-  preferansetekstene som mangler en gyldig lagret tolkning. Rett etter
-  [steg 2](#2-last-testdata-og-velg-passord) gjelder det alle 19, altså 19 betalte kall
-  på 1–2 minutter. Senere oppstarter gjenbruker lagrede tolkninger, også de fra
-  demo-modus, og gjør bare kall for tekster som er endret eller feilet. Vil du se
-  tolkningen live, kjører du steg 2 på nytt før du starter backend. Fremdriften vises i
-  terminalen, og appen kan brukes imens. Live er aktiv når forklaringene merkes
-  «KI-generert · openai/gpt-6-luna», appbaren ikke viser «Demo-modus», og terminalen ikke
-  skriver demo-linjen fra steg 3. Står det «Demo-modus» likevel, eller viser forklaringene
-  reservetekst, se [Feilsøking](#feilsøking).
 
 Feilhåndtering, nye forsøk og flere detaljer står i
 [teknisk referanse](docs/teknisk-referanse.md#ki-integrasjonen).
@@ -258,7 +259,7 @@ kontrolleres manuelt og hvorfor, står i [docs/testing.md](docs/testing.md).
   mangler rotsertifikater. Start backend med
   `SSL_CERT_FILE=/etc/ssl/cert.pem .venv/bin/python -m uvicorn adaptere.api.main:app`.
 - **«Demo-modus» i appbaren selv om du har satt nøkkelen:** Backend fant ikke nøkkelen,
-  og terminalen skriver demo-linjen fra steg 3. En nøkkel i `.env` eller i en annen
+  og terminalen skriver demo-linjen fra steg 4. En nøkkel i `.env` eller i en annen
   terminal brukes ikke. Stopp backend med Ctrl+C, sett nøkkelen og start backend på nytt
   i samme terminal.
 - **Live KI: forklaringene er reservetekst og preferansene «kunne ikke tolkes» (`4xx`):**
