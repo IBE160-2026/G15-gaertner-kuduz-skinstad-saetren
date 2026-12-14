@@ -128,11 +128,11 @@ Derfor har appen egne mekanismer mot KI-feil. Forklaringene faktakontrolleres mo
 
 KI var nyttig allerede i planleggingen. Spørsmålene og forslagene hjalp oss med å konkretisere behov, avgrense løsningen og avdekke spørsmål vi måtte ta stilling til, og ga dem av oss med lite programmeringserfaring en vei inn i utviklingen. Planverket ble så grunnlaget for instruksjonene til KI-agentene og for kontrollen av resultatene.
 
-**Effektivitet og produktivitet:** Ved skjæringsdatoen 30.11.2026 sto alle 30 stories som ferdige, og 43 PR-er var merget. Enkelte innleveringsoppgaver gjensto fortsatt. De dokumenterte kjøringene 29.11 ga 945 backendtester, 52 modultester og 147 komponenttester, til sammen 1 144 beståtte tester. KI har spart oss for mye tid i programmering, planlegging, dokumentasjon, testing og feilsøking, og alle har kunnet bidra aktivt.
+**Effektivitet og produktivitet:** KI gjorde det mulig for fire personer med begrenset programmeringserfaring å levere alle 30 stories på omtrent seks uker. KI sparte oss mye tid i programmering, planlegging, testing og feilsøking, men en del av gevinsten gikk med til gjennomgang og dokumentasjon.
 
 **Læring og forståelse:** Vi har fått forklaringer tilpasset eget nivå, noe som var særlig nyttig fordi vi har ulik teknisk kompetanse.
 
-**Kvalitet på koden:** At én agent implementerer og andre går gjennom, har fungert godt. Gjennomgangsagentene fant flere ganger feil implementeringsagenten hadde oversett. I innloggingen ga gjennomgangen 25 funn, og 13 ble rettet. KI gjorde det også mulig å teste grundig på kort tid, blant annet med mutasjonstesting av selve testene.
+**Kvalitet på koden:** At én agent implementerer og andre går gjennom, har fungert godt. Gjennomgangsagentene fant flere ganger feil implementeringsagenten hadde oversett. I innloggingen ga gjennomgangen 25 funn, og 13 ble rettet. KI gjorde det også mulig å teste grundig på kort tid, blant annet med mutasjonstesting av selve testene. Over 1 100 tester sier likevel mer om omfang enn om kvalitet; det er mutasjonene som viser at testene fanger feil.
 
 ### 4.2 Begrensninger og ulemper
 
@@ -310,4 +310,4 @@ BMAD legger opp til mye dokumentasjon, og når KI oppdaterer dokumentene etter h
 
 - [Testresultater 29.11.2026: KI-logg for T4 og PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/blob/483021374b1b3789385a4605febe2d71f746bf53/docs/ki-logg/2026-11-29-retro-5-t4.md)
 
-**Ordantall:** 4974 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
+**Ordantall:** 4980 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
