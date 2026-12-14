@@ -37,9 +37,9 @@ refleksjonsrapporten.
   KI bidro med.» Ingen konkret episode der beslutningsgrunnlag ikke ble funnet, er
   dokumentert. Påstanden er Ragnhilds erfaring. Ordtallet er justert fra 5 005 til 4 989
   (−16 ord, telt med mellomrom som skille).
+- Setningen «Beslutningsspor finnes i dokumentene og loggene …» er fjernet fordi den
+  overlappet med den nye setningen. Ordtallet er nå 4 974 (−15).
 
 ### Åpne punkter
-- Avklar i gruppa at `refleksjonsrapport_REV01.md` er versjonen som leveres i Wiseflow.
-  Originalen har ikke kontaktinfo for Johannes, Kim og Ragnhild. (§7.4 og datoen er løst.)
-- Be Kim og Ragnhild bekrefte den endrede formuleringen i §2.4 fase 1. Påstanden er
-  Ragnhilds erfaring, og teksten er Kims revisjon.
+Ingen. Gruppa samordner den siste gjennomgangen av rapporten i chat i kveld 14.12, så det
+trengs ingen egne punkter for gjennomlesing eller for valget av versjon (Johannes).
