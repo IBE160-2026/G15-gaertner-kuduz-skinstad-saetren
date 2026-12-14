@@ -54,6 +54,13 @@ refleksjonsrapporten.
   §6.3 og §7.5. Løsningen ble å snu poenget fra tap til gjenbruk: «Tiden vi sparte, brukte vi
   blant annet på gjennomgang og dokumentasjon, som styrket kvaliteten og sporbarheten.»
   Ordtallet er nå 4 985 (+5).
+- §5.3, siste avsnitt, er vurdert kritisk fra sensors ståsted. Teksten kommer fra Ragnhild
+  (`0b31635`) og er strammet inn i REV01. Funn: «Man trenger ikke forstå hver kodelinje»
+  motsier Mithads §7.4. «Vi har derfor bedt om forklaringer» får det til å se ut som
+  risikoen var håndtert. Spørsmålet i malen om fremtidig kompetanse var ikke besvart. «det
+  var ikke målet» kunne virke avvisende. Merknaden i originalen om læringen til dem med
+  programmeringsbakgrunn ble aldri fulgt opp. Etter to forslag fra Claude skrev Johannes
+  sin egen versjon, som er lagt inn uendret. Ordtallet er nå 4 965 (−20).
 
 ### Åpne punkter
 Ingen. Gruppa samordner den siste gjennomgangen av rapporten i chat i kveld 14.12, så det
