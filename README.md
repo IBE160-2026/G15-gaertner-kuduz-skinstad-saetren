@@ -208,6 +208,8 @@ tolkninger som er lagret.
 
 ![Avveiningen for Jonas Bakke på vakt #4127, med lenken «Tilbake til vaktoversikten» øverst: tekst om at de harde reglene er oppfylt, og hvordan vaktkostnad, timebelastning, ulempebelastning og preferanse trekker totalscoren opp eller ned. Nederst står «Forhåndsgenerert KI-forklaring · openai/gpt-6-luna».](docs/figurer/avveining-4127.png)
 
+- **Live (med nøkkel).** Settes opp i steg 3 og 4 under «Kom i gang». Forklaringene
+  merkes «KI-generert · openai/gpt-6-luna», og appbaren viser ikke «Demo-modus».
 - **Demo-modus (standard uten nøkkel).** Appbaren viser «Demo-modus». Svarene er
   laget på forhånd med samme modell og prompt som live
   ([`demoinnhold.json`](backend/adaptere/ki/demoinnhold.json)). Forklaringene finnes for

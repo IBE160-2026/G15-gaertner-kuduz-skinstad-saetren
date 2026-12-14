@@ -24,7 +24,8 @@ at utelukkede aldri når KI-laget, rader som vises før forklaringene er ferdige
 demo-modus uten API-nøkkel, sensoroppsett for live KI (5.8: README og
 `docs/innlevering/sjekkliste-live-ki.md`; ingen nøkkel leveres, sensor lager sin egen
 OpenRouter-nøkkel etter README (faglærer 2026-12-09, AV-21 bortfalt), og
-innleveringsoppgavene gjenstår) og redigering av preferansetekst (5.9, P-10B).
+prøven fra ren klone og nøkkelsjekken er gjort 13.–14.12 etter sjekklisten) og
+redigering av preferansetekst (5.9, P-10B).
 Domenekjernen i
 `backend/domene/` har regelmotoren med alle fire harde regler (kompetanse-minstekrav,
 kolliderende vakt, 11-timersregelen og 35-timersregelen), timer i perioden,
