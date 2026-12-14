@@ -214,9 +214,9 @@ Vi tror utvikling i større grad vil handle om å styre KI-agenter. Da blir det 
 
 - Mutasjonene ga oss en konkret måte å undersøke om testene fanget feilene de skulle fange.
 
-- Manglende septemberprompter og det først ulagrede beregningsskriptet viste verdien av å bevare beslutningsgrunnlaget mens vi arbeidet.
+- Promptene fra september og skriptet bak taket på 300 Ulempepoeng ble ikke lagret i tide. Beslutningsgrunnlaget må bevares mens man arbeider.
 
-- Fagkunnskap og forståelse av brukeren var nyttig også uten programmeringsbakgrunn.
+- Fagkunnskap og forståelse av brukeren gjorde det mulig å bidra uten programmeringsbakgrunn.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
@@ -310,4 +310,4 @@ BMAD legger opp til mye dokumentasjon, og når KI oppdaterer dokumentene etter h
 
 - [Testresultater 29.11.2026: KI-logg for T4 og PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/blob/483021374b1b3789385a4605febe2d71f746bf53/docs/ki-logg/2026-11-29-retro-5-t4.md)
 
-**Ordantall:** 4988 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
+**Ordantall:** 4995 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
