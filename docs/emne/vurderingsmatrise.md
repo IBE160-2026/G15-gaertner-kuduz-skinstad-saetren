@@ -8,6 +8,24 @@ Arbeidsdokument for gruppen, opprettet 2026-10-12. Tiltakene er vår anvendelse 
 og vurderingen av senere endringer mot [E-02](e-02-proposal-sammenligning.md) er
 dokumentert på commit `076b95975f3eca70c64a21d599986a11bd916ce5`.
 
+**Oppfølging 2026-12-14, kveld:** Etter `076b959` er appkode, avhengigheter og CI
+uendret. README er endret fire ganger. `12f7dad` flytter API-nøkkelen til steg 3, før
+backend startes, og endrer dermed installasjonsstegene. Etter kriteriene i
+[E-02](e-02-proposal-sammenligning.md) krever det en ny kontroll. Kim prøvde README fra en
+lokal ren kopi av `ca5a0d1`, som har med `12f7dad`. Prøven ble gjort på Windows med demo
+og live KI og med tilfeldig passord. 945 backendtester, 52 + 151 frontendtester og
+bygget bestod ([sesjonslogg](../../.logs/kimsk81/951-2026-12-14-21-17-23-sensorproeve-ren-kopi.md)).
+Johannes gikk samme kveld gjennom README som sensor i arbeidsmappa, med personlig
+passord og live KI ([sesjonslogg](../../.logs/johagartnerhimolde/957-2026-12-14-21-11-45-sensorgjennomgang-vaktvalg-omfang.md)).
+De senere README-endringene `939da84` og `fd6191d` endrer bare tekst:
+- vaktvalget omfatter ikke registrering av fravær (OP-01)
+- datafeil kan ikke vises med testdataene, men er dekket av tester (P-08)
+- live KI er hovedveien, og demo-modus er reserven
+
+Kommandoer og steg er uendret. På `fe5c4e4` bestod de samme testene og bygget lokalt, og
+alle tre CI-workflows var grønne. Alle 34 lenker i README er kontrollert mot GitHubs
+visning av `main`.
+
 Appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8` er kontrollert i ren
 Windows-klone. Senere commits lagrer kontrollbevis og logg og endrer én komponenttest,
 men ikke appkode, avhengigheter eller installasjon. Testendringen er kontrollert separat

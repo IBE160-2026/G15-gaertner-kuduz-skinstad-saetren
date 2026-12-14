@@ -8,6 +8,13 @@ Ingen ny appkontroll ble utført. Se [innleveringssjekklisten](../innlevering/sj
 for nøkkel- og filkontrollen på samme commit. Senere endringer må vurderes etter
 kriteriene nedenfor.
 
+**Oppfølging 2026-12-14, kveld:** Etter `076b959` er appkode og avhengigheter uendret.
+`12f7dad` endret installasjonsstegene i README, fordi API-nøkkelen nå settes før backend
+startes. Endringen er prøvd fra en lokal ren kopi av `ca5a0d1` med demo og live KI
+([sesjonslogg](../../.logs/kimsk81/951-2026-12-14-21-17-23-sensorproeve-ren-kopi.md)).
+De senere README-commitene endrer bare tekst. Detaljene står i
+[vurderingsmatrisen](vurderingsmatrise.md).
+
 **Kontroll 2026-12-13, Codex for Kimsk81.** Godkjent proposal er lest direkte fra
 `ee6d79833967ad0d6638aca9476ff46cf762a2b2:product-brief.md` (E-02 i
 [beslutningsreferatet](../beslutninger/avklaringspunkter.md)). Appversjonen som er
