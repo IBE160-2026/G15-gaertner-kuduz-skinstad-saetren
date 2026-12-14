@@ -35,6 +35,7 @@ Gjennomgå planleggingsdokumenter og beslutningsreferater for motstrid og utdate
 - Commit `2b38acf` oppdaterte `product-brief.md`, PRD og to beslutningsdokumenter: AV-21s bortfalte nøkkelleveranse er tydelig merket, story 5.9 er angitt levert, og E-02 viser til 13.12-kontrollen på appcommit `e6c364e` og oppfølgingen 14.12. Daterte statusbilder er bevart. Endringene ble sendt til `main` etter innhenting av samtidige endringer.
 - Kontroll av `backend/adaptere/api/main.py` og `backend/adaptere/ki/demo.py`: ventende tekster håndteres ved appoppstart både i live- og demo-modus. Live bruker OpenRouter; demo slår opp forhåndsgenerert innhold. Testdatainnlasting er en egen operasjon. AD-7 er ikke endret; Johannes ønsket avklaring av forskjellen.
 - Kvalitetssikring: dokumentdiff og kildene ble lest mot vedtak og kontrollbevis, og `git diff --check` bestod. Ingen nye app-, nettverks- eller live-tester ble kjørt. Gjennomgangen var en dokumentkontroll med stikkprøver, ikke full verifikasjon av alle krav. Brukeren ba først om ikke å loggføre, men ba deretter uttrykkelig om denne loggen.
+- Oppfølging kl. 20:29: Etter Kims godkjenning er AD-7 rettet i `ab6fe0a`: ventende preferanser behandles ved backend-oppstart, med live-tolkning via OpenRouter eller oppslag i forhåndsgenererte demotolkninger der de finnes. Ordlyden er kontrollert mot `lag_app` og `DemoKiAdapter`, og `git diff --check` bestod. Ingen apptester er kjørt for dokumentasjonsendringen.
 
 ### Åpne punkter
-- Avklar om AD-7 skal presisere at ventende preferanser behandles ved backend-oppstart, med live-kall eller forhåndsgenerert demo-oppslag avhengig av modus; arkitekturen sier fortsatt «når testdataene lastes inn».
+Ingen.
