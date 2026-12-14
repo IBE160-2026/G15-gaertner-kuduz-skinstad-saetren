@@ -54,6 +54,28 @@ refleksjonsrapporten.
   §6.3 og §7.5. Løsningen ble å snu poenget fra tap til gjenbruk: «Tiden vi sparte, brukte vi
   blant annet på gjennomgang og dokumentasjon, som styrket kvaliteten og sporbarheten.»
   Ordtallet er nå 4 985 (+5).
+- §5.3, siste avsnitt, er vurdert kritisk fra sensors ståsted. Teksten kommer fra Ragnhild
+  (`0b31635`) og er strammet inn i REV01. Funn: «Man trenger ikke forstå hver kodelinje»
+  motsier Mithads §7.4. «Vi har derfor bedt om forklaringer» får det til å se ut som
+  risikoen var håndtert. Spørsmålet i malen om fremtidig kompetanse var ikke besvart. «det
+  var ikke målet» kunne virke avvisende. Merknaden i originalen om læringen til dem med
+  programmeringsbakgrunn ble aldri fulgt opp. Etter to forslag fra Claude skrev Johannes
+  sin egen versjon, som er lagt inn uendret. Ordtallet er nå 4 965 (−20).
+- §5.5, siste avsnitt, er vurdert kritisk. Setningene om at ingen nøkler leveres og at sensor
+  lager sin egen nøkkel, kommer fra Ragnhild (`0b31635`, `b036177`). De var
+  leveringsinformasjon som allerede står i README, og svarte ikke på malens spørsmål om hvordan
+  man bør tenke på sikkerhet med KI. De er erstattet med Claudes forslag, godkjent av Johannes:
+  agenten kan selv lese nøkkelen, AGENTS.md forbyr å lese `.env` (`4623dee`), CI får aldri
+  nøkkelen (`89cfee4`), og regelen er en instruks, ikke en teknisk sperre (kontrollert i
+  `.claude/settings.json`). Committet i `bf1317d`. Ordtallet er nå 4 988 (+23).
+- §6.3: Johannes spurte om å spisse avsnittet mot teorien om kontekstvindu og tenkeinnsats.
+  Claude fant støtte for kontekstvinduet (handoff-notatet 14.11, T8 i retroen for epic 5),
+  men ingen dokumentert begrunnelse for at resonnering er slått av for Luna, og ingen
+  målinger av tenkeinnsats. Johannes valgte å la avsnittet stå på grunn av ordgrensen.
+- §7.1 er vurdert mot originalen. Punkt 4 om «det først ulagrede beregningsskriptet» er
+  omformulert, slik at skriptet bak taket på 300 Ulempepoeng er navngitt som i originalen.
+  Punkt 5 om fagkunnskap sier nå hva den gjorde mulig, ikke bare at den «var nyttig».
+  Punkt 1–3 står uendret. Committet i `e94c1ec`. Ordtallet er nå 4 995 (+7).
 
 ### Åpne punkter
 Ingen. Gruppa samordner den siste gjennomgangen av rapporten i chat i kveld 14.12, så det

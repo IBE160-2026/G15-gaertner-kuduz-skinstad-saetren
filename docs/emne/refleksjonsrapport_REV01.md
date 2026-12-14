@@ -168,7 +168,7 @@ I appen skal brukeren kunne skille KI-forklaringer fra informasjon fra regelmoto
 
 Hvordan KI påvirker læringen, avhenger av hva man kan fra før. De av oss uten programmeringsbakgrunn har ikke lært å programmere, men hva som kreves for å lage en applikasjon: hvordan frontend, backend og database henger sammen, og hvordan utviklingen går fra kravspesifikasjon til implementering, testing og kvalitetssikring.
 
-Programmeringen er ferdigheten man risikerer å ikke utvikle. Vi hadde nok lært mer av å skrive koden selv, men det var ikke målet, og uten KI hadde det tekniske stoppet noen av oss før vi kom i gang. Det er lett å la KI gjøre ting uten å sette seg inn i dem, særlig med en frist. Vi har derfor bedt om forklaringer, særlig før beslutninger og godkjenning. Man trenger ikke forstå hver kodelinje, men hva koden skal gjøre, og hvordan man kontrollerer at den fungerer.
+Programmeringen er ferdigheten vi risikerer å ikke utvikle, og vi ville trengt KI også for å videreutvikle appen med fornuftig fremdrift. Samtidig gjorde KI det mulig for alle å komme i gang. Det er lett å la KI gjøre ting uten å sette seg inn i dem, særlig med en frist. Vi har forsøkt å balansere dette ved å be om forklaringer før beslutninger og godkjenning.
 
 ### 5.4 Arbeidsmarkedet
 
@@ -182,7 +182,7 @@ Ansatte og turnusdata i appen er fiktive. Utviklingsagentene kunne likevel lese 
 
 Ut fra Ragnhilds erfaring som ressursplanlegger ser vi utfordringer med å la KI tolke preferansetekster. Ansatte kan skrive personlig og sensitiv informasjon i fritekstfeltet, og selv om navnene ikke sendes til KI, har vi ingen kontroll over hva som skrives der. Med reelle ansatte måtte dette vært grundig vurdert, sammen med hvordan KI-leverandøren behandler og lagrer det vi sender, og hvor lite som kan deles.
 
-Filer fra nettleserverktøyet KI-agenten brukte, havnet ved en feil i repoet. De inneholdt ingen hemmeligheter, ble fjernet, og mappen ble satt på listen over filer Git ignorerer. Man må altså følge med på hvilke filer KI legger inn. API-nøkler lagres ikke i koden, og ingen nøkler leveres. Sensor lager sin egen etter faglærers krav, og README beskriver hvilken som trengs.
+Filer fra nettleserverktøyet KI-agenten brukte, havnet ved en feil i repoet. De inneholdt ingen hemmeligheter, ble fjernet, og mappen ble satt på listen over filer Git ignorerer. Man må altså følge med på hvilke filer KI legger inn. Det gjelder også API-nøkkelen. En KI-agent med tilgang til repoet kan lese en nøkkel og få den inn i en logg eller commit. Agentinstruksene sier derfor at agenten aldri skal lese `.env`, og CI får aldri nøkkelen. Regelen er en instruks, ikke en teknisk sperre.
 
 ## 6. Teknologiske implikasjoner
 
@@ -214,9 +214,9 @@ Vi tror utvikling i større grad vil handle om å styre KI-agenter. Da blir det 
 
 - Mutasjonene ga oss en konkret måte å undersøke om testene fanget feilene de skulle fange.
 
-- Manglende septemberprompter og det først ulagrede beregningsskriptet viste verdien av å bevare beslutningsgrunnlaget mens vi arbeidet.
+- Promptene fra september og skriptet bak taket på 300 Ulempepoeng ble ikke lagret i tide. Beslutningsgrunnlaget må bevares mens man arbeider.
 
-- Fagkunnskap og forståelse av brukeren var nyttig også uten programmeringsbakgrunn.
+- Fagkunnskap og forståelse av brukeren gjorde det mulig å bidra uten programmeringsbakgrunn.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
@@ -310,4 +310,4 @@ BMAD legger opp til mye dokumentasjon, og når KI oppdaterer dokumentene etter h
 
 - [Testresultater 29.11.2026: KI-logg for T4 og PR #44](https://github.com/IBE160-2026/G15-gaertner-kuduz-skinstad-saetren/blob/483021374b1b3789385a4605febe2d71f746bf53/docs/ki-logg/2026-11-29-retro-5-t4.md)
 
-**Ordantall:** 4985 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
+**Ordantall:** 4995 (seksjon 2–7, inkludert overskrifter, lister, sitat og individuelle refleksjoner; tittel, gruppeinformasjon og vedlegg er ikke medregnet). Malens forventede lengde er 3000–5000 ord.
