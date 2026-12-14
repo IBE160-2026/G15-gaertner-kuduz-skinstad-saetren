@@ -16,15 +16,17 @@ refleksjonsrapporten.
 - Gjennomgang av innkomne endringer. Viktigst for Johannes: AV-21 om å levere nøkkelen er
   bortfalt etter beskjed fra faglærer 2026-12-09 (`b036177`). Ingen nøkkel sendes til sensor.
 - `docs/emne/refleksjonsrapport_REV01.md` §1:
-  - Johannes Waatevik Gärtner – kandidatnr. 26, johannes.w.gaertner@himolde.no
-    (navnet var tidligere «Johannes W. Gaertner»; det er byttet til navnet Johannes oppga)
+  - Johannes W. Gärtner – kandidatnr. 26, johannes.w.gaertner@himolde.no
+    (tidligere «Johannes W. Gaertner»; skrivemåten med ä er valgt av Johannes)
   - Mithad Kuduz – kandidatnr. 90, Mithad.kuduz@himolde.no
   - Kim O. Skinstad – kandidatnr. 81, kim.o.skinstad@himolde.no
-- Ragnhilds linje og datoen står fortsatt tomme. Originalen `refleksjonsrapport.md` er ikke
-  endret og har bare Mithads info. Endringen i rapporten er ikke committet.
+  - Ragnhild Sætren – kandidatnr. 106, Ragnhild.saetren@himolde.no (oppgitt av Johannes;
+    originalen hadde ingen info om henne)
+- Datoen står fortsatt tom. Originalen `refleksjonsrapport.md` er ikke
+  endret og har bare Mithads info. Rapportendringen er committet sammen med denne loggen og pushet.
 
 ### Åpne punkter
 - Les og godkjenn den omskrevne §7.4 i `refleksjonsrapport_REV01.md`. Den er kortere og
   omformulert, for eksempel er «de ser bare delen de arbeider med» blitt «de kunne likevel
   overse sammenhengen mellom delene». Avklar i gruppa at REV01 er versjonen som leveres, og
-  fyll inn Ragnhilds info og datoen.
+  fyll inn datoen.
