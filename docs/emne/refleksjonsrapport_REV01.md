@@ -6,13 +6,13 @@
 
 **Gruppemedlemmer:**
 
-- Johannes W. Gaertner – ______
+- Johannes W. Gärtner – kandidatnr. 26, johannes.w.gaertner@himolde.no
 
-- Mithad Kuduz – ______
+- Mithad Kuduz – kandidatnr. 90, Mithad.kuduz@himolde.no
 
-- Kim O. Skinstad – ______
+- Kim O. Skinstad – kandidatnr. 81, kim.o.skinstad@himolde.no
 
-- Ragnhild Sætren – ______
+- Ragnhild Sætren – kandidatnr. 106, Ragnhild.saetren@himolde.no
 
 **Dato:** ______
 
