@@ -115,3 +115,35 @@ demo-modus er løsningen når live ikke virker.
 
 ### Åpne punkter
 Ingen.
+
+## 2026-12-14 kl. 21:43 — johagartnerHimolde
+
+### Oppgave
+Johannes ba om en kontroll av lenkene i README på GitHub og av testene. Deretter ba han
+om at vurderingsmatrisen og E-02 får et tillegg om dagens endringer, og at det committes
+og pushes.
+
+### Plan
+- Hente README slik GitHub viser den fra `main` (contents-API med HTML-visning), og
+  kontrollere ankere og filstier mot overskriftene og `git ls-files`.
+- Kjøre pytest, `npm run build` og `npm run test`, og lese CI-statusen på `main`.
+- Bruke E-02s kriterium for senere endringer på commitene etter `076b959`.
+
+### Resultat
+- **Lenker:** Alle 34 lenkene i README traff. Ankrene `#3-legg-inn-api-nøkkel`,
+  `#feilsøking` og `#2-last-testdata-og-velg-passord` finnes i GitHubs visning.
+  `docs/teknisk-referanse.md#ki-integrasjonen` og ankeret fra sjekklisten for live KI
+  traff også, og openrouter.ai svarte 200. Markdown-API-et lager ikke anker-id-er og ble
+  derfor ikke brukt.
+- **Tester på `fe5c4e4`:** Backend ga 945 av 945, frontend 52 av 52 og 151 av 151, og
+  bygget gikk gjennom. Alle tre CI-workflows var grønne.
+- **E-02:** Etter `076b959` er backend, frontend, `.github` og `scripts` uendret
+  (`git diff`). `12f7dad` endret installasjonsstegene og krever derfor ny kontroll etter
+  E-02. Kims prøve fra en ren kopi av `ca5a0d1` dekker den.
+- `docs/emne/vurderingsmatrise.md` og `docs/emne/e-02-proposal-sammenligning.md` har
+  fått avsnittet «Oppfølging 2026-12-14, kveld» med lenke til begge sesjonsloggene.
+  Tabellen i matrisen er ikke endret.
+- Committet og pushet til `main`.
+
+### Åpne punkter
+Ingen.
