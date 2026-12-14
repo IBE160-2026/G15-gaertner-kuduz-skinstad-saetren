@@ -76,6 +76,11 @@ refleksjonsrapporten.
   omformulert, slik at skriptet bak taket på 300 Ulempepoeng er navngitt som i originalen.
   Punkt 5 om fagkunnskap sier nå hva den gjorde mulig, ikke bare at den «var nyttig».
   Punkt 1–3 står uendret. Committet i `e94c1ec`. Ordtallet er nå 4 995 (+7).
+- Kapittel 8 (vedlegg med lenker) og ordtallslinjen er fjernet etter Johannes' valg. Rapporten
+  leveres i Wiseflow, sensor har tilgang til repoet, og kapittelet er valgfritt i malen.
+  Lenkene i REV01 var fullstendige GitHub-adresser, ikke mappestier, og ville ha virket. Uten
+  dem står tallene i §2.3 og §4.1 uten direkte kildelenke, men datoene i teksten gjør dem
+  sporbare. Brødteksten i seksjon 2–7 er uendret og har 4 995 ord. Committet i `50bbaf7`.
 
 ### Åpne punkter
 Ingen. Gruppa samordner den siste gjennomgangen av rapporten i chat i kveld 14.12, så det
