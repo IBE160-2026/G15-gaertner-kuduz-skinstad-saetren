@@ -20,3 +20,21 @@ Undersøk bredt om planleggings- og avklaringsdokumentene er oppdaterte og om l�
 
 ### Åpne punkter
 - Gjenta og dokumenter kontroll av nøkkelhistorikk og sporede `.env`-filer så nær siste innleveringscommit som praktisk mulig, og avstem eventuell senere endring mot E-02 og sjekklisten.
+
+## 2026-12-14 kl. 20:25 — Kimsk81
+
+### Oppgave
+Gjennomgå planleggingsdokumenter og beslutningsreferater for motstrid og utdatert status, følg opp Johannes' tilbakemelding og dokumenter arbeidet i etterkant etter Kims beskjed.
+
+### Plan
+- Bruk bmad-review og sammenhold planene med vedtak, implementasjon og dokumenterte sluttkontroller; skill daterte statusbilder fra dagens situasjon.
+- Kontroller funnene på nytt etter pull, gjennomfør punktene Johannes godkjente og undersøk spørsmålet om preferansetolkning.
+
+### Resultat
+- Bmad-gjennomgangen fant utdaterte omtaler av sensornøkkel, preferanseredigering og E-02, feil tidspunkt for preferansetolkning i AD-7, samt historiske restomtaler av T4 og oppstartskontroll. Sistnevnte skulle neglisjeres etter Johannes' tilbakemelding og er ikke endret.
+- Commit `2b38acf` oppdaterte `product-brief.md`, PRD og to beslutningsdokumenter: AV-21s bortfalte nøkkelleveranse er tydelig merket, story 5.9 er angitt levert, og E-02 viser til 13.12-kontrollen på appcommit `e6c364e` og oppfølgingen 14.12. Daterte statusbilder er bevart. Endringene ble sendt til `main` etter innhenting av samtidige endringer.
+- Kontroll av `backend/adaptere/api/main.py` og `backend/adaptere/ki/demo.py`: ventende tekster håndteres ved appoppstart både i live- og demo-modus. Live bruker OpenRouter; demo slår opp forhåndsgenerert innhold. Testdatainnlasting er en egen operasjon. AD-7 er ikke endret; Johannes ønsket avklaring av forskjellen.
+- Kvalitetssikring: dokumentdiff og kildene ble lest mot vedtak og kontrollbevis, og `git diff --check` bestod. Ingen nye app-, nettverks- eller live-tester ble kjørt. Gjennomgangen var en dokumentkontroll med stikkprøver, ikke full verifikasjon av alle krav. Brukeren ba først om ikke å loggføre, men ba deretter uttrykkelig om denne loggen.
+
+### Åpne punkter
+- Avklar om AD-7 skal presisere at ventende preferanser behandles ved backend-oppstart, med live-kall eller forhåndsgenerert demo-oppslag avhengig av modus; arkitekturen sier fortsatt «når testdataene lastes inn».

@@ -1,5 +1,7 @@
 # Åpne punkter
 
+- [ ] 2026-12-14 [Gjennomgang av plan og avklaringer](953-2026-12-13-20-55-23-sluttkontroll-plan-og-avklaringer.md#2026-12-14-kl-2025--kimsk81) — Avklar om AD-7 skal presisere at ventende preferanser behandles ved backend-oppstart, med live-kall eller forhåndsgenerert demo-oppslag etter modus. Formuleringen sier fortsatt «når testdataene lastes inn».
+
 - [x] 2026-12-13 [Sluttkontroll av plan og avklaringer](953-2026-12-13-20-55-23-sluttkontroll-plan-og-avklaringer.md) — Samordne utdaterte statuser i sprintstatus T6, PRD, epics, arkitektur, UX, utsatt arbeid og referat med gjeldende vedtak og kontrollbevis; bevar historikken. (løst 2026-12-13)
 - [x] 2026-12-13 [Sluttkontroll av plan og avklaringer](953-2026-12-13-20-55-23-sluttkontroll-plan-og-avklaringer.md) — Gjenta og dokumenter kontroll av nøkkelhistorikk og sporede `.env`-filer nær siste innleveringscommit, og avstem eventuelle senere endringer mot E-02 og sjekklisten. (løst 2026-12-14 på `076b95975f3eca70c64a21d599986a11bd916ce5`, se [sjekklisten](../../docs/innlevering/sjekkliste-live-ki.md); senere endringer må vurderes ved behov)
 
