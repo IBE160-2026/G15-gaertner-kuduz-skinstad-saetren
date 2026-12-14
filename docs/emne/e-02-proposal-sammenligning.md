@@ -1,5 +1,13 @@
 # E-02: sammenligning med godkjent proposal
 
+**Oppfølging 2026-12-14:** Endringene frem til
+`076b95975f3eca70c64a21d599986a11bd916ce5` er vurdert mot appkontrollen
+13.12: appkode, avhengigheter og installasjon er uendret. Endringene består av
+dokumentasjon, logger og én komponenttest som er kontrollert separat 13.12.
+Ingen ny appkontroll ble utført. Se [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md)
+for nøkkel- og filkontrollen på samme commit. Senere endringer må vurderes etter
+kriteriene nedenfor.
+
 **Kontroll 2026-12-13, Codex for Kimsk81.** Godkjent proposal er lest direkte fra
 `ee6d79833967ad0d6638aca9476ff46cf762a2b2:product-brief.md` (E-02 i
 [beslutningsreferatet](../beslutninger/avklaringspunkter.md)). Appversjonen som er

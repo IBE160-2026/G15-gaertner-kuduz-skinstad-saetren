@@ -1,5 +1,16 @@
 # Sjekkliste for innlevering: live KI for sensor (story 5.8) og andre oppgaver
 
+**Kontroll nær fristen 2026-12-14:** Codex for Kimsk81 kontrollerte commit
+`076b95975f3eca70c64a21d599986a11bd916ce5` på Windows PowerShell 5.1.
+PR-referanser ble hentet fra origin; begge historikksøkene nedenfor ga null treff,
+og `git ls-files` viste bare `.env.example` blant navn med `.env`. Søket dekker
+bare det angitte OpenRouter-mønsteret, ikke alle mulige hemmeligheter. Siden
+appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8` er appkode,
+avhengigheter og installasjon uendret; én komponenttest ble rettet og kontrollert
+separat 13.12, resten er dokumentasjon og logger. E-02s appkontroll gjelder fortsatt.
+Denne kvitteringen og senere commits er ikke inkludert i kontrollert commit;
+vurder senere endringer hvis flere kommer før fristen.
+
 **Kontroll 2026-12-13.** Appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8`
 er prøvd fra ren Windows-klone med demo, live KI, redigering og godkjenning.
 Full backendtest, frontendtest og bygg bestod. Nøkkelsøk og sporede filer er
@@ -21,7 +32,7 @@ installasjon. Den endrede testen er kontrollert separat, se
 Sjekklisten ble opprettet 23.11.2026. `[x]` betyr at den navngitte oppgaven er
 utført med dokumentert resultat. Daterte mellomkontroller beholdes som bevis,
 og angir hvilken versjon som er kontrollert. Siste commit før fristen er ennå ikke kjent;
-gjenta nøkkel- og filkontrollen nær fristen, og vurder øvrige senere endringer.
+kontrollen nær fristen er dokumentert ovenfor, og senere endringer må vurderes.
 Resultatene nedenfor angir nøyaktig hva som er prøvd og hva som gjenstår.
 
 Sensor følger [README: KI: demo-modus eller live](../../README.md#ki-demo-modus-eller-live).
@@ -50,7 +61,7 @@ kredittbeløp skal inn i denne filen.
     forklaringer gjør egne kall, med gjenbruk som beskrevet i
     [teknisk referanse](../teknisk-referanse.md#ki-integrasjonen).
 - [x] **Kontroller git-historikken for nøkler.** Kontrollene 02.12 og 13.12 er
-  dokumentert nedenfor. Gjenta kontrollen nær fristen på siste tilgjengelige commit.
+  dokumentert nedenfor. Kontroll nær fristen 14.12 er dokumentert øverst.
   Kjør fra roten av repoet. Kommandoene er de samme i PowerShell og bash:
 
   ```
@@ -81,7 +92,7 @@ kredittbeløp skal inn i denne filen.
   begge historikksøkene ble kjørt med argumenter via Python og ga null treff.
   Dette dekker søkemønsteret i oppskriften, ikke alle mulige typer hemmeligheter.
 - [x] **Kontroller at ingen `.env` er sporet.** Kontrollene 02.12 og 13.12
-  er bevart nedenfor; gjenta kontrollen nær fristen på siste tilgjengelige commit.
+  er bevart nedenfor; kontroll nær fristen 14.12 er dokumentert øverst.
   `git ls-files` skal ikke vise noen fil som heter `.env`. `.env.example` er ment
   å være sporet.
 

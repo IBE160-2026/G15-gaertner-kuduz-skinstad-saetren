@@ -4,6 +4,10 @@ Arbeidsdokument for gruppen, opprettet 2026-10-12. Tiltakene er vår anvendelse 
 
 ## Gjeldende status 2026-12-13
 
+**Oppfølging 2026-12-14:** [Nøkkel- og filkontrollen nær fristen](../innlevering/sjekkliste-live-ki.md)
+og vurderingen av senere endringer mot [E-02](e-02-proposal-sammenligning.md) er
+dokumentert på commit `076b95975f3eca70c64a21d599986a11bd916ce5`.
+
 Appcommit `e6c364e730995306d3103d7fa8b7f27b69a02ee8` er kontrollert i ren
 Windows-klone. Senere commits lagrer kontrollbevis og logg og endrer én komponenttest,
 men ikke appkode, avhengigheter eller installasjon. Testendringen er kontrollert separat
