@@ -77,7 +77,15 @@ registrering av fravær er utenfor v1 (OP-01). Det sto bare ikke tydelig nok.
 - Påstandene er kontrollert mot story 1.6 (bemannet vakt gir 404 og har ingen knapp),
   mot `MANGLER_BEMANNING` i `testdata.py` (begge vaktene har grunnen «sykemeldt») og mot
   P-08 i `docs/testing.md`.
-- README-endringen var ikke committet da dette ble skrevet.
+- Etterpå ba Johannes om å fjerne «(valgfritt)» fra overskriften i steg 3, «Legg inn
+  API-nøkkel». Gruppa ønsker at sensor tester live, og demo-modus er en reserve.
+  Ankerlenkene i README («Forutsetninger») og i `docs/innlevering/sjekkliste-live-ki.md`
+  er oppdatert til `#3-legg-inn-api-nøkkel`. Den gamle overskriften i logg 958 er
+  historikk og står uendret.
+- Committet og pushet til `main` etter Johannes' ønske.
 
 ### Åpne punkter
-Ingen.
+- «Forutsetninger» i README sier fortsatt «Ingen API-nøkkel er nødvendig. Uten nøkkel
+  kjører appen i demo-modus …», og brief og PRD omtaler demo-modus som standard for
+  sensor (brief linje 140). Det står i motsetning til ønsket om at sensor skal teste
+  live. Vurder om teksten bør gjøre live til hovedveien og demo-modus til reserve.
