@@ -26,9 +26,11 @@ Alle data er fiktive, og de fire reglene er ingen garanti for full juridisk ette
 
 - Python 3.12 eller nyere
 - Node.js 22.12 eller nyere
-- Ingen API-nøkkel er nødvendig. Uten nøkkel kjører appen i demo-modus med ferdiglagde
-  KI-svar. For live KI trengs én egen nøkkel fra OpenRouter (se
-  [steg 3](#3-legg-inn-api-nøkkel)). Gruppa leverer ingen nøkkel.
+- En API-nøkkel fra OpenRouter, slik at appen bruker live KI. Gruppa leverer ingen
+  nøkkel, så du lager din egen. Det koster lite (se [steg 3](#3-legg-inn-api-nøkkel)).
+- Får du ikke live KI til å virke, kan du bruke demo-modus i stedet. Start da backend uten
+  nøkkel (se [Feilsøking](#feilsøking)). Demo-modus bruker KI-svar som er laget på
+  forhånd med samme modell, og hele appen kan prøves uten betalte kall.
 
 Appen er testet på Windows og macOS, og testene kjøres på Linux i CI. Kommandoene under
 er for Windows PowerShell. På macOS og Linux bytter du `.venv\Scripts\python` med
