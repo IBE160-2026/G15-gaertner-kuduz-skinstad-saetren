@@ -1,5 +1,12 @@
 # Fire gruppevalg – avklaringsrunde 22.11.2026
 
+**Gjeldende status 2026-12-14:** Nøkkelleveransen i AV-21 bortfalt 09.12 etter
+faglærers krav. Sensor lager sin egen OpenRouter-nøkkel; gruppa skal ikke levere
+eller bytte en nøkkel for sensor. Ren klone med demo og live og nøkkelsøk er
+kontrollert 13.12. Se [beslutningsreferatet §14](avklaringspunkter.md#14-statuskontroll-2026-11-29)
+og [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md) for omfang og
+eventuell oppfølging av senere endringer. Statusen nedenfor viser situasjonen 04.12.
+
 ## Oppdatert status 04.12.2026
 
 Dette dokumentet bevarer forslagene og Kims svar fra 22.11. Nyere gjennomføring og

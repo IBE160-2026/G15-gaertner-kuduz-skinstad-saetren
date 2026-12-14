@@ -4,6 +4,12 @@
 
 Utarbeidet 2026-11-07 etter kontroll av hele arbeidstreets PRD, §§0–9 og FR-1–FR-14. Kontrollen gjelder krav og dokumentsamsvar, ikke implementert funksjonalitet, testresultater eller juridisk etterlevelse. PRD-endringene fra tidligere samme dag er med i kontrollgrunnlaget. Lokal HEAD ved kontrollstart: `a6285ca`.
 
+**Oppfølging 2026-12-14:** Nøkkelleveransen i AV-21 bortfalt 09.12 etter
+faglærers krav. Sensor lager sin egen OpenRouter-nøkkel; gruppa skal ikke levere
+eller bytte en nøkkel for sensor. Se [beslutningsreferatet §11](avklaringspunkter.md#2026-12-09--ingen-nøkkel-til-sensor-readme-dokumenterer-nøkkelen-av-21-bortfalt)
+og [innleveringssjekklisten](../innlevering/sjekkliste-live-ki.md). Tabellen nedenfor
+viser situasjonen 29.11.
+
 ## Oppdatert status 2026-11-29
 
 De opprinnelige alternativene, medlemmenes svar og vedtakene 08.–09.11 er bevart

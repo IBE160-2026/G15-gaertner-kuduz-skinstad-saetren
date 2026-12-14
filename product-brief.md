@@ -158,9 +158,9 @@ Førsteversjonen skal ikke:
 - inneholde full ansattportal eller avansert rollebasert autentisering (flere roller, tilgangsnivåer, SSO e.l.)
 - inneholde en generell KI-chat for ansatte
 
-P-10B, redigering av preferansetekst av turnusansvarlig, planlegges som egen story etter fungerende kjerneflyt; den blokkerer ikke kjernen og utsettes dokumentert hvis tiden ikke rekker. Valgfri sammenligning av to merkede kandidater (P-07) er strekkmål etter fungerende v1. Historisk lagring av forklaring (P-12B) er ikke v1-krav. Ansattportal og mer avansert autentisering er senere muligheter. Førsteversjonen har enkel innlogging for turnusansvarlig.
+P-10B, redigering av preferansetekst av turnusansvarlig, ble planlagt etter fungerende kjerneflyt og er levert i story 5.9 (PR #42, 28.11). Valgfri sammenligning av to merkede kandidater (P-07) er strekkmål etter fungerende v1. Historisk lagring av forklaring (P-12B) er ikke v1-krav. Ansattportal og mer avansert autentisering er senere muligheter. Førsteversjonen har enkel innlogging for turnusansvarlig.
 
-Den godkjente proposalen er identifisert som `ee6d798` (E-02). [Avvikslisten i PRD-beslutningsgrunnlaget](docs/beslutninger/prd-beslutningsgrunnlag-2026-11-07.md) begrunner forskjellene mellom den og gjeldende plan. Samsvar mot faktisk levert app kontrolleres ved innlevering.
+Den godkjente proposalen er identifisert som `ee6d798` (E-02). [Avvikslisten i PRD-beslutningsgrunnlaget](docs/beslutninger/prd-beslutningsgrunnlag-2026-11-07.md) begrunner forskjellene mellom den og gjeldende plan. [Sammenligningen mot levert app](docs/emne/e-02-proposal-sammenligning.md) ble kontrollert 13.12 på appcommit `e6c364e` og fulgt opp 14.12; senere endringer vurderes etter kriteriene der.
 
 ## Visjon
 

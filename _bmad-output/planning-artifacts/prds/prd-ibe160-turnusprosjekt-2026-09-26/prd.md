@@ -44,7 +44,7 @@ En enkel digital turnusløsning kan vise hvem som er ledig; en regelbasert løsn
 
 ### 2.2 Ikke-brukere (v1)
 
-Ansatte er **ikke** brukere av Turnushjelperen i v1 — de kan verken logge inn, se egne vakter eller registrere preferanser selv. Kjerneflyten bruker forhåndsdefinerte preferanser i testdata. Redigering av preferansetekst av turnusansvarlig er planlagt etter kjerneflyten (§6.2). En lesende ansattoversikt og vaktbytte mellom ansatte er vurdert og lagt til senere versjon (se addendum §3).
+Ansatte er **ikke** brukere av Turnushjelperen i v1 — de kan verken logge inn, se egne vakter eller registrere preferanser selv. Kjerneflyten bruker forhåndsdefinerte preferanser i testdata. Redigering av preferansetekst av turnusansvarlig ble planlagt etter kjerneflyten og er levert i story 5.9 (§6.2). En lesende ansattoversikt og vaktbytte mellom ansatte er vurdert og lagt til senere versjon (se addendum §3).
 
 ### 2.3 Sentrale brukerreiser
 
@@ -425,8 +425,8 @@ Alle FR-ene i §4 er Kjerne.
 
 ### 6.2 Etter kjerne, Strekk og utenfor v1
 
-**Etter kjerne (planlagt i v1, starter når kjerneflyten virker):**
-- Turnusansvarlig kan redigere preferanseteksten til en Ansatt i appen. Ny tekst tolkes av KI og gir ny Rangering, og gammel tolkning og forklaring gjelder ikke lenger. Storyen trenger egne krav til lagring og tilgangskontroll. *Begrunnelse:* Det gjør KI-tolkningen prøvbar for sensor med egne tekster, men kjerneflyten virker uten. Rekker ikke tiden, dokumenteres den som utsatt.
+**Etter kjerne (planlagt i v1 etter fungerende kjerneflyt):**
+- Turnusansvarlig kan redigere preferanseteksten til en Ansatt i appen. Ny tekst tolkes av KI og gir ny Rangering, og gammel tolkning og forklaring gjelder ikke lenger. *Begrunnelse:* Det gjør KI-tolkningen prøvbar for sensor med egne tekster, men kjerneflyten virker uten. Levert i story 5.9 med krav til lagring og tilgangskontroll (PR #42, 28.11).
 
 **Strekk (bare hvis det er tid igjen):**
 - Valgfri sammenligning av to merkede Kandidater i forklaringen (FR-11). *Begrunnelse:* Standardsammenligningen med én referanse dekker brukerreisen.
@@ -463,7 +463,7 @@ Per 2026-12-02 er det ingen åpne produktspørsmål. Spørsmålene som sto her, 
 
 ### 8.1 Gjennomføring og kontroll (ikke krav)
 
-Produktkravene i §4 og suksessmålene i §7 er vedtatt. **Status 2026-12-02:** Alle 30 stories er ferdige (`sprint-status.yaml`). Punkt 1–5 er gjennomført og står som historikk. Punkt 6 gjenstår ved innlevering.
+Produktkravene i §4 og suksessmålene i §7 er vedtatt. Alle 30 stories er ferdige (`sprint-status.yaml`). Punkt 1–5 er gjennomført og står som historikk. E-02 i punkt 6 er kontrollert 13.12 på appcommit `e6c364e` og fulgt opp 14.12; [sammenligningen](../../../../docs/emne/e-02-proposal-sammenligning.md) beskriver kontrollens omfang og vurdering av senere endringer.
 
 1. P-01–P-04: Implementer og test merkostnad per berørt uke, ukeskifte/sommertid, detaljert kostnadsvisning og 32:23/32:24-grensen. Ingrid beholdes på 32 timer. Forventningen i spesifikasjonen for story 1.2 er rettet 2026-11-10, og fasiten for #4127 er uendret.
 2. P-05–P-07: Fastsett KI-kontrakten i stories/arkitektur og test ventende/feilet tolkning, nye forsøk, faktakontroll og referanseregelen mot falsk OpenRouter. Manuell kontroll av norsk og mening kommer i tillegg.
