@@ -89,3 +89,29 @@ registrering av fravær er utenfor v1 (OP-01). Det sto bare ikke tydelig nok.
   kjører appen i demo-modus …», og brief og PRD omtaler demo-modus som standard for
   sensor (brief linje 140). Det står i motsetning til ønsket om at sensor skal teste
   live. Vurder om teksten bør gjøre live til hovedveien og demo-modus til reserve.
+
+## 2026-12-14 kl. 21:30 — johagartnerHimolde
+
+### Oppgave
+Johannes ba om at «Forutsetninger» i README skrives om, slik at live KI er hovedveien og
+demo-modus er løsningen når live ikke virker.
+
+### Plan
+- Erstatt punktet «Ingen API-nøkkel er nødvendig» med to punkter: først nøkkelen for
+  live, deretter demo-modus som reserve.
+
+### Resultat
+- `README.md`, «Forutsetninger»: første punkt er nå en OpenRouter-nøkkel for live KI
+  (egen nøkkel, lav kostnad, lenke til steg 3). Andre punkt sier at demo-modus kan brukes
+  når live ikke virker: backend startes uten nøkkel (lenke til «Feilsøking»), og svarene er
+  laget på forhånd med samme modell, uten betalte kall.
+- Teksten er kontrollert mot «Feilsøking». Appen bytter ikke selv til demo-modus ved feil
+  nøkkel, så teksten sier at backend må startes uten nøkkel. Steg 4 («Uten API-nøkkel
+  skriver backend …») og avsnittet «KI: demo-modus eller live» beskriver fortsatt riktig
+  hvordan appen oppfører seg, og er ikke endret.
+- Brief linje 140 er ikke endret. Den beskriver en egenskap i omfanget, at appen kan starte
+  i demo-modus, og ikke hvilken vei sensor bør velge.
+- Committet og pushet til `main`.
+
+### Åpne punkter
+Ingen.
