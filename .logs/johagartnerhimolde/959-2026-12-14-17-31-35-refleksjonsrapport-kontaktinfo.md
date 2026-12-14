@@ -39,6 +39,15 @@ refleksjonsrapporten.
   (−16 ord, telt med mellomrom som skille).
 - Setningen «Beslutningsspor finnes i dokumentene og loggene …» er fjernet fordi den
   overlappet med den nye setningen. Ordtallet er nå 4 974 (−15).
+- §4.1 «Effektivitet og produktivitet»: tallene er kontrollert (30 stories `done` i
+  `4830213`, 43 PR-er merget før 01.12 ifølge GitHub, 945/52/147 tester i
+  `2026-11-29-retro-5-t4.md`). Opptellingen sa likevel ikke noe om effektivitet. Ragnhilds
+  tekst (`3bdb2c4`) hadde «på omtrent seks uker», som falt bort i en senere revisjon.
+  Avsnittet er skrevet om: tiden er satt inn igjen, tellingene og «Enkelte
+  innleveringsoppgaver gjensto» er fjernet, og avsnittet sier at en del av gevinsten gikk
+  med til gjennomgang og dokumentasjon. Til «Kvalitet på koden» er det lagt til at over
+  1 100 tester sier mer om omfang enn kvalitet, og at mutasjonene viser at testene fanger
+  feil. Johannes støtter begge vurderingene. Ordtallet er nå 4 980 (+6).
 
 ### Åpne punkter
 Ingen. Gruppa samordner den siste gjennomgangen av rapporten i chat i kveld 14.12, så det
