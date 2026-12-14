@@ -57,17 +57,17 @@ fyller databasen på nytt og kan kjøres flere ganger. Ingen passord står i rep
 
 **A. Velg passordet selv (anbefalt for sensor).** Det du skriver, vises ikke på skjermen.
 
-PowerShell:
+Windows (PowerShell):
 
-```
+```powershell
 $env:TURNUSHJELPEREN_PASSORD = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'Velg passord')).Password
 .venv\Scripts\python -m adaptere.lagring.testdata
 Remove-Item Env:TURNUSHJELPEREN_PASSORD
 ```
 
-bash og zsh:
+macOS og Linux (bash/zsh):
 
-```
+```bash
 printf 'Velg passord: '; IFS= read -rs TURNUSHJELPEREN_PASSORD && export TURNUSHJELPEREN_PASSORD; echo
 .venv/bin/python -m adaptere.lagring.testdata
 unset TURNUSHJELPEREN_PASSORD
@@ -77,16 +77,16 @@ Siste linje i utskriften er `Passord: personlig, fra TURNUSHJELPEREN_PASSORD`.
 
 **B. La kommandoen lage et tilfeldig passord.**
 
-PowerShell:
+Windows (PowerShell):
 
-```
+```powershell
 Remove-Item Env:TURNUSHJELPEREN_PASSORD -ErrorAction SilentlyContinue
 .venv\Scripts\python -m adaptere.lagring.testdata
 ```
 
-bash og zsh:
+macOS og Linux (bash/zsh):
 
-```
+```bash
 unset TURNUSHJELPEREN_PASSORD
 .venv/bin/python -m adaptere.lagring.testdata
 ```
@@ -182,16 +182,16 @@ tolkninger som er lagret.
 
   Sett nøkkelen i samme terminal som du starter backend fra. Backend leser ikke `.env`.
 
-  PowerShell:
+  Windows (PowerShell):
 
-  ```
+  ```powershell
   $env:OPENROUTER_API_KEY = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'OpenRouter-nøkkel')).Password
   .venv\Scripts\python -m uvicorn adaptere.api.main:app
   ```
 
-  bash og zsh:
+  macOS og Linux (bash/zsh):
 
-  ```
+  ```bash
   printf 'OpenRouter-nøkkel: '; IFS= read -rs OPENROUTER_API_KEY && export OPENROUTER_API_KEY; echo
   .venv/bin/python -m uvicorn adaptere.api.main:app
   ```
