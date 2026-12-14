@@ -48,6 +48,12 @@ refleksjonsrapporten.
   med til gjennomgang og dokumentasjon. Til «Kvalitet på koden» er det lagt til at over
   1 100 tester sier mer om omfang enn kvalitet, og at mutasjonene viser at testene fanger
   feil. Johannes støtter begge vurderingene. Ordtallet er nå 4 980 (+6).
+- Johannes leste «men en del av gevinsten gikk med til gjennomgang og dokumentasjon» som
+  negativt ladet. Han mener KI gjør grundigere dokumentasjon mulig, og at det styrker
+  kvaliteten. Motargumentet var at uten forbeholdet blir 4.1 ensidig og motsier §7.4,
+  §6.3 og §7.5. Løsningen ble å snu poenget fra tap til gjenbruk: «Tiden vi sparte, brukte vi
+  blant annet på gjennomgang og dokumentasjon, som styrket kvaliteten og sporbarheten.»
+  Ordtallet er nå 4 985 (+5).
 
 ### Åpne punkter
 Ingen. Gruppa samordner den siste gjennomgangen av rapporten i chat i kveld 14.12, så det
