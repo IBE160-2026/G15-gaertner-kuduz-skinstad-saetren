@@ -29,7 +29,17 @@ refleksjonsrapporten.
   3 000–5 000), datoen manglet, og tallene er fra 29.–30.11. Johannes står for
   formuleringene i §7.4 og tok ordtallet og tallgrunnlaget til etterretning.
 - Overskriften i §7.4 er endret til «Johannes W. Gärtner», og datoen er satt til 14.12.2026.
+- §2.4 fase 1: setningen om K-05-kontrollen er fjernet. Påstanden om at manglende prompter
+  gjør det vanskeligere å se veien til valgene, er sporet til Ragnhilds gruppetekst
+  (`3bdb2c4`, 02.12). Den hadde nyansen «Beslutningene er dokumentert i memlog-filene», som
+  falt bort i REV01. Nyansen er satt inn igjen: «Beslutningene er dokumentert, men promptene
+  fra september mangler, så det er vanskeligere å se hvordan vi kom fram til valgene og hva
+  KI bidro med.» Ingen konkret episode der beslutningsgrunnlag ikke ble funnet, er
+  dokumentert. Påstanden er Ragnhilds erfaring. Ordtallet er justert fra 5 005 til 4 989
+  (−16 ord, telt med mellomrom som skille).
 
 ### Åpne punkter
 - Avklar i gruppa at `refleksjonsrapport_REV01.md` er versjonen som leveres i Wiseflow.
   Originalen har ikke kontaktinfo for Johannes, Kim og Ragnhild. (§7.4 og datoen er løst.)
+- Be Kim og Ragnhild bekrefte den endrede formuleringen i §2.4 fase 1. Påstanden er
+  Ragnhilds erfaring, og teksten er Kims revisjon.
