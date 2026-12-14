@@ -28,7 +28,7 @@ Alle data er fiktive, og de fire reglene er ingen garanti for full juridisk ette
 - Node.js 22.12 eller nyere
 - Ingen API-nøkkel er nødvendig. Uten nøkkel kjører appen i demo-modus med ferdiglagde
   KI-svar. For live KI trengs én egen nøkkel fra OpenRouter (se
-  [steg 3](#3-legg-inn-api-nøkkel-valgfritt)). Gruppa leverer ingen nøkkel.
+  [steg 3](#3-legg-inn-api-nøkkel)). Gruppa leverer ingen nøkkel.
 
 Appen er testet på Windows og macOS, og testene kjøres på Linux i CI. Kommandoene under
 er for Windows PowerShell. På macOS og Linux bytter du `.venv\Scripts\python` med
@@ -96,7 +96,7 @@ Siste linje i utskriften viser passordet. Noter det: neste kjøring lager et nyt
 Innloggingskortet viser hvilken variant som gjelder, men aldri passordet: «Personlig
 passord» eller «Testpassord». Står det «Ingen bruker», er steg 2 ikke kjørt.
 
-### 3. Legg inn API-nøkkel (valgfritt)
+### 3. Legg inn API-nøkkel
 
 Live KI krever bare én nøkkel: en API-nøkkel fra
 [OpenRouter](https://openrouter.ai), som begynner med `sk-or-v1-`. Andre nøkler trengs
@@ -166,7 +166,9 @@ serveren.».
 ## Slik bruker du appen
 
 Testdataene har to vakter som mangler bemanning: #4127 med fire gyldige kandidater, og
-#4189 der ingen er gyldige.
+#4189 der ingen er gyldige. Sykemeldingene er lagt inn i testdataene. Appen kan ikke
+registrere fravær eller gjøre en bemannet vakt ledig, fordi v1 ikke har noen
+fraværsmodell (OP-01). Bare vakter som mangler bemanning, kan velges.
 
 1. **Vaktvalg.** Etter innlogging står vaktene som mangler bemanning, øverst under
    «Krever handling». De 164 bemannede vaktene i perioden står i tabellen under. Velg
@@ -191,7 +193,9 @@ Testdataene har to vakter som mangler bemanning: #4127 med fire gyldige kandidat
    innleie kan vurderes.
 
 En vakt der testdataene ikke dekker hvilen før og etter, gir en melding om manglende
-turnusgrunnlag i stedet for en liste. Testdatakommandoen tilbakestiller alt, også
+turnusgrunnlag i stedet for en liste. Ingen av de to vaktene over gir denne meldingen, så
+den vises ikke når du prøver appen. Den er dekket av automatiske tester (P-08, se
+[docs/testing.md](docs/testing.md)). Testdatakommandoen tilbakestiller alt, også
 godkjente vakter.
 
 ## KI: demo-modus eller live
