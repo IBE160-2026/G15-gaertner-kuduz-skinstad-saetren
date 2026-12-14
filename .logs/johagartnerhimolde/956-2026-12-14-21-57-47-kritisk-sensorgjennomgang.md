@@ -65,7 +65,14 @@ kritisk sensor. Gjennomgangen fulgte fremgangsmåten i
   - README «KI: demo-modus eller live» har bare demo-punktet igjen etter `12f7dad`.
   - AGENTS.md linje 27 sier at innleveringsoppgavene for 5.8 gjenstår, selv om ren
     klone og nøkkelsjekk er gjort 13.–14.12.
-- Ingen filer i prosjektet er endret, bortsett fra denne loggen.
+- **Rettet etterpå, etter Johannes' valg:** Begge observasjonene er rettet i `8e92137`.
+  - README fikk et live-punkt i KI-avsnittet, som viser til steg 3 og 4 uten nye
+    lenker. Det er fortsatt 34 lenker.
+  - AGENTS.md sier nå at prøven fra ren klone og nøkkelsjekken er gjort 13.–14.12.
+  - Etiketten «KI-generert · openai/gpt-6-luna» er kontrollert mot
+    `frontend/src/tekster.ts`.
+  - Endringen er bare tekst, så det trengs ingen ny prøve fra ren klone. Pushet til
+    `main` sammen med loggcommiten. Alle tre CI-workflows var grønne på `8e92137`.
 
 ### Åpne punkter
 Ingen.
