@@ -61,6 +61,13 @@ refleksjonsrapporten.
   var ikke målet» kunne virke avvisende. Merknaden i originalen om læringen til dem med
   programmeringsbakgrunn ble aldri fulgt opp. Etter to forslag fra Claude skrev Johannes
   sin egen versjon, som er lagt inn uendret. Ordtallet er nå 4 965 (−20).
+- §5.5, siste avsnitt, er vurdert kritisk. Setningene om at ingen nøkler leveres og at sensor
+  lager sin egen nøkkel, kommer fra Ragnhild (`0b31635`, `b036177`). De var
+  leveringsinformasjon som allerede står i README, og svarte ikke på malens spørsmål om hvordan
+  man bør tenke på sikkerhet med KI. De er erstattet med Claudes forslag, godkjent av Johannes:
+  agenten kan selv lese nøkkelen, AGENTS.md forbyr å lese `.env` (`4623dee`), CI får aldri
+  nøkkelen (`89cfee4`), og regelen er en instruks, ikke en teknisk sperre (kontrollert i
+  `.claude/settings.json`). Committet i `bf1317d`. Ordtallet er nå 4 988 (+23).
 
 ### Åpne punkter
 Ingen. Gruppa samordner den siste gjennomgangen av rapporten i chat i kveld 14.12, så det
